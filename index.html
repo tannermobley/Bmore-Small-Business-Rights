@@ -280,6 +280,9 @@ border-top: 2px solid #1C1C1C;
 #an-embed #can_embed_form input:focus, #an-embed #can_embed_form textarea:focus { border-color: #D94F3D !important; outline: none; }
 #an-embed #can_embed_form [type="submit"], #an-embed #can_embed_form button:not([type="button"]), #an-embed #can_embed_form .button, #an-embed #can_embed_form .submit-button { display: block !important; visibility: visible !important; opacity: 1 !important; position: static !important; width: 100% !important; height: auto !important; min-height: 52px; margin: 18px 0 6px !important; padding: 12px 20px !important; background: #D94F3D !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; border: 2px solid #1C1C1C !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #1C1C1C !important; font-family: 'Barlow Condensed', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; font-size: 26px !important; line-height: 1.1 !important; letter-spacing: .03em; cursor: pointer; -webkit-appearance: none; appearance: none; }
 #an-embed #can_embed_form [type="submit"]:hover, #an-embed #can_embed_form .button:hover { background: #B83D2D !important; }
+#an-embed #can_embed_form #form_col1, #an-embed #can_embed_form #form_col2, #an-embed #can_embed_form .can_left, #an-embed #can_embed_form .can_right, #an-embed #can_embed_form [class*="can_float"] { float: none !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+#an-embed #can_embed_form input[type="text"], #an-embed #can_embed_form input[type="email"], #an-embed #can_embed_form select { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+#an-embed .an-hide { display: none !important; }
 .an-fallback { display: block; margin-top: 16px; text-align: center; font-size: 13px; font-weight: 300; color: #C8C4BC; }
 .an-fallback a { color: #E8A838; text-decoration: underline; font-weight: 400; }
 .sign-drawer .an-fallback { color: #666; }
@@ -1020,6 +1023,37 @@ if (!target || !window.MutationObserver) return;
 new MutationObserver(function () {
 if (target.querySelector('#can_thank_you, .can_thank_you')) onLetterSent();
 }).observe(target, { childList: true, subtree: true });
+});
+
+/* ── TIDY THE ACTION NETWORK FORM ──
+AN lays its form out in two columns and repeats the title. Our drawer and
+section are narrow and already have a heading, so stack it and drop the repeats. */
+function tidyActionNetworkForm() {
+var root = document.getElementById(AN_WIDGET_ID);
+if (!root) return;
+root.querySelectorAll('div, fieldset, ul, li').forEach(function (el) {
+var cs = getComputedStyle(el);
+if (cs.float !== 'none') { el.style.setProperty('float', 'none', 'important'); el.style.setProperty('width', '100%', 'important'); }
+if (cs.display === 'table-cell') { el.style.setProperty('display', 'block', 'important'); el.style.setProperty('width', '100%', 'important'); }
+});
+root.querySelectorAll('h1, h2, h3, h4').forEach(function (h) {
+var t = h.textContent.trim().toLowerCase();
+if (t === 'take action' || t.indexOf('tell baltimore city council') === 0) h.classList.add('an-hide');
+});
+}
+(function waitForTidy(tries) {
+if (window.jQuery) jQuery(document).on('can_embed_loaded', function () { setTimeout(tidyActionNetworkForm, 50); });
+else if (tries < 200) setTimeout(function () { waitForTidy(tries + 1); }, 250);
+})(0);
+window.addEventListener('load', function () {
+var root = document.getElementById(AN_WIDGET_ID);
+if (!root || !window.MutationObserver) return;
+var pending = false;
+new MutationObserver(function () {
+if (pending) return; pending = true;
+setTimeout(function () { pending = false; tidyActionNetworkForm(); }, 100);
+}).observe(root, { childList: true, subtree: true });
+tidyActionNetworkForm();
 });
 
 /* ── MOVE THE ONE LETTER FORM BETWEEN THE PAGE AND THE DRAWER ── */
