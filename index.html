@@ -115,7 +115,13 @@ flex-direction: row; align-items: center; padding-bottom: 52px}
 .news { margin-bottom: 52px; padding-bottom: 52px; border-bottom: 2px solid #C8DDE8; }
 .news h2 { font-size: 40px; letter-spacing: .01em; margin-bottom: 10px; color: #1C1C1C; }
 .publication-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.publication-card { background: #FFFFFF; padding: 24px 20px; border-top: 4px solid #E8A838; border-radius: 0 0 12px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.publication-card { background: #FFFFFF; border-top: 4px solid #E8A838; border-radius: 0 0 12px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; display: flex; flex-direction: column; }
+.publication-photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #C8DDE8; }
+.publication-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.publication-card:hover .publication-photo img { transform: scale(1.04); }
+.publication-body { padding: 20px 20px 24px; }
+.publication-kicker { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; background: #D94F3D; color: #FFFFFF; padding: 2px 8px; margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .publication-photo img { transition: none; } .publication-card:hover .publication-photo img { transform: none; } }
 .publication-name { font-size: 26px; letter-spacing: .015em; margin-bottom: 10px; color: #1C1C1C; line-height: 1; }
 .publication-card p { font-size: 13px; color: #3D3D3D; line-height: 1.6; }
 .publication-logo img {height: 50px; }
@@ -558,19 +564,37 @@ span[data-lang="es"] { display: none; }
 
 <div class="publication-cards">
 <div class="publication-card">
+<a class="publication-photo" href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/beat.jpg" alt="" loading="lazy" width="900" height="675"></a>
+<div class="publication-body">
+<div class="publication-kicker"><span data-lang="en">Our Op-Ed</span><span data-lang="es">Nuestro artículo de opinión</span></div>
+<div class="publication-name"><a href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore Beat</a></div>
+<span data-lang="en"><h4>"BGE cannot be allowed free rein to charge Baltimore residents with impunity when they have been underpaying the city for years and have record profits."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
+<span data-lang="es"><h4>"No se puede permitir que BGE cobre a los residentes de Baltimore con total impunidad cuando lleva años pagándole de menos a la ciudad y tiene ganancias récord."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
+</div>
+</div>
+<div class="publication-card">
+<a class="publication-photo" href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/technically.jpg" alt="" loading="lazy" width="900" height="675"></a>
+<div class="publication-body">
 <div class="publication-name"><span data-lang="en"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span><span data-lang="es"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span></div>
 <span data-lang="en"><h4>With more town halls on the horizon, the coalition plans to build out its base with volunteers to conduct research, lead marketing and pack City Hall once its proposed legislation hits the floor.</h4> <br /><p>Maria Eberhart</p></span>
 <span data-lang="es"><h4>Con más asambleas públicas en el horizonte, la coalición planea crecer su base con voluntarios que realicen investigación, lideren marketing y abarroten el Palacio Municipal una vez que su legislación propuesta llegue al pleno.</h4> <br /><p>Maria Eberhart</p></span>
 </div>
+</div>
 <div class="publication-card">
+<a class="publication-photo" href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wjz.jpg" alt="" loading="lazy" width="726" height="381"></a>
+<div class="publication-body">
 <div class="publication-name"><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span><span data-lang="es"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span></div>
 <span data-lang="en"><h4>"If you wanna be a city that says we wanna bring in small businesses, help build a new city -- if we're dealing with issues like this, it makes it very difficult," Rodriguez said.</h4> <br /><p>Dennis Valera</p></span>
 <span data-lang="es"><h4>“Si quieres ser una ciudad que dice que quiere atraer pequeñas empresas, ayude a construir una nueva ciudad — si estamos lidiando con problemas como este, lo hace muy difícil', dijo Rodríguez.</h4> <br /><p>Dennis Valera</p></span>
 </div>
+</div>
 <div class="publication-card">
+<a class="publication-photo" href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wmar.jpg" alt="" loading="lazy" width="900" height="472" style="object-position: 50% 20%;"></a>
+<div class="publication-body">
 <div class="publication-name"><span data-lang="en"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span><span data-lang="es"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span></div>
 <span data-lang="en"><h4>"It takes forever to find a space, you finally find one and then starts the bureaucracy," Mobley said. "You finally get open after dealing with all the red tape, and hopefully you have a good landlord because the city of Baltimore has practically no protections in place for commercial tenants."</h4> <br /><p>Taylor Epps</p></span>
 <span data-lang="es"><h4>"Se necesita una eternidad para encontrar un espacio, finalmente se encuentra uno y luego comienza la burocracia", dijo Mobley. "Finalmente se abre después de lidiar con toda la burocracia, y espero que tenga un buen propietario porque la ciudad de Baltimore prácticamente no tiene protecciones para los inquilinos comerciales".</h4> <br /><p>Taylor Epps</p></span>
+</div>
 </div>
 </div>
 
