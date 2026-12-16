@@ -534,6 +534,13 @@ flex-direction: column;
 /* ── Who we are, now near the top ── */
 .supporters { margin-bottom: 40px; padding-bottom: 40px; }
 
+.merch-soon { position: relative; display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 18px 22px; background: #C8E6F5; border: 3px dashed #1C1C1C; }
+.merch-shirt { width: 86px; height: 80px; flex-shrink: 0; transform: rotate(-6deg); }
+.merch-text { display: flex; flex-direction: column; gap: 4px; padding-right: 96px; }
+.merch-text strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; color: #1C1C1C; text-shadow: 2px 2px 0 #FAB829; }
+.merch-text > span { font-size: 15px; color: #1C1C1C; line-height: 1.5; }
+.merch-sticker { position: absolute; top: -14px; right: 16px; transform: rotate(6deg); background: #FAB829; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 16px; letter-spacing: .04em; }
+@media (max-width: 600px) { .merch-soon { padding: 36px 16px 16px; gap: 12px; } .merch-sticker { right: auto; left: 14px; transform: rotate(-4deg); } .merch-shirt { width: 66px; height: 62px; } .merch-text { padding-right: 0; } .merch-text strong { font-size: 23px; } }
 /* ── Want to do more ── */
 .do-more { margin: 48px 0; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
 .do-more h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 40px; color: #1C1C1C; margin-bottom: 20px; }
@@ -1187,6 +1194,23 @@ so this one form is moved into the side drawer when the floating button is used.
 <span class="dm-text"><span data-lang="en">We're all volunteers. Every dollar goes to flyers, printing, and getting owners in the room at City Hall.</span><span data-lang="es" lang="es">Todos somos voluntarios. Cada dólar se usa en volantes, impresión y en llevar a los dueños a la alcaldía.</span></span>
 <em><span data-lang="en">Chip in on GoFundMe &rarr;</span><span data-lang="es" lang="es">Contribuye en GoFundMe &rarr;</span></em>
 </a>
+</div>
+<div class="merch-soon">
+<svg class="merch-shirt" viewBox="0 0 120 110" aria-hidden="true">
+<path d="M38 8 L18 16 L4 40 L22 50 L28 42 L28 104 L92 104 L92 42 L98 50 L116 40 L102 16 L82 8 C78 18 70 22 60 22 C50 22 42 18 38 8 Z" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M38 8 C42 18 50 22 60 22 C70 22 78 18 82 8" fill="none" stroke="#1C1C1C" stroke-width="3.5"/>
+<g stroke="#1C1C1C" stroke-width="2" stroke-linejoin="round">
+<path d="M40 82 V60 l7-7 7 7 V82 Z" fill="#D94F3D"/>
+<path d="M54 82 V56 l6-8 6 8 V82 Z" fill="#FAB829"/>
+<path d="M66 82 V62 l7-7 7 7 V82 Z" fill="#1C1C1C"/>
+</g>
+<path d="M36 82 H84" stroke="#1C1C1C" stroke-width="2.5"/>
+</svg>
+<div class="merch-text">
+<strong><span data-lang="en">Merch is coming</span><span data-lang="es" lang="es">Muy pronto: mercancía</span></strong>
+<span><span data-lang="en">T-shirts designed by Baltimore artists. Every one sold helps keep this campaign going.</span><span data-lang="es" lang="es">Camisetas diseñadas por artistas de Baltimore. Cada una que se vende ayuda a mantener viva esta campaña.</span></span>
+</div>
+<span class="merch-sticker"><span data-lang="en">Coming soon</span><span data-lang="es" lang="es">Muy pronto</span></span>
 </div>
 </div>
 
