@@ -14,8 +14,8 @@
   function es() { return (document.documentElement.lang || '').indexOf('es') === 0; }
 
   var T = {
-    en: { kicker: 'I wrote my councilmember', head: ['Keep the charm', 'in Charm City'], sub: 'Baltimore small businesses need a Bill of Rights.', num: 'Letter #', of: 'of', count: 'letters and counting', from: 'From ', cta: 'Send yours in a minute', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too.', hood: 'Your neighborhood (optional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card' },
-    es: { kicker: 'Le escribí a mi concejal', head: ['Mantengamos', 'el encanto de', 'Charm City'], sub: 'Los pequeños negocios de Baltimore necesitan un Bill of Rights.', num: 'Carta #', of: 'de', count: 'cartas y contando', from: 'Desde ', cta: 'Envía la tuya en un minuto', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya.', hood: 'Tu barrio (opcional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir' }
+    en: { hook: ['Tired of', 'empty', 'storefronts?'], so: 'So I wrote my councilmember.', num: 'Letter #', of: 'of 750', count: 'letters sent', from: 'from ', turn: 'Your turn', mins: 'It takes one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your neighborhood (optional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Tired of empty storefronts? So I wrote my councilmember. Your turn.' },
+    es: { hook: ['¿Cansado de', 'los locales', 'vacíos?'], so: 'Por eso le escribí a mi concejal.', num: 'Carta #', of: 'de 750', count: 'cartas enviadas', from: 'desde ', turn: 'Te toca', mins: 'Toma un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu barrio (opcional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Cansado de los locales vacíos? Por eso le escribí a mi concejal. Te toca.' }
   };
 
   var state = { letterNo: 0, hood: '' };
@@ -35,65 +35,80 @@
     ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h);
   }
 
+  var fontReady = null;
+  function fonts() {
+    if (fontReady) return fontReady;
+    var list = [];
+    if (window.FontFace) {
+      var f = new FontFace('BSBC Card', 'url(assets/fonts/BarlowCondensed-ExtraBold.ttf)', { weight: '800' });
+      list.push(f.load().then(function (ff) { document.fonts.add(ff); }).catch(function () {}));
+    }
+    if (document.fonts) list.push(document.fonts.load('500 40px "Lexend"').catch(function () {}));
+    fontReady = Promise.all(list);
+    return fontReady;
+  }
+
   function draw(canvas) {
     var t = es() ? T.es : T.en;
     var ctx = canvas.getContext('2d');
-    var COND = '"Barlow Condensed", "Arial Narrow", sans-serif', BODY = '"Lexend", sans-serif';
-    return Promise.all([
-      load('assets/coalition-banner.png'), load('assets/BSBC-favicon.png'),
-      document.fonts ? Promise.all([document.fonts.load('700 100px "Barlow Condensed"'), document.fonts.load('500 40px "Lexend"')]).catch(function () {}) : null
-    ]).then(function (r) {
+    var COND = '"BSBC Card", "Barlow Condensed", "Arial Narrow", sans-serif', BODY = '"Lexend", sans-serif';
+    return Promise.all([load('assets/coalition-banner.png'), load('assets/BSBC-favicon.png'), fonts()]).then(function (r) {
       var houses = r[0], logo = r[1];
-      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
-      // background + stripes
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
       ctx.fillStyle = SKY; ctx.fillRect(0, 0, W, H);
-      ['#E8895F', YEL, '#FFFFFF', RED, INK].forEach(function (c, i) { ctx.fillStyle = c; ctx.fillRect(i * W / 5, 0, W / 5 + 1, 28); ctx.fillRect(i * W / 5, H - 28, W / 5 + 1, 28); });
-      // kicker
-      ctx.font = '700 58px ' + COND; ctx.fillStyle = RED;
-      ctx.fillText(t.kicker.toUpperCase(), W / 2, 170);
-      // headline
-      var lines = t.head, y = 300;
-      lines.forEach(function (ln) {
-        var s = fit(ctx, ln.toUpperCase(), W - 120, 168, '700', COND);
-        shadowText(ctx, ln.toUpperCase(), W / 2, y, 10, YEL, INK);
-        y += s * 0.92;
+      // stripes live in the top/bottom zones Instagram covers anyway
+      ['#E8895F', YEL, '#FFFFFF', RED, INK].forEach(function (c, i) { ctx.fillStyle = c; ctx.fillRect(i * W / 5, 0, W / 5 + 1, 36); ctx.fillRect(i * W / 5, H - 36, W / 5 + 1, 36); });
+
+      var L = 84, maxW = W - 2 * L;
+      // the hook: big, stacked, left-aligned, yellow shadow
+      var y = 330, size = 210;
+      ctx.font = '800 ' + size + 'px ' + COND;
+      t.hook.forEach(function (ln) { var w = ctx.measureText(ln.toUpperCase()).width; if (w > maxW) size = Math.min(size, Math.floor(size * maxW / w)); });
+      ctx.font = '800 ' + size + 'px ' + COND;
+      t.hook.forEach(function (ln, i) {
+        shadowText(ctx, ln.toUpperCase(), L, y, 12, YEL, INK);
+        if (i < t.hook.length - 1) y += size * 0.9;
       });
-      // houses
-      if (houses) {
-        var sx = 211, sw = 1497, sh = 1080, dw = 860, dh = dw * sh / sw;
-        ctx.drawImage(houses, sx, 0, sw, sh, (W - dw) / 2, y - 20, dw, dh);
-        y += dh - 10;
-      } else { y += 60; }
-      // letter number box
-      var bw = 820, bh = 230, bx = (W - bw) / 2, by = y + 10;
-      boxed(ctx, bx, by, bw, bh, YEL, 16);
-      ctx.fillStyle = INK;
-      if (state.letterNo > 0) {
-        ctx.font = '700 120px ' + COND; ctx.fillText((t.num + state.letterNo.toLocaleString()).toUpperCase(), W / 2, by + 132);
-        ctx.font = '600 46px ' + COND; ctx.fillText((t.of + ' 750').toUpperCase(), W / 2, by + 192);
-      } else {
-        var n = parseInt(((document.getElementById('sig-count') || {}).textContent || '').replace(/[^\d]/g, ''), 10) || 0;
-        ctx.font = '700 120px ' + COND; ctx.fillText(n ? n.toLocaleString() : '750', W / 2, by + 132);
-        ctx.font = '600 46px ' + COND; ctx.fillText((n ? t.count : 'letters').toUpperCase(), W / 2, by + 192);
-      }
-      y = by + bh + 90;
-      // neighborhood
-      if (state.hood) {
-        var hood = (t.from + state.hood).toUpperCase();
-        fit(ctx, hood, W - 160, 70, '700', COND);
-        shadowText(ctx, hood, W / 2, y, 5, '#FFFFFF', INK);
-        y += 80;
-      }
-      // sub line
-      ctx.font = '500 40px ' + BODY; ctx.fillStyle = INK;
-      wrap(ctx, t.sub, W / 2, y + 10, W - 200, 54);
-      // footer CTA
-      var fy = H - 300;
-      boxed(ctx, 90, fy, W - 180, 170, '#FFFFFF', 12);
-      ctx.fillStyle = RED; ctx.font = '700 50px ' + COND; ctx.fillText(t.cta.toUpperCase(), W / 2 + (logo ? 60 : 0), fy + 72);
-      ctx.fillStyle = INK; fit(ctx, 'BMORESMALLBUSINESSRIGHTS.COM', W - 440, 48, '700', COND);
-      ctx.fillText('BMORESMALLBUSINESSRIGHTS.COM', W / 2 + (logo ? 60 : 0), fy + 132);
-      if (logo) ctx.drawImage(logo, 0, 0, 1024, 867, 125, fy + 22, 150, 127);
+      // the turn
+      y += 100;
+      ctx.font = '800 66px ' + COND;
+      fit(ctx, t.so.toUpperCase(), maxW, 66, '800', COND);
+      ctx.fillStyle = RED; ctx.fillText(t.so.toUpperCase(), L, y);
+
+      // houses with the letter sticker slapped on top
+      var hy = y + 40;
+      if (houses) { var sx = 211, sw = 1497, sh = 1080, dw = 720, dh = dw * sh / sw; ctx.drawImage(houses, sx, 0, sw, sh, W - dw - 60, hy, dw, dh); }
+      ctx.save();
+      ctx.translate(L + 190, hy + 330); ctx.rotate(-0.08);
+      var bw = 400, bh = state.hood ? 250 : 200;
+      ctx.fillStyle = INK; ctx.fillRect(-bw / 2 + 12, -bh / 2 + 12, bw, bh);
+      ctx.fillStyle = YEL; ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+      ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+      ctx.textAlign = 'center'; ctx.fillStyle = INK;
+      var big, small;
+      if (state.letterNo > 0) { big = (t.num + state.letterNo.toLocaleString()).toUpperCase(); small = t.of.toUpperCase(); }
+      else { var n = parseInt(((document.getElementById('sig-count') || {}).textContent || '').replace(/[^\d]/g, ''), 10) || 0; big = n ? n.toLocaleString() : '750'; small = t.count.toUpperCase(); }
+      var top = -bh / 2;
+      fit(ctx, big, bw - 50, 104, '800', COND); ctx.fillText(big, 0, top + 112);
+      ctx.font = '800 44px ' + COND; ctx.fillText(small, 0, top + 164);
+      if (state.hood) { var hd = (t.from + state.hood).toUpperCase(); fit(ctx, hd, bw - 50, 44, '800', COND); ctx.fillStyle = RED; ctx.fillText(hd, 0, top + 218); }
+      ctx.restore();
+      ctx.textAlign = 'left';
+
+      // call to action block, kept above Instagram's bottom bar
+      var cy = 1380, ch = 330;
+      ctx.fillStyle = INK; ctx.fillRect(L, cy, maxW, ch);
+      ctx.font = '800 132px ' + COND; ctx.fillStyle = YEL;
+      var turn = t.turn.toUpperCase(); ctx.fillText(turn, L + 44, cy + 140);
+      // a chunky drawn arrow (font arrows come out thin)
+      var ax = L + 44 + ctx.measureText(turn).width + 36, ay = cy + 92;
+      ctx.beginPath(); ctx.moveTo(ax, ay - 14); ctx.lineTo(ax + 80, ay - 14); ctx.lineTo(ax + 80, ay - 44); ctx.lineTo(ax + 140, ay); ctx.lineTo(ax + 80, ay + 44); ctx.lineTo(ax + 80, ay + 14); ctx.lineTo(ax, ay + 14); ctx.closePath(); ctx.fill();
+      ctx.font = '500 36px ' + BODY; ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(t.mins + ':', L + 46, cy + 212);
+      fit(ctx, t.url.toUpperCase(), maxW - 90, 64, '800', COND); ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(t.url.toUpperCase(), L + 44, cy + 285);
+      if (logo) { var lw = 170, lh = lw * 867 / 1024; ctx.drawImage(logo, 0, 0, 1024, 867, (W - lw) / 2, cy + ch + 40, lw, lh); }
       return canvas;
     });
   }
@@ -163,7 +178,7 @@
     overlay.querySelector('.sc-dl').textContent = t.dl;
     overlay.querySelector('.sc-share').textContent = t.share;
     overlay.querySelector('.sc-x').setAttribute('aria-label', t.close); overlay.querySelector('.sc-x').textContent = '✕';
-    canvas.setAttribute('aria-label', t.kicker + '. ' + t.head.join(' ') + '.');
+    canvas.setAttribute('aria-label', t.alt);
     var b = document.querySelector('.sc-open'); if (b) b.textContent = t.open;
     var canShare = navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] });
     overlay.querySelector('.sc-share').hidden = !canShare;
