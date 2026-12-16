@@ -14,8 +14,8 @@
   function es() { return (document.documentElement.lang || '').indexOf('es') === 0; }
 
   var T = {
-    en: { hook: ['Tired of', 'empty', 'storefronts?'], so: 'So I wrote my councilmember.', num: 'Letter #', of: 'of 750', count: 'letters sent', from: 'from ', turn: 'Your turn', mins: 'It takes one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your neighborhood (optional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Tired of empty storefronts? So I wrote my councilmember. Your turn.' },
-    es: { hook: ['¿Cansado de', 'los locales', 'vacíos?'], so: 'Por eso le escribí a mi concejal.', num: 'Carta #', of: 'de 750', count: 'cartas enviadas', from: 'desde ', turn: 'Te toca', mins: 'Toma un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu barrio (opcional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Cansado de los locales vacíos? Por eso le escribí a mi concejal. Te toca.' }
+    en: { kick: 'I just wrote City Council', kickFrom: 'I just wrote City Council from ', head: ['Keep the', 'charm in', 'Charm City'], sub: 'Protect Baltimore small businesses.', turn: 'Your turn', mins: 'Send a letter in one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your neighborhood (optional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'I just wrote City Council: keep the charm in Charm City. Protect Baltimore small businesses. Your turn.' },
+    es: { kick: 'Le acabo de escribir al Concejo', kickFrom: 'Le escribí al Concejo desde ', head: ['Mantengamos', 'el encanto de', 'Charm City'], sub: 'Protejamos los pequeños negocios de Baltimore.', turn: 'Te toca', mins: 'Envía una carta en un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu barrio (opcional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: 'Le acabo de escribir al Concejo: mantengamos el encanto de Charm City. Te toca.' }
   };
 
   var state = { letterNo: 0, hood: '' };
@@ -53,62 +53,66 @@
     var ctx = canvas.getContext('2d');
     var COND = '"BSBC Card", "Barlow Condensed", "Arial Narrow", sans-serif', BODY = '"Lexend", sans-serif';
     return Promise.all([load('assets/coalition-banner.png'), load('assets/BSBC-favicon.png'), fonts()]).then(function (r) {
-      var houses = r[0], logo = r[1];
+      var houses = r[0];
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-      ctx.fillStyle = SKY; ctx.fillRect(0, 0, W, H);
-      // stripes live in the top/bottom zones Instagram covers anyway
-      ['#E8895F', YEL, '#FFFFFF', RED, INK].forEach(function (c, i) { ctx.fillStyle = c; ctx.fillRect(i * W / 5, 0, W / 5 + 1, 36); ctx.fillRect(i * W / 5, H - 36, W / 5 + 1, 36); });
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center';
+      var cx = W / 2, maxW = W - 150;
 
-      var L = 84, maxW = W - 2 * L;
-      // the hook: big, stacked, left-aligned, yellow shadow
-      var y = 330, size = 210;
+      // bold red field
+      ctx.fillStyle = RED; ctx.fillRect(0, 0, W, H);
+
+      // kicker in a black tag
+      var kick = (state.hood ? t.kickFrom + state.hood : t.kick).toUpperCase() + ':';
+      var ks = fit(ctx, kick, maxW - 60, 56, '800', COND);
+      var kw = ctx.measureText(kick).width + 64, kh = ks + 34, ky = 250;
+      ctx.fillStyle = INK; ctx.fillRect(cx - kw / 2, ky, kw, kh);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillText(kick, cx, ky + kh - 22);
+
+      // headline
+      var size = 196;
       ctx.font = '800 ' + size + 'px ' + COND;
-      t.hook.forEach(function (ln) { var w = ctx.measureText(ln.toUpperCase()).width; if (w > maxW) size = Math.min(size, Math.floor(size * maxW / w)); });
+      t.head.forEach(function (ln) { var w = ctx.measureText(ln.toUpperCase()).width; if (w > maxW) size = Math.min(size, Math.floor(size * maxW / w)); });
       ctx.font = '800 ' + size + 'px ' + COND;
-      t.hook.forEach(function (ln, i) {
-        shadowText(ctx, ln.toUpperCase(), L, y, 12, YEL, INK);
-        if (i < t.hook.length - 1) y += size * 0.9;
-      });
-      // the turn
-      y += 100;
-      ctx.font = '800 66px ' + COND;
-      fit(ctx, t.so.toUpperCase(), maxW, 66, '800', COND);
-      ctx.fillStyle = RED; ctx.fillText(t.so.toUpperCase(), L, y);
+      var y = ky + kh + 40 + size * 0.82, lh = size * 0.88;
+      t.head.forEach(function (ln, i) { shadowText(ctx, ln.toUpperCase(), cx, y + i * lh, 12, INK, YEL); });
+      y += (t.head.length - 1) * lh;
 
-      // houses with the letter sticker slapped on top
-      var hy = y + 40;
-      if (houses) { var sx = 211, sw = 1497, sh = 1080, dw = 720, dh = dw * sh / sw; ctx.drawImage(houses, sx, 0, sw, sh, W - dw - 60, hy, dw, dh); }
-      ctx.save();
-      ctx.translate(L + 190, hy + 330); ctx.rotate(-0.08);
-      var bw = 400, bh = state.hood ? 250 : 200;
-      ctx.fillStyle = INK; ctx.fillRect(-bw / 2 + 12, -bh / 2 + 12, bw, bh);
-      ctx.fillStyle = YEL; ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
-      ctx.textAlign = 'center'; ctx.fillStyle = INK;
-      var big, small;
-      if (state.letterNo > 0) { big = (t.num + state.letterNo.toLocaleString()).toUpperCase(); small = t.of.toUpperCase(); }
-      else { var n = parseInt(((document.getElementById('sig-count') || {}).textContent || '').replace(/[^\d]/g, ''), 10) || 0; big = n ? n.toLocaleString() : '750'; small = t.count.toUpperCase(); }
-      var top = -bh / 2;
-      fit(ctx, big, bw - 50, 104, '800', COND); ctx.fillText(big, 0, top + 112);
-      ctx.font = '800 44px ' + COND; ctx.fillText(small, 0, top + 164);
-      if (state.hood) { var hd = (t.from + state.hood).toUpperCase(); fit(ctx, hd, bw - 50, 44, '800', COND); ctx.fillStyle = RED; ctx.fillText(hd, 0, top + 218); }
-      ctx.restore();
-      ctx.textAlign = 'left';
+      // plain-language line so it is clear what this is about
+      ctx.font = '500 42px ' + BODY; ctx.fillStyle = '#FFFFFF';
+      fit(ctx, t.sub, maxW, 42, '500', BODY);
+      ctx.fillText(t.sub, cx, y + 92);
 
-      // call to action block, kept above Instagram's bottom bar
-      var cy = 1380, ch = 330;
-      ctx.fillStyle = INK; ctx.fillRect(L, cy, maxW, ch);
-      ctx.font = '800 132px ' + COND; ctx.fillStyle = YEL;
-      var turn = t.turn.toUpperCase(); ctx.fillText(turn, L + 44, cy + 140);
-      // a chunky drawn arrow (font arrows come out thin)
-      var ax = L + 44 + ctx.measureText(turn).width + 36, ay = cy + 92;
-      ctx.beginPath(); ctx.moveTo(ax, ay - 14); ctx.lineTo(ax + 80, ay - 14); ctx.lineTo(ax + 80, ay - 44); ctx.lineTo(ax + 140, ay); ctx.lineTo(ax + 80, ay + 44); ctx.lineTo(ax + 80, ay + 14); ctx.lineTo(ax, ay + 14); ctx.closePath(); ctx.fill();
-      ctx.font = '500 36px ' + BODY; ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(t.mins + ':', L + 46, cy + 212);
-      fit(ctx, t.url.toUpperCase(), maxW - 90, 64, '800', COND); ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(t.url.toUpperCase(), L + 44, cy + 285);
-      if (logo) { var lw = 170, lh = lw * 867 / 1024; ctx.drawImage(logo, 0, 0, 1024, 867, (W - lw) / 2, cy + ch + 40, lw, lh); }
+      // rowhouses
+      var hy = y + 130;
+      // a light blue sky band behind the rowhouses, wavy top edge
+      ctx.fillStyle = SKY; ctx.beginPath(); ctx.moveTo(0, hy + 40);
+      for (var x = 0; x <= W; x += 60) ctx.lineTo(x, hy + 40 + Math.sin(x / 95) * 14);
+      ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(0, hy + 40);
+      for (var x2 = 0; x2 <= W; x2 += 60) ctx.lineTo(x2, hy + 40 + Math.sin(x2 / 95) * 14);
+      ctx.stroke();
+      if (houses) {
+        ctx.save(); ctx.beginPath(); ctx.moveTo(0, hy + 44);
+        for (var x3 = 0; x3 <= W; x3 += 60) ctx.lineTo(x3, hy + 44 + Math.sin(x3 / 95) * 14);
+        ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip();
+        var sx = 211, sw = 1497, sh = 1080, dw = 820, dh = dw * sh / sw; ctx.drawImage(houses, sx, 0, sw, sh, cx - dw / 2, hy, dw, dh);
+        ctx.restore();
+      }
+
+      // call to action card, inside Instagram's safe area
+      var bw = W - 150, bh = 250, bx = cx - bw / 2, by = 1440;
+      ctx.fillStyle = INK; ctx.fillRect(bx + 14, by + 14, bw, bh);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(bx, by, bw, bh);
+      ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeRect(bx, by, bw, bh);
+      ctx.font = '800 120px ' + COND;
+      var turn = t.turn.toUpperCase(), tw = ctx.measureText(turn).width, aw = 120, gap = 30;
+      var tx = cx - (tw + gap + aw) / 2;
+      ctx.textAlign = 'left'; ctx.fillStyle = RED; ctx.fillText(turn, tx, by + 128);
+      var ax = tx + tw + gap, ay = by + 86; ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.moveTo(ax, ay - 13); ctx.lineTo(ax + 66, ay - 13); ctx.lineTo(ax + 66, ay - 40); ctx.lineTo(ax + aw, ay); ctx.lineTo(ax + 66, ay + 40); ctx.lineTo(ax + 66, ay + 13); ctx.lineTo(ax, ay + 13); ctx.closePath(); ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.font = '500 36px ' + BODY; ctx.fillStyle = INK; ctx.fillText(t.mins, cx, by + 186);
+      fit(ctx, t.url.toUpperCase(), bw - 80, 44, '800', COND); ctx.fillStyle = INK; ctx.fillText(t.url.toUpperCase(), cx, by + 230);
       return canvas;
     });
   }
@@ -205,7 +209,7 @@
   function share() {
     draw(canvas).then(blob).then(function (b) {
       var f = new File([b], fileName(), { type: 'image/png' });
-      return navigator.share({ files: [f], text: 'bmoresmallbusinessrights.com/campaign' });
+      return navigator.share({ files: [f] });
     }).catch(function () {});
   }
 
