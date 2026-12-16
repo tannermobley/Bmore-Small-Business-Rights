@@ -73,6 +73,15 @@ main { flex: 1; }
 .choice strong { font-size: 25px; }
 }
 
+/* WHAT'S HAPPENING */
+.problem { margin-top: 40px; text-align: left; background: #FFFFFF; border: 2px solid #1C1C1C; border-left: 12px solid #1C1C1C; box-shadow: 6px 6px 0 #1C1C1C; padding: 20px 22px; }
+.problem .label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .2em; color: #5d6b73; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.problem .label::before { content: ''; display: block; width: 28px; height: 3px; background: #D94F3D; }
+.problem p { font-size: 15px; color: #3D3D3D; line-height: 1.75; }
+.problem a { color: #D94F3D; text-decoration: underline; font-weight: 400; }
+.problem a:hover { color: #B83D2D; }
+@media (max-width: 640px) { .problem { margin-top: 30px; padding: 16px 16px; } .problem p { font-size: 14.5px; } }
+
 footer { background: #A8D4EC; border-top: 3px solid #1C1C1C; padding: 22px 20px; text-align: center; font-size: 13px; color: #444; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 footer a { color: #D94F3D; font-weight: 600; text-decoration: none; }
 
@@ -113,6 +122,10 @@ body.es [data-lang="es"] { display: inline; }
 <span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
 <span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es">Ver recursos &rarr;</span></span>
 </a>
+</div>
+<div class="problem">
+<div class="label"><span data-lang="en">What's happening</span><span data-lang="es">Lo que está pasando</span></div>
+<p><span data-lang="en">Landlords <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">force small businesses to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">even change the locks</a> with business property still inside. This leads to closures and hundreds of vacant spaces, often for years.</span><span data-lang="es">Los propietarios <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Todo esto deriva en cierres y en la existencia de cientos de locales vacíos, a menudo durante años.</span></p>
 </div>
 </section>
 </main>
