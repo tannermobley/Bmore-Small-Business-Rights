@@ -749,6 +749,8 @@ body.es span[data-lang="en"] { display: none; }
 span[data-lang="es"] { display: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -1210,30 +1212,42 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-sitgFUVn7AEjZSfjA
 const GOAL = 750;
 const AN_WIDGET_ID = 'can-letter-area-protect-bmore-small-biz';
 
+var shownCount = 0, animFrame = null;
 async function fetchCount() {
 try {
 const res = await fetch(SCRIPT_URL);
 const data = await res.json();
-animateCount(Math.max(0, data.count || 0));
+var n = Math.max(0, data.count || 0);
+if (n > 0) { try { localStorage.setItem('bsbc-count', n); } catch (e) {} }
+animateCount(n);
 } catch (err) { /* leave the last number on screen */ }
 }
 
 function animateCount(target) {
+if (target <= 0 || target === shownCount) return;
 const el = document.getElementById('sig-count');
-if (target > 0) { document.getElementById('counter-bar').hidden = false; var fp = document.getElementById('form-proof'); if (fp) { fp.hidden = false; document.getElementById('form-proof-n').textContent = target.toLocaleString(); } }
+document.getElementById('counter-bar').hidden = false;
+var fp = document.getElementById('form-proof'); if (fp) { fp.hidden = false; document.getElementById('form-proof-n').textContent = target.toLocaleString(); }
+var left = Math.max(GOAL - target, 0);
+document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0;
+document.getElementById('progress-wrap').setAttribute('aria-valuenow', target);
 const fill = document.getElementById('progress-fill');
-const startTime = performance.now();
+const from = shownCount, dur = from ? 600 : 900, startTime = performance.now();
+shownCount = target;
+if (animFrame) cancelAnimationFrame(animFrame);
 function update(now) {
-const progress = Math.min((now - startTime) / 1400, 1);
+const progress = Math.min((now - startTime) / dur, 1);
 const eased = 1 - Math.pow(1 - progress, 3);
-const current = Math.floor(eased * target);
+const current = Math.round(from + eased * (target - from));
 el.textContent = current.toLocaleString();
 fill.style.width = Math.min((current / GOAL) * 100, 100) + '%';
-if (progress >= 1) { var left = Math.max(GOAL - target, 0); document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0; document.getElementById('progress-wrap').setAttribute('aria-valuenow', target); }
-if (progress < 1) requestAnimationFrame(update);
+if (progress < 1) animFrame = requestAnimationFrame(update);
 }
-requestAnimationFrame(update);
+animFrame = requestAnimationFrame(update);
 }
+/* show a number right away: the last live count this browser saw, or the baseline */
+(function () { var c = 0; try { c = parseInt(localStorage.getItem('bsbc-count'), 10) || 0; } catch (e) {} animateCount(Math.max(c, 639)); })();
+fetchCount();
 
 /* ── ACTION NETWORK LETTER → COUNTER ──
 No API access, so when someone sends the letter through this site,
@@ -1371,7 +1385,6 @@ document.getElementById('involve-overlay').classList.remove('open');
 document.body.style.overflow = '';
 }
 
-window.addEventListener('load', fetchCount);
 setInterval(fetchCount, 60000);
 
 function setLang(lang) {
