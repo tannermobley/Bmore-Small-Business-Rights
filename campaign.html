@@ -70,8 +70,17 @@ font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: u
 .counter-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
 .counter-text { font-size: 14px; color: #1C1C1C; font-weight: 400; }
 .counter-text strong { font-size: 34px; color: #D94F3D; letter-spacing: .01em; }
-.progress-wrap { flex: 1; min-width: 160px; max-width: 320px; height: 14px; background: #FFFFFF; overflow: hidden; border: 2px solid #1C1C1C; }
-.progress-fill { height: 100%; background: #E8A838; width: 0%; transition: width 1.2s ease; }
+.counter-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+.counter-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px 18px; }
+.togo { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 18px; color: #1C1C1C; letter-spacing: .02em; }
+.togo b { color: #D94F3D; }
+.progress-wrap { position: relative; height: 30px; background: #FFFFFF; border: 3px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; margin-right: 5px; }
+.progress-wrap .tick { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(28,28,28,.35); z-index: 1; }
+.progress-fill { position: relative; height: 100%; width: 0%; border-right: 3px solid #1C1C1C; background: repeating-linear-gradient(-45deg, #FAB829 0 12px, #E8A838 12px 24px); background-size: 34px 34px; animation: stripes 1.2s linear infinite; z-index: 2; }
+.progress-fill[style*="width: 0%"] { border-right: 0; }
+@keyframes stripes { to { background-position: 34px 0; } }
+.progress-house { position: absolute; right: -19px; top: -30px; width: 34px; height: 30px; }
+@media (prefers-reduced-motion: reduce) { .progress-fill { animation: none; } }
 .live-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #1C1C1C; letter-spacing: .12em; }
 .live-dot { width: 8px; height: 8px; background: #22c55e; animation: pulse 2s infinite; }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
@@ -636,6 +645,20 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 .team-card figcaption > span { font-size: 13px; color: #3D3D3D; }
 @media (max-width: 720px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .team summary { font-size: 19px; padding: 11px 16px; white-space: nowrap; } }
 .pub-quote { font-size: 14px; font-style: italic; color: #2B2B2B; line-height: 1.5; margin: 8px 0 14px; }
+
+/* ── Cute footer ── */
+footer.cute-footer { display: block !important; background: #C8E6F5 !important; border-top: none !important; padding: 0 20px 110px !important; text-align: center; }
+.ft-stripes { display: flex; height: 12px; margin: 0 -20px 34px; }
+.ft-stripes span { flex: 1; }
+.ft-stripes span:nth-child(1) { background: #E8875D; } .ft-stripes span:nth-child(2) { background: #FAB829; } .ft-stripes span:nth-child(3) { background: #FFFFFF; } .ft-stripes span:nth-child(4) { background: #D94F3D; } .ft-stripes span:nth-child(5) { background: #1C1C1C; }
+.ft-houses { width: 200px; max-width: 60%; height: auto; display: block; margin: 0 auto 14px; transform: rotate(-2deg); }
+.ft-tag { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1.1; color: #1C1C1C; max-width: 660px; margin: 0 auto 20px; text-shadow: 2px 2px 0 #FAB829; text-wrap: balance; }
+.ft-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 22px; }
+.ft-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 17px; color: #1C1C1C; text-decoration: none; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 8px 14px; display: inline-flex; align-items: center; gap: 4px; }
+.ft-links a:hover { background: #FAB829; }
+.ft-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: #3D3D3D; margin: 0; }
+.ft-email { font-size: 13px; color: #3D3D3D; margin: 4px 0 0; }
+@media (min-width: 761px) { footer.cute-footer { padding-bottom: 60px !important; } }
 /* ── Owner story ── */
 .story.story-alt { background: #FAB829; }
 .story.story-alt .story-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -768,12 +791,17 @@ span[data-lang="es"] { display: none; }
 <!-- COUNTER -->
 <div class="counter-bar" id="counter-bar" hidden>
 <div class="counter-inner">
+<div class="counter-top">
 <div class="counter-text">
 <strong id="sig-count">—</strong> <span data-lang="en">letters sent to City Council</span><span data-lang="es">cartas enviadas al Concejo Municipal</span>
 &nbsp;&nbsp;<span class="live-badge"><span class="live-dot"></span> Live</span>
 </div>
-<div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
-<div class="counter-text"><span data-lang="en">Goal: <strong>750</strong></span><span data-lang="es">Meta: <strong>750</strong></span></div>
+<div class="togo" id="togo" hidden><span data-lang="en"><b id="togo-n">0</b> to go to 750</span><span data-lang="es">Faltan <b id="togo-n-es">0</b> para 750</span></div>
+</div>
+<div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="750" aria-valuenow="0" id="progress-wrap">
+<span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span>
+<div class="progress-fill" id="progress-fill"><svg class="progress-house" viewBox="0 0 34 30" aria-hidden="true"><path d="M3 14 L17 3 L31 14 L31 28 L3 28 Z" fill="#D94F3D" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="18" width="8" height="10" fill="#1C1C1C"/><rect x="7" y="15" width="4" height="4" fill="#FFF"/><rect x="23" y="15" width="4" height="4" fill="#FFF"/></svg></div>
+</div>
 </div>
 </div>
 
@@ -1157,9 +1185,17 @@ so this one form is moved into the side drawer when the floating button is used.
 </div>
 
 
-<footer>
-<div class="footer-logo"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></div>
-<nav class="footer-links"><a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Contact us</span><span data-lang="es">Contáctanos</span>: bmoresmallbizrights@gmail.com</a><a href="/resources"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para pequeños negocios</span></a><a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>@bmoresmallbizrights</a></nav>
+<footer class="cute-footer">
+<div class="ft-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<img class="ft-houses" src="assets/coalition-banner.png" alt="" loading="lazy">
+<p class="ft-tag"><span data-lang="en">Made by Baltimore neighbors, for the small businesses that make this city home.</span><span data-lang="es">Hecho por vecinos de Baltimore, para los pequeños negocios que hacen de esta ciudad un hogar.</span></p>
+<nav class="ft-links">
+<a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Email us</span><span data-lang="es">Escríbenos</span></a>
+<a href="/resources"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para negocios</span></a>
+<a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>@bmoresmallbizrights</a>
+</nav>
+<p class="ft-name">Baltimore Small Business Coalition</p>
+<p class="ft-email">bmoresmallbizrights@gmail.com</p>
 </footer>
 
 <script>
@@ -1186,6 +1222,7 @@ const eased = 1 - Math.pow(1 - progress, 3);
 const current = Math.floor(eased * target);
 el.textContent = current.toLocaleString();
 fill.style.width = Math.min((current / GOAL) * 100, 100) + '%';
+if (progress >= 1) { var left = Math.max(GOAL - target, 0); document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0; document.getElementById('progress-wrap').setAttribute('aria-valuenow', target); }
 if (progress < 1) requestAnimationFrame(update);
 }
 requestAnimationFrame(update);
