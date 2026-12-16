@@ -606,6 +606,18 @@ footer .footer-logo img { width: 28px; height: auto; }
 footer .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 footer .footer-links a { color: #1C1C1C; font-weight: 600; }
 footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
+
+.news-viewport { position: relative; }
+.news-fade { position: absolute; top: 0; right: 0; bottom: 14px; width: 70px; background: linear-gradient(90deg, rgba(200,230,245,0), #C8E6F5); pointer-events: none; transition: opacity .2s; }
+.news-viewport.at-end .news-fade { opacity: 0; }
+.publication-card { flex-basis: calc((100% - 32px) / 2.7) !important; }
+@media (max-width: 900px) { .publication-card { flex-basis: calc((100% - 16px) / 1.7) !important; } }
+@media (max-width: 760px) { .publication-card { flex-basis: 80% !important; } .news-fade { width: 40px; } .news-count { display: none; } .news-head h2 { font-size: 28px !important; } .news-arrow { width: 38px !important; height: 38px !important; font-size: 18px !important; } .news-arrows { gap: 8px; } }
+.news-arrows { align-items: center; }
+.news-count { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 16px; color: #1C1C1C; margin-right: 6px; white-space: nowrap; }
+.news-dots { display: flex; gap: 8px; justify-content: center; margin-top: 4px; }
+.news-dots span { width: 10px; height: 10px; border: 2px solid #1C1C1C; background: #FFFFFF; }
+.news-dots span.on { background: #1C1C1C; }
 /* ── Owner story ── */
 .story.story-alt { background: #FAB829; }
 .story.story-alt .story-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -979,10 +991,12 @@ span[data-lang="es"] { display: none; }
 <div class="news-head">
 <h2><span data-lang="en">In the News</span><span data-lang="es">En las noticias</span></h2>
 <div class="news-arrows">
+<span class="news-count" id="news-count" aria-live="polite"></span>
 <button type="button" class="news-arrow" id="news-prev" aria-label="Previous story">&larr;</button>
 <button type="button" class="news-arrow" id="news-next" aria-label="Next story">&rarr;</button>
 </div>
 </div>
+<div class="news-viewport">
 <div class="publication-cards" id="news-track">
 <div class="publication-card">
 <a class="publication-photo" href="https://baltimorebeat.com/baltimores-small-business-owners-want-the-city-to-codify-more-protections/" target="_blank" tabindex="-1" aria-hidden="true"><img src="https://baltimorebeat.com/wp-content/uploads/2026/10/MCB240914_Boulevard_theater-037-scaled.jpg" alt="" loading="lazy" width="900" height="600"></a>
@@ -1035,6 +1049,9 @@ span[data-lang="es"] { display: none; }
 </div>
 </div>
 </div>
+<div class="news-fade" aria-hidden="true"></div>
+</div>
+<div class="news-dots" id="news-dots" aria-hidden="true"></div>
 </div>
 
 <div class="petition-form" id="petition-form-section">
@@ -1373,6 +1390,16 @@ new IntersectionObserver(function(e){bar.classList.toggle('tucked',e[0].isInters
 function step(){var c=t.querySelector('.publication-card');return c?c.getBoundingClientRect().width+16:t.clientWidth;}
 function upd(){p.disabled=t.scrollLeft<=4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;}
 p.onclick=function(){t.scrollBy({left:-step(),behavior:'smooth'});};n.onclick=function(){t.scrollBy({left:step(),behavior:'smooth'});};
+t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
+</script>
+<script>
+(function(){var t=document.getElementById('news-track'),v=t&&t.parentElement,c=document.getElementById('news-count'),dots=document.getElementById('news-dots');if(!t)return;
+var cards=t.querySelectorAll('.publication-card'),n=cards.length;
+for(var i=0;i<n;i++){dots.appendChild(document.createElement('span'));}
+function upd(){var w=cards[0].getBoundingClientRect().width+16,first=Math.round(t.scrollLeft/w),vis=Math.max(1,Math.floor((t.clientWidth+16)/w)),last=Math.min(n,first+vis);
+c.textContent=(first+1)+(last>first+1?'\u2013'+last:'')+' of '+n;
+[].forEach.call(dots.children,function(d,k){d.className=(k>=first&&k<last)?'on':'';});
+v.classList.toggle('at-end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);}
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 </body>
