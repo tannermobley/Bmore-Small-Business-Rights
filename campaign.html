@@ -756,6 +756,13 @@ body.es [data-lang="es"] { display: block; }
 body.es span[data-lang="es"] { display: inline; }
 body.es span[data-lang="en"] { display: none; }
 span[data-lang="es"] { display: none; }
+/* Phones: thinner title shadows so big headings read cleanly */
+@media (max-width: 760px) {
+.asks-head h2 { font-size: 40px; line-height: .95; text-shadow: 2px 2px 0 #FAB829; letter-spacing: .01em; }
+.hero-hook { text-shadow: 3px 3px 0 #FAB829; }
+.news h2, .supporters h2, .precedent h2, .do-more h2 { text-shadow: 2px 2px 0 #FAB829; }
+.petition-form h2 { text-shadow: 2px 2px 0 #D94F3D; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 <link rel="preconnect" href="https://script.google.com">
