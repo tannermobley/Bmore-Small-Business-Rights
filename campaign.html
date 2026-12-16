@@ -285,6 +285,7 @@ border-top: 2px solid #1C1C1C;
 .success-msg p { font-size: 15px; font-weight: 300; color: #C8C4BC; line-height: 1.7; max-width: 440px; margin: 0 auto; }
 .share-btns { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
 .share-btn { padding: 10px 22px; font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 400; cursor: pointer; border: 2px solid #FFFFFF; text-decoration: none; display: inline-block; }
+.share-btn.sc-again { background: #FAB829; color: #1C1C1C; border-color: #FAB829; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: .04em; }
 .share-btn.twitter { background: #1DA1F2; color: white; }
 .share-btn.facebook { background: #1877F2; color: white; }
 .share-btn.bluesky { background: #0085ff; color: white; }
@@ -1163,6 +1164,7 @@ so this one form is moved into the side drawer when the floating button is used.
 <div style="margin:20px 0;">
 <a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>Want to do more? Join the Coalition</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>¿Quieres hacer más? Únete a la Coalición</span></a>
 </div>
+<button type="button" class="share-btn sc-again" onclick="openShareCard(window.__myLetterNo || 0)" style="margin:0 auto 14px; display:block;"><span data-lang="en">Make your share card</span><span data-lang="es" lang="es">Crea tu imagen para compartir</span></button>
 <div class="share-btns">
 <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights.%20I%20just%20wrote%20my%20councilmember%20%E2%80%94%20join%20me.%20https%3A%2F%2Fwww.bmoresmallbusinessrights.com%2Fcampaign" target="_blank">X / Twitter</a>
 <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.bmoresmallbusinessrights.com%2Fcampaign" target="_blank">Facebook</a>
@@ -1281,6 +1283,11 @@ var el = document.getElementById('sig-count');
 var n = parseInt((el.textContent || '0').replace(/,/g, ''), 10);
 if (!isNaN(n)) animateCount(n + 1);
 document.getElementById('success-msg').style.display = 'block';
+setTimeout(function () {
+if (document.getElementById('sign-drawer').classList.contains('open')) closeDrawer();
+window.__myLetterNo = isNaN(n) ? 0 : n + 1;
+if (window.openShareCard) openShareCard(window.__myLetterNo);
+}, 1600);
 setTimeout(fetchCount, 4000);
 }
 
@@ -1526,5 +1533,6 @@ c.textContent=(first+1)+(last>first+1?'\u2013'+last:'')+' of '+n;
 v.classList.toggle('at-end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);}
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
+<script src="assets/share-card.js"></script>
 </body>
 </html>
