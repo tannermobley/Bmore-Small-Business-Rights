@@ -96,7 +96,7 @@
         ctx.save(); ctx.beginPath(); ctx.moveTo(0, hy + 44);
         for (var x3 = 0; x3 <= W; x3 += 60) ctx.lineTo(x3, hy + 44 + Math.sin(x3 / 95) * 14);
         ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip();
-        var sx = 211, sw = 1497, sh = 1080, dw = 820, dh = dw * sh / sw; ctx.drawImage(houses, sx, 0, sw, sh, cx - dw / 2, hy, dw, dh);
+        var k = houses.naturalWidth / 1920, sx = 211 * k, sw = 1497 * k, sh = 1080 * k, dw = 820, dh = dw * sh / sw; ctx.drawImage(houses, sx, 0, sw, sh, cx - dw / 2, hy, dw, dh);
         ctx.restore();
       }
 
