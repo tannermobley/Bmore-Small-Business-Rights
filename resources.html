@@ -245,6 +245,15 @@
 @media (max-width: 760px) { .sb-l { display: block; } }
   @media (max-width: 760px) { .last-checked, .unconfirmed { font-size: 14px !important; } }
   .contact li, .contact a { overflow-wrap: anywhere; }
+  .join-logos { margin: 18px 0 22px; }
+  .jl-label { margin: 0 0 10px; font-family: var(--cond); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .03em; color: #FFFFFF; }
+  .jl-label a { color: var(--yellow); margin-left: 6px; text-decoration: underline; text-underline-offset: 3px; }
+  .jl-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .jl-tile { --pad: 8px; position: relative; aspect-ratio: 3 / 2; background: #FFFFFF; border: 2px solid #1C1C1C; overflow: hidden; }
+  .jl-tile.jl-filled { --pad: 3px; }
+  .jl-tile img { position: absolute; top: var(--pad); left: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); object-fit: contain; }
+  @media (max-width: 700px) { .jl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .jl-tile:nth-child(n+9) { display: none; } .jl-tile { --pad: 5px; } .jl-label span { display: block; } .jl-label a { display: inline-block; margin: 4px 0 0; } }
+  @media print { .join-logos { display: none; } }
 </style>
 </head>
 <body>
@@ -321,6 +330,24 @@
   <section class="join" id="join">
     <h2 data-t="joinTitle">Join the coalition</h2>
     <p data-t="joinIntro">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Small Business Bill of Rights.</p>
+    <div class="join-logos">
+      <p class="jl-label"><span data-t="joinLogosT">Join 125+ Baltimore businesses</span> <a href="/campaign#logo-wall" data-same="" data-t="joinLogosAll">See them all →</a></p>
+      <div class="jl-grid">
+        <div class="jl-tile"><img src="/assets/businesses/blue%20moon.png" alt="Blue Moon Cafe" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/golden%20west.png" alt="Golden West Cafe" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/atomic.png" alt="Atomic Books" loading="lazy"></div>
+        <div class="jl-tile jl-filled"><img src="/assets/businesses/leons.png" alt="Leon's" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/charm%20city%20books.png" alt="Charm City Books" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/le%20mondo.png" alt="Le Mondo" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/greedy%20reads.png" alt="Greedy Reads" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/land%20of%20kush.png" alt="The Land of Kush" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/impacthub.png" alt="Impact Hub Baltimore" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/fringe.png" alt="Fringe Baltimore" loading="lazy"></div>
+        <div class="jl-tile jl-filled"><img src="/assets/businesses/pandoras%20box.png" alt="Pandora's Box" loading="lazy"></div>
+        <div class="jl-tile"><img src="/assets/businesses/the%20glamour%20barn.png" alt="The Glamour Barn" loading="lazy"></div>
+      </div>
+    </div>
+
     <div class="join-grid">
       <a class="join-item" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener noreferrer"><strong data-t="joinAddT">Add your business</strong><span data-t="joinAddD">Fill out this quick form and we'll reach out to get your logo on our site.</span><em data-t="joinAddGo">Open the form →</em></a>
       <a class="join-item" href="/campaign" data-same=""><strong data-t="joinWhyT">See what we're fighting for</strong><span data-t="joinWhyD">Notice before rent hikes and lease changes, protection from landlord harassment, basic repair standards, help with city red tape, and accountability for empty storefronts.</span><em data-t="joinWhyGo">Read the Bill of Rights →</em></a>
@@ -383,6 +410,7 @@ var T = {
     joinTitle: "Join the coalition",
     joinIntro: "We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Small Business Bill of Rights.",
     joinAddT: "Add your business", joinAddD: "Fill out this quick form and we'll reach out to get your logo on our site.", joinAddGo: "Open the form \u2192",
+    joinLogosT: "Join 125+ Baltimore businesses", joinLogosAll: "See them all →",
     joinKitT: "Advocacy toolkit", joinKitD: "How your business can help pass the Small Business Bill of Rights.", joinKitGo: "Open the toolkit →",
     joinWhyT: "See what we're fighting for", joinWhyD: "Notice before rent hikes and lease changes, protection from landlord harassment, basic repair standards, help with city red tape, and accountability for empty storefronts.", joinWhyGo: "Read the Bill of Rights \u2192",
     joinLetterT: "Send your letter", joinLetterD: "Your letter goes straight to your own Baltimore City Council member.", joinLetterGo: "Write your councilmember \u2192",
@@ -453,6 +481,7 @@ var T = {
     joinTitle: "Únete a la coalición",
     joinIntro: "Somos dueños de pequeños negocios y vecinos de Baltimore luchando por los negocios que le dan su carácter a esta ciudad. Pedimos al Concejo Municipal que apruebe un Small Business Bill of Rights para Baltimore.",
     joinAddT: "Añade tu negocio", joinAddD: "Llena este breve formulario y nos comunicaremos para incluir tu logo en nuestro sitio.", joinAddGo: "Abrir el formulario \u2192",
+    joinLogosT: "Únase a más de 125 negocios de Baltimore", joinLogosAll: "Verlos todos →",
     joinKitT: "Kit de incidencia", joinKitD: "Cómo su negocio puede ayudar a aprobar el Small Business Bill of Rights (en inglés).", joinKitGo: "Abrir el kit →",
     joinWhyT: "Por qué estamos luchando", joinWhyD: "Aviso antes de aumentos de renta y cambios al contrato, protección contra el acoso de arrendadores, normas básicas de reparación, ayuda con los trámites de la ciudad y responsabilidad por los locales vacíos.", joinWhyGo: "Leer el Bill of Rights \u2192",
     joinLetterT: "Envía tu carta", joinLetterD: "Tu carta llega directamente a tu concejal de Baltimore.", joinLetterGo: "Escríbele a tu concejal \u2192",
