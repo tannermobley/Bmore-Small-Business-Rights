@@ -44,11 +44,13 @@ body { font-family: 'Lexend', sans-serif; font-weight: 300; line-height: 1.6; mi
 /* WELCOME */
 main { flex: 1; }
 .banner { background: #C8E6F5; padding-top: 18px; line-height: 0; }
-.banner img { width: 100%; max-height: 150px; object-fit: contain; display: block; }
-.welcome { max-width: 760px; margin: 0 auto; padding: 20px 24px 56px; text-align: center; }
+.banner img { width: 100%; max-height: 130px; object-fit: contain; display: block; }
+.welcome { max-width: 800px; margin: 0 auto; padding: 20px 24px 56px; text-align: center; }
 .welcome h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(42px, 7vw, 62px); line-height: .92; letter-spacing: .005em; color: #1C1C1C; }
 .welcome h1 span { color: #D94F3D; display: block; }
-.welcome .desc { font-size: 16px; color: #3D3D3D; max-width: 600px; margin: 18px auto 0; line-height: 1.7; }
+.welcome .desc a { color: #D94F3D; text-decoration: underline; }
+.welcome .desc a:hover { color: #B83D2D; }
+.welcome .desc { font-size: 16px; color: #3D3D3D; max-width: 700px; margin: 18px auto 0; line-height: 1.7; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; text-align: left; }
 .choice { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; background: #FFFFFF; color: #1C1C1C; text-decoration: none; border: 2px solid #1C1C1C; border-left-width: 12px; box-shadow: 6px 6px 0 #1C1C1C; transition: transform .1s ease, box-shadow .1s ease; }
@@ -72,15 +74,6 @@ main { flex: 1; }
 .choices { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
 .choice strong { font-size: 25px; }
 }
-
-/* WHAT'S HAPPENING */
-.problem { margin-top: 40px; text-align: left; background: #FFFFFF; border: 2px solid #1C1C1C; border-left: 12px solid #1C1C1C; box-shadow: 6px 6px 0 #1C1C1C; padding: 20px 22px; }
-.problem .label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .2em; color: #5d6b73; display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.problem .label::before { content: ''; display: block; width: 28px; height: 3px; background: #D94F3D; }
-.problem p { font-size: 15px; color: #3D3D3D; line-height: 1.75; }
-.problem a { color: #D94F3D; text-decoration: underline; font-weight: 400; }
-.problem a:hover { color: #B83D2D; }
-@media (max-width: 640px) { .problem { margin-top: 30px; padding: 16px 16px; } .problem p { font-size: 14.5px; } }
 
 footer { background: #A8D4EC; border-top: 3px solid #1C1C1C; padding: 22px 20px; text-align: center; font-size: 13px; color: #444; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 footer a { color: #D94F3D; font-weight: 600; text-decoration: none; }
@@ -107,7 +100,7 @@ body.es [data-lang="es"] { display: inline; }
 
 <section class="welcome">
 <h1>Baltimore <span>Small Business Coalition</span></h1>
-<p class="desc"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors because of unchecked predatory landlords. Nobody expects running a small business to be easy, but a rigged system makes it 10x harder. It’s time for us to say enough is enough.</span><span data-lang="es">Los establecimientos de nuestro barrio, esos que le dan su encanto a Charm City, corren el riesgo constante de cerrar sus puertas debido a propietarios abusivos que actúan sin control. Nadie espera que tener un pequeño negocio sea fácil, pero un sistema amañado lo hace 10 veces más difícil. Es hora de que digamos basta ya.</span></p>
+<p class="desc"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors because of unchecked predatory landlords. They <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">force them to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">even change the locks</a> with business property still inside. It’s time for us to say enough is enough.</span><span data-lang="es">Los establecimientos de nuestro barrio, esos que le dan su encanto a Charm City, corren el riesgo constante de cerrar sus puertas debido a propietarios abusivos que actúan sin control. Ellos <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Es hora de que digamos basta ya.</span></p>
 
 <div class="choices">
 <a class="choice supporters" href="/campaign">
@@ -122,10 +115,6 @@ body.es [data-lang="es"] { display: inline; }
 <span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
 <span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es">Ver recursos &rarr;</span></span>
 </a>
-</div>
-<div class="problem">
-<div class="label"><span data-lang="en">What's happening</span><span data-lang="es">Lo que está pasando</span></div>
-<p><span data-lang="en">Landlords <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">force small businesses to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">even change the locks</a> with business property still inside. This leads to closures and hundreds of vacant spaces, often for years.</span><span data-lang="es">Los propietarios <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" rel="noopener">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" rel="noopener">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" rel="noopener">obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Todo esto deriva en cierres y en la existencia de cientos de locales vacíos, a menudo durante años.</span></p>
 </div>
 </section>
 </main>
