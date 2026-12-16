@@ -133,9 +133,11 @@
   .bar-buttons button { background: var(--white); border: 2px solid var(--ink); padding: 5px 14px; font-family: var(--cond); font-weight: 800; text-transform: uppercase; cursor: pointer; }
   .bar-buttons button:hover { background: var(--yellow); }
   .picked { background: var(--ink); color: var(--white); padding: 14px 18px 18px; margin: 0 0 16px; scroll-margin-top: 70px; }
-  .back-btn { background: none; border: 0; color: var(--yellow); font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1rem; padding: 0; cursor: pointer; }
-  .back-btn:hover { text-decoration: underline; }
-  .back-dark { color: var(--red); font-size: 1.1rem; }
+  .back-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.1rem; letter-spacing: .03em; padding: 9px 16px; cursor: pointer; transition: transform .1s ease, box-shadow .1s ease; }
+  .back-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
+  .back-btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+  .picked .back-btn { border-color: var(--yellow); box-shadow: 4px 4px 0 var(--yellow); }
+  .back-dark { font-size: 1.15rem; }
   .picked-label { margin: 10px 0 0; font-size: 0.9rem; opacity: .8; }
   .picked-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.1; margin: 2px 0 0; color: var(--yellow); outline: none; }
   .group-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.75rem; line-height: 1.1; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--red); }
@@ -304,7 +306,6 @@
   <a class="report-btn suggest-link" href="mailto:bmoresmallbizrights@gmail.com" data-t="suggestBtn">Let us know</a>
   <p style="margin:22px 0 14px" data-t="reportText">Spot a wrong phone number, a broken link, or a resource that has closed? Tell us and we'll fix it.</p>
   <a class="report-btn" id="report" href="mailto:bmoresmallbizrights@gmail.com" data-t="reportBtn">Report an error</a>
-  <p class="group-links" id="group-links"></p>
   <p style="margin:22px 0 0"><a class="back-site" data-same="" href="/" data-t="backSite">&larr; Back to home</a></p>
   <div class="footer-brand"><img src="assets/BSBC-favicon.png" alt=""><span>An initiative of the B'More Small Business Coalition</span></div>
 </footer>
@@ -370,7 +371,7 @@ var T = {
     forDesc: function (t) { return t + " in Baltimore: grants, loans, coaching, chambers, and more, plus every general resource that's open to you."; },
     moreForYou: "More resources open to you",
     countAud: function (f, n) { return f ? f + " match your filter, plus " + n + " more open to everyone" : n + (n === 1 ? " resource" : " resources") + " open to everyone"; },
-    backSite: "← Back to the campaign",
+    backSite: "\u2190 Back to home",
     suggestText: "Don't see what you need, or had trouble finding something?",
     suggestBtn: "Let us know",
     suggestSubject: "Suggestion for the Resources page",
@@ -438,7 +439,7 @@ var T = {
     forDesc: function (t) { return t + " en Baltimore: subvenciones, préstamos, asesoría, cámaras de comercio y más, junto con todos los recursos generales abiertos para usted."; },
     moreForYou: "Más recursos abiertos para usted",
     countAud: function (f, n) { return f ? f + " coinciden con su filtro, y " + n + " más abiertos para todos" : n + (n === 1 ? " recurso abierto" : " recursos abiertos") + " para todos"; },
-    backSite: "← Volver a la campaña",
+    backSite: "\u2190 Volver al inicio",
     suggestText: "¿No encuentra lo que necesita, o le costó encontrar algo?",
     suggestBtn: "Avísenos",
     suggestSubject: "Sugerencia para la página de Recursos",
@@ -1436,7 +1437,8 @@ function syncURL(L, lang) {
   }
   var cb = document.getElementById("copy-link");
   cb.hidden = !state.audiences.length; cb.textContent = L.copyLink;
-  document.getElementById("group-links").innerHTML = esc(L.listsFor) + " " + AUDIENCES.map(function (a) {
+  var gl = document.getElementById("group-links");
+  if (gl) gl.innerHTML = esc(L.listsFor) + " " + AUDIENCES.map(function (a) {
     return '<a href="?for=' + a.id + (lang === "es" ? "&lang=es" : "") + '">' + esc(a[lang]) + '</a>';
   }).join(" · ");
 }

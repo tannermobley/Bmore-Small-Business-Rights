@@ -460,6 +460,78 @@ flex-direction: column;
 
 @media (max-width: 760px) { .sign-drawer { width: 100vw; } }
 
+
+/* ── REDESIGN: hero buttons ── */
+.hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.letter-button { background: #D94F3D; color: #FFFFFF; font-size: 26px; padding: 16px 36px; }
+.letter-button:hover { background: #B83D2D; }
+.hero-link { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: 17px; color: #1C1C1C; text-decoration: underline; text-decoration-color: #D94F3D; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 760px) { .hero-ctas { align-items: flex-start; } }
+.stat-number span { font-size: inherit; }
+
+/* ── storefront photos ── */
+.storefront-photos { margin: 0 0 40px; }
+.sf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sf-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; filter: grayscale(.35) contrast(1.05); }
+.sf-caption { margin-top: 16px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 20px; line-height: 1.15; letter-spacing: .01em; color: #1C1C1C; }
+@media (max-width: 760px) { .sf-grid img { aspect-ratio: 3 / 4; } .sf-grid { gap: 8px; } .sf-grid img { box-shadow: 3px 3px 0 #1C1C1C; } .sf-caption { font-size: 18px; } }
+
+/* ── WHAT WE'RE ASKING FOR (from the print flyer) ── */
+.asks { margin: 0; scroll-margin-top: 70px; }
+.asks-head { background: #1C1C1C; margin: 0 -40px 22px; padding: 30px 40px 0; }
+.asks-head h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 7vw, 72px); line-height: .9; color: #FFFFFF; text-shadow: 4px 4px 0 #FAB829; }
+.asks-sub { margin: 22px -40px 0; padding: 14px 40px; background: #D94F3D; color: #FFFFFF; font-weight: 500; font-size: 16px; line-height: 1.5; }
+.ask { background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; padding: 22px 24px; margin-bottom: 18px; }
+.ask h3 { display: flex; align-items: baseline; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 27px; line-height: 1.02; color: #1C1C1C; margin-bottom: 10px; }
+.ask-num { font-size: 46px; line-height: .8; color: #D94F3D; flex-shrink: 0; }
+.ask-intro { font-size: 14.5px; font-weight: 300; color: #3D3D3D; margin-bottom: 12px; }
+.ask-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ask-list.two-col { grid-template-columns: 1fr 1fr; column-gap: 26px; }
+.ask-list li { position: relative; padding-left: 16px; font-size: 14px; font-weight: 300; line-height: 1.55; color: #3D3D3D; }
+.ask-list li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; background: #1C1C1C; }
+.ask-list strong { font-weight: 600; color: #1C1C1C; }
+.ask-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ask-pair .ask { margin-bottom: 0; }
+.ask-2 { background: #FAB829; }
+.ask-3 { background: #E8895A; }
+.ask-2 .ask-list li, .ask-3 .ask-list li { color: #1C1C1C; }
+.ask-status { margin-top: 22px; background: #D94F3D; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; padding: 16px 20px; font-size: 15px; line-height: 1.55; }
+.ask-status strong { font-weight: 600; }
+@media (max-width: 760px) {
+.asks-head { margin: 0 -20px 18px; padding: 24px 20px 0; }
+.asks-sub { margin: 18px -20px 0; padding: 12px 20px; font-size: 15px; }
+.ask { padding: 18px 18px; }
+.ask h3 { font-size: 23px; }
+.ask-num { font-size: 38px; }
+.ask-list.two-col, .ask-pair { grid-template-columns: 1fr; }
+}
+
+/* ── News cards swipe sideways on phones so they don't bury the page ── */
+@media (max-width: 760px) {
+.publication-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px 12px; padding: 4px 20px 14px; -webkit-overflow-scrolling: touch; }
+.publication-card { flex: 0 0 82%; scroll-snap-align: start; }
+.publication-card h4 { font-size: 14px; }
+.news-swipe { display: block; }
+}
+.news-swipe { display: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: #5d6b73; margin: -4px 0 10px; }
+
+/* ── Who we are, now near the top ── */
+.supporters { margin-bottom: 40px; padding-bottom: 40px; }
+
+/* ── Want to do more ── */
+.do-more { margin: 48px 0; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
+.do-more h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 40px; color: #1C1C1C; margin-bottom: 20px; }
+.do-more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dm-card { display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; color: #1C1C1C; text-decoration: none; border: 2px solid #1C1C1C; border-top: 10px solid #D94F3D; box-shadow: 5px 5px 0 #1C1C1C; padding: 18px 18px 16px; transition: transform .1s ease, box-shadow .1s ease; }
+.dm-card:nth-child(2) { border-top-color: #E8895A; }
+.dm-card.fund { border-top-color: #FAB829; }
+.dm-card:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; }
+.dm-icon { font-size: 26px; }
+.dm-card strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 23px; line-height: 1.02; }
+.dm-text { font-size: 13.5px; font-weight: 300; color: #3D3D3D; line-height: 1.55; }
+.dm-card em { font-style: normal; margin-top: auto; padding-top: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; color: #D94F3D; }
+@media (max-width: 900px) { .do-more-grid { grid-template-columns: 1fr; } .do-more h2 { font-size: 32px; } }
+
 /* SITE NAV BAR (same on every page) */
 .site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
 .site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -527,7 +599,10 @@ span[data-lang="es"] { display: none; }
 <div class="hero-left">
 <h1><span style="font-size:0.5em; display:block; color:#1C1C1C; letter-spacing:0.05em; margin-bottom:4px;"><span data-lang="en">IT'S TIME FOR A BALTIMORE</span><span data-lang="es">Es el Momento para un Baltimore</span></span><span><span data-lang="en">SMALL BUSINESS <span style="white-space:nowrap;">BILL OF RIGHTS</span></span><span data-lang="es">Small Business <span style="white-space:nowrap;">Bill of Rights</span></span></span></h1>
 <p class="hero-sub"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors because of unchecked predatory landlords. They <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank">force them to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">even change the locks</a> with business property still inside. This leads to closures and hundreds of vacant spaces, often for years. Nobody expects running a small business to be easy, but a rigged system makes it 10x harder. It’s time for us to say enough is enough.</span><span data-lang="es">Los establecimientos de nuestro barrio —esos que le dan su encanto a Charm City— corren el riesgo constante de cerrar sus puertas debido a propietarios abusivos que actúan sin control. Ellos <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a><a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank"> obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Todo esto deriva en cierres y en la existencia de cientos de locales vacíos, a menudo durante años. Es hora de que digamos basta ya.</span></p>
-<span><p class="hero-sub"><span data-lang="en"><a href="https://gofundme.com/f/defend-baltimore-small-businesses-now/cl/o?attribution_id=sl:3973e350-e1f2-4c53-95d9-b8d3462b8bc9&lang=en_US&ts=1783637454&utm_campaign=man_sharesheet_dash&utm_content=amp20_t1&utm_medium=customer&utm_source=copy_link" target="_blank" rel="noopener"> <button class="fund-button">Support us on GoFundMe</button></a></span><span data-lang="es"><a href="https://www.gofundme.com/f/defend-baltimore-small-businesses-now/cl/o?attribution_id=sl:3973e350-e1f2-4c53-95d9-b8d3462b8bc9&lang=en_US&ts=1783637454&utm_campaign=man_sharesheet_dash&utm_content=amp20_t1&utm_medium=customer&utm_source=copy_link"> <button class="fund-button">Apóyanos en GoFundMe</button></a></span></p></span>
+<div class="hero-ctas">
+<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en">✊ Send a Letter</span><span data-lang="es">✊ Envía tu Carta</span></button>
+<a class="hero-link" href="#asks"><span data-lang="en">See what we're asking for &darr;</span><span data-lang="es">Mira lo que pedimos &darr;</span></a>
+</div>
 <div style="display:flex; align-items:center; gap:10px; margin-top:4px; justify-content:center;">
 <img src="assets/coalition-banner.png" alt="B'More Small Business Coalition logo" style="width:28px; height:28px; object-fit:contain; border-radius:6px;">
 <span style="font-family:'Archivo Black', sans-serif; font-size:10px; color:#666; letter-spacing:0.18em; text-transform:uppercase;"><span data-lang="en">An initiative of the B'More Small Business Coalition</span><span data-lang="es">Una iniciativa de la B'More Small Business Coalition</span></span>
@@ -553,8 +628,8 @@ span[data-lang="es"] { display: none; }
 <div class="stats-bar">
 <div class="stats-inner">
 <div class="stat">
-<div class="stat-number">$0</div>
-<div class="stat-sentence"><span data-lang="en">That's how much legal protection Baltimore commercial tenants currently have.</span><span data-lang="es">Así de poca protección legal tienen actualmente los inquilinos comerciales de Baltimore.</span></div>
+<div class="stat-number"><span data-lang="en">Almost none</span><span data-lang="es">Casi nada</span></div>
+<div class="stat-sentence"><span data-lang="en">That's how much legal protection Baltimore commercial tenants have today.</span><span data-lang="es">Esa es la protección legal que tienen hoy los inquilinos comerciales de Baltimore.</span></div>
 </div>
 <div class="stat">
 <div class="stat-number">12%</div>
@@ -569,19 +644,10 @@ span[data-lang="es"] { display: none; }
 </div>
 
 <div class="content">
-<div style="display:flex; align-items:center; gap:12px; margin-bottom:28px; padding:16px 20px; background:#FFFFFF; border-left:12px solid #E8A838; border:2px solid #1C1C1C; border-left-width:12px; box-shadow:5px 5px 0 #1C1C1C;">
-<div style="font-size:28px;"></div>
-<div style="font-size:16px; color:#3D3D3D; line-height:1.5;"><strong style="color:#1C1C1C;"><span data-lang="en">Every $100 spent locally keeps $48 in Baltimore.</span><span data-lang="es">Cada $100 gastado localmente mantiene $48 en Baltimore.</span></strong> <span data-lang="en">Spend it at a chain? Less than $14 stays here.</span><span data-lang="es">¿Gastarlo en una cadena? Menos de $14 se queda aquí.</span></div>
-</div>
-
-<p class="intro-text">
-<span data-lang="en">Baltimore's small businesses don't just create jobs — <strong>every $100 spent at a local Baltimore business keeps $48 circulating in our local economy.</strong> Independent businesses are the tax base, the community anchors, and the soul of neighborhoods across this city. And right now, they have <strong>almost no legal protection</strong> against a landlord who wants to push them out or charge them unfairly. This absence of basic legal protections for commercial tenants is one reason for the scores of vacant storefronts, and one Baltimore City Council can actually fix.</span>
-<span data-lang="es">Las pequeñas empresas de Baltimore no solo crean empleos: <strong>por cada 100 dólares que se gastan en una empresa local de la ciudad, 48 dólares permanecen circulando en nuestra economía local.</strong> Los negocios independientes constituyen la base impositiva, los pilares de la comunidad y el alma de los barrios de toda la ciudad. Sin embargo, en la actualidad <strong>carecen prácticamente de protección legal</strong> frente a los propietarios que pretenden expulsarlos o cobrarles tarifas injustas. Esta falta de garantías legales básicas para los arrendatarios comerciales es una de las causas de la gran cantidad de locales vacíos, un problema que el Concejo Municipal de Baltimore tiene la capacidad de solucionar.</span>
-</p>
-
 <div class="news">
 <h2><span data-lang="en">In the News</span><span data-lang="es">En las noticias</span></h2>
 
+<div class="news-swipe"><span data-lang="en">Swipe for more &rarr;</span><span data-lang="es">Desliza para ver más &rarr;</span></div>
 <div class="publication-cards">
 <div class="publication-card">
 <a class="publication-photo" href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/beat.jpg" alt="" loading="lazy" width="900" height="675"></a>
@@ -616,216 +682,6 @@ span[data-lang="es"] { display: none; }
 <span data-lang="es"><h4>"Se necesita una eternidad para encontrar un espacio, finalmente se encuentra uno y luego comienza la burocracia", dijo Mobley. "Finalmente se abre después de lidiar con toda la burocracia, y espero que tenga un buen propietario porque la ciudad de Baltimore prácticamente no tiene protecciones para los inquilinos comerciales".</h4> <br /><p>Taylor Epps</p></span>
 </div>
 </div>
-</div>
-
-<div class="problems">
-<h2><span data-lang="en">4 ISSUES WE CAN FIX</span><span data-lang="es">Las Reglas Están en Nuestra Contra</span></h2>
-
-<div class="problem-item">
-<div class="problem-number">1</div>
-<div class="problem-text">
-<strong><span data-lang="en">Almost anything a bad landlord does here is legal</span><span data-lang="es">Casi todo lo que hace un mal arrendador aquí es legal</span></strong>
-<p><span data-lang="en">Landlords <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">refuse lease renewals without cause</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">spike rents overnight</a>, and even <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">change the locks</a> with your property still inside. <span class="hl">All of it is legal here.</span> A lease can stick you with a <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">$15,000 repair bill for a building you don't own</a>. You pour tens of thousands into a space, and <span class="hl">it can be taken from you on a whim.</span></span><span data-lang="es">Los arrendadores <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">se niegan a renovar el contrato sin dar razones</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">suben la renta de un día para otro</a>, y hasta <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cambian las cerraduras</a> con tus cosas todavía adentro. <span class="hl">Todo eso es legal aquí.</span> Un contrato te puede dejar una <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cuenta de $15,000 por reparar un edificio que no es tuyo</a>. Metes decenas de miles de dólares en un local y <span class="hl">te lo pueden quitar por capricho.</span></span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">2</div>
-<div class="problem-text">
-<strong><span data-lang="en">Nothing stops an owner from sitting on an empty storefront</span><span data-lang="es">Nada impide que un dueño deje un local vacío por años</span></strong>
-<p><span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. <span class="hl">A storefront that's simply empty doesn't qualify.</span> An owner can keep one dark for years, without so much as a for-lease sign, and pay the ordinary rate. <span class="hl">Every dark window pulls foot traffic off the block</span> and makes it harder for the shop next door.</span><span data-lang="es">El impuesto de Baltimore a propiedades vacías solo alcanza a los edificios que la ciudad ya citó por deterioro. <span class="hl">Un local que simplemente está vacío no califica.</span> Un dueño lo puede tener cerrado por años, sin poner ni un letrero de "se renta", y sigue pagando la tasa normal. <span class="hl">Cada local apagado le quita gente a la cuadra</span> y le hace la vida más difícil al negocio de al lado.</span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">3</div>
-<div class="problem-text">
-<strong><span data-lang="en">The city makes you fight your way in</span><span data-lang="es">La ciudad te hace pelear solo para poder abrir</span></strong>
-<p><span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. <span class="hl">The process can stretch past six months, and rent comes due every one of them.</span> There are offices you can call, but none of them can move your permit. <span class="hl">You get counseling, not a decision.</span></span><span data-lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por oficinas que no se comunican entre sí. <span class="hl">El proceso se puede alargar más de seis meses, y la renta se paga cada uno de esos meses.</span> Sí hay oficinas a las que puedes llamar, pero ninguna puede destrabar tu permiso. <span class="hl">Te dan orientación, no una respuesta.</span></span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">4</div>
-<div class="problem-text">
-<strong><span data-lang="en">The money exists. It just doesn't reach us.</span><span data-lang="es">El dinero existe. Simplemente no nos llega.</span></strong>
-<p><span data-lang="en"><span class="hl">Nearly $2 million in state funding goes unspent in Baltimore every year</span>, by the state's own account, and local grant programs go under-applied. The programs exist. <span class="hl">The capacity to reach and distribute to owners doesn't.</span></span><span data-lang="es"><span class="hl">Casi $2 millones en fondos estatales se quedan sin gastar en Baltimore cada año</span>, según el propio estado, y a los programas de subvenciones locales se postula muy poca gente. Los programas existen. <span class="hl">Lo que falta es la capacidad de llegar a los dueños y hacerles llegar el dinero.</span></span></p>
-</div>
-</div>
-</div>
-
-<div class="demands">
-<div style="background:#1C1C1C; margin:0 -40px 28px; padding:28px 40px;">
-<div style="font-family:'Archivo Black', sans-serif; font-size:40px; letter-spacing:0.02em; color:white; line-height:1;"><span data-lang="en">WHAT WE'RE FIGHTING FOR</span><span data-lang="es">Por Qué Estamos Luchando</span></div>
-</div>
-
-<div class="accordion-demands">
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">📋</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">1. SCALING NOTICE &amp; EVICTION PROTECTIONS</span><span data-lang="es">I.AVISO DE ESCALA Y PROTECCIONES CONTRA EL DESALOJO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A flat 90-day notice for any rent increase, lease termination or eviction. Landlords must give tenants official city materials on the eviction process and their rights. Tenants have the first right to purchase the property when it goes for sale.</span><span data-lang="es">Un aviso fijo de 90 días para cualquier aumento de renta, terminación de contrato o desalojo. Los propietarios deben entregar a los inquilinos materiales oficiales de la ciudad sobre el proceso de desalojo y sus derechos. Los inquilinos tienen el primer derecho a comprar la propiedad cuando se ponga en venta.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Landlords have unchecked authority to dramatically increase rent or terminate/not renew leases without notice. This leaves businesses unable to plan ahead or budget, often leading to closures. We want 90-day warning before any rent increase, lease termination, or eviction.</span><span data-lang="es">Los propietarios tienen autoridad ilimitada para aumentar drásticamente la renta o terminar/no renovar contratos sin aviso. Esto deja a los negocios sin capacidad de planificar ni presupuestar, y a menudo lleva al cierre. Queremos un aviso de 90 días antes de cualquier aumento de renta, terminación de contrato o desalojo.</span></strong></p>
-<p><span data-lang="en">No small business should be forced out by an overnight jump in overhead or an unpredictable displacement. We are mirroring this off current Baltimore residential lease protections. What we're asking for:</span><span data-lang="es">Ningún pequeño negocio debería ser expulsado por un salto repentino en sus gastos ni por un desplazamiento impredecible. Estamos reflejando esto en las protecciones residenciales vigentes de Baltimore. Lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A flat 90-day notice for any rent increase, lease termination or eviction</strong> so businesses have real time to plan. Mirrored off current Maryland Rent Increase Notification Law.</span><span data-lang="es"><strong>Un aviso fijo de 90 días para cualquier aumento de renta, terminación de contrato o desalojo</strong> para que los negocios tengan tiempo real de planificar. Basado en la actual Ley de Notificación de Aumento de Renta de Maryland.</span></li>
-<li><span data-lang="en"><strong>Landlords must give tenants official city materials</strong> on the eviction process, their rights, and how to avoid eviction.</span><span data-lang="es"><strong>Los propietarios deben entregar a los inquilinos materiales oficiales de la ciudad</strong> sobre el proceso de desalojo, sus derechos y cómo evitarlo.</span></li>
-<li><span data-lang="en"><strong>Extend Baltimore's residential right-of-first-refusal:</strong> landlords must offer the current tenant a chance to purchase the property and include a fair price and reasonable terms.</span><span data-lang="es"><strong>Extender el derecho de primera opción residencial de Baltimore:</strong> los propietarios deben ofrecer al inquilino actual la oportunidad de comprar la propiedad, con un precio justo y términos razonables.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🛡️</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">2. ANTI-HARASSMENT &amp; LEASE PROTECTIONS</span><span data-lang="es">II. PROTECCIONES CONTRA EL ACOSO Y EN EL CONTRATO DE ARRENDAMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">Scaling fines for harassment. Includes creating unreasonable lease terms, filing nonsense court proceedings, and messing with tenant's utilities (yes, this happens!)</span><span data-lang="es">Multas escalonadas por acoso. Incluye imponer términos de contrato abusivos, presentar demandas sin sentido y manipular los servicios básicos del inquilino (¡sí, esto pasa!)</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Bad-faith landlord tactics are legal in Baltimore. We want scaling penalties up to $50,000.</span><span data-lang="es">Las tácticas de mala fe de los propietarios son legales en Baltimore. Queremos penalidades escalonadas de hasta $50,000.</span></strong></p>
-<p><span data-lang="en">In <a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">New York</a>, this law was proposed and passed in response to landlords shutting off commercial units' heat in winter or burying them in court proceedings in order to make them give up and leave. Both actions are completely legal in Baltimore. We're calling for civil penalties up to $50,000 for such tactics designed to push tenants out. Here's what we're asking for:</span><span data-lang="es">En <a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Nueva York</a>, esta ley se propuso y aprobó en respuesta a propietarios que cortaban la calefacción de locales comerciales en invierno o los enterraban en procedimientos judiciales para obligarlos a rendirse e irse. Ambas acciones son completamente legales en Baltimore. Exigimos penalidades civiles de hasta $50,000 por tácticas diseñadas para expulsar inquilinos. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>Outlaw tactics meant to force a business to leave or waive their rights</strong> under a lease or applicable law.</span><span data-lang="es"><strong>Prohibir las tácticas destinadas a forzar la salida de un negocio o hacerle renunciar a sus derechos</strong> bajo el contrato o la ley aplicable.</span></li>
-<li><span data-lang="en"><strong>Scaling fines by offense:</strong> $10,000 for a first violation, up to $50,000 for repeated.</span><span data-lang="es"><strong>Multas escalonadas por infracción:</strong> $10,000 por la primera violación, hasta $50,000 por reincidencia.</span></li>
-<li><span data-lang="en"><strong>Limits on what landlords can charge upfront</strong> for security deposits, personal guarantees, and letters of credit.</span><span data-lang="es"><strong>Límites a lo que los propietarios pueden cobrar por adelantado</strong> en depósitos de seguridad, garantías personales y cartas de crédito.</span></li>
-<li><span data-lang="en"><strong>Protections shouldn't depend on finding a lawyer.</strong> Small businesses can file a free complaint and have the city investigate and fine violators directly, or take landlords to court themselves, where winning tenants get damages and their legal fees paid by the landlord.</span><span data-lang="es"><strong>Las protecciones no deberían depender de conseguir un abogado.</strong> Los pequeños negocios pueden presentar una queja gratuita y hacer que la ciudad investigue y multe directamente a los infractores, o llevar al propietario a la corte, donde los inquilinos que ganan reciben daños y el propietario paga sus honorarios legales.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🔧</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">3. BASIC MAINTENANCE STANDARDS</span><span data-lang="es">III. NORMAS BÁSICAS DE MANTENIMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A nonwaivable landlord obligation to maintain the property's structure with reasonable requirements to repair in a timely manner.</span><span data-lang="es">Una obligación irrenunciable del propietario de mantener la estructura del inmueble, con requisitos razonables de reparación oportuna.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Landlords can pass all building repair bills to tenants. We want nonwaivable core repair standards and emergency reimbursement rights.</span><span data-lang="es">Los propietarios pueden traspasar todas las facturas de reparación a los inquilinos. Queremos estándares básicos de reparación irrenunciables y derechos de reembolso de emergencia.</span></strong></p>
-<p><span data-lang="en">In Victoria, Australia, a comprehensive repair-duty law was established so small businesses don't inherit a landlord's crumbling infrastructure. In Baltimore, a landlord can legally write a commercial lease that sticks a small business with a $15,000 AC repair bill or a burst water main that shuts them down for weeks with zero financial floor. We're calling for a nonwaivable framework to protect local retail and service storefronts from devastating capital expenses. Here's what we're asking for:</span><span data-lang="es">En Victoria, Australia, se estableció una ley integral de deber de reparación para que los pequeños negocios no hereden la infraestructura deteriorada del propietario. En Baltimore, un propietario puede redactar legalmente un contrato comercial que le imponga a un pequeño negocio una factura de $15,000 por reparación de aire acondicionado o una tubería rota que lo cierre por semanas, sin ningún piso financiero. Exigimos un marco irrenunciable que proteja a los locales minoristas y de servicios de gastos de capital devastadores. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A nonwaivable landlord obligation to maintain the property's structure</strong> (roof and walls), core utilities, and HVAC systems. Landlords are presumed responsible for these systems unless they can document damage caused by tenant misuse or neglect. Any lease clause shifting these costs to the tenant is void and unenforceable.</span><span data-lang="es"><strong>Una obligación irrenunciable del propietario de mantener la estructura del inmueble</strong> (techo y paredes), los servicios básicos y los sistemas de climatización. Se presume la responsabilidad del propietario sobre estos sistemas salvo que pueda documentar daños causados por mal uso o negligencia del inquilino. Cualquier cláusula del contrato que traslade estos costos al inquilino es nula e inaplicable.</span></li>
-<li><span data-lang="en"><strong>An emergency repair pathway allowing tenants to independently fix urgent, operational faults</strong> that threaten their business, with mandatory landlord reimbursement within 14 days.</span><span data-lang="es"><strong>Una vía de reparación de emergencia que permita a los inquilinos resolver por su cuenta fallas urgentes y operativas</strong> que amenacen su negocio, con reembolso obligatorio del propietario dentro de 14 días.</span></li>
-<li><span data-lang="en"><strong>A tenant duty to promptly report damage or malfunction in writing.</strong> Landlords aren't responsible for deterioration a tenant knew about and failed to report, and the presumption above applies only where the landlord had notice and opportunity to act.</span><span data-lang="es"><strong>Un deber del inquilino de reportar por escrito y sin demora cualquier daño o falla.</strong> Los propietarios no responden por deterioros que el inquilino conocía y no reportó, y la presunción anterior aplica solo donde el propietario tuvo aviso y oportunidad de actuar.</span></li>
-<li><span data-lang="en"><strong>Automatic rent suspension, proportional to how much of the space is unusable,</strong> when a storefront is rendered unusable by building damage the tenant didn't cause, alongside options to terminate the lease early or seek compensation for documented losses caused by landlord neglect.</span><span data-lang="es"><strong>Suspensión automática de renta, proporcional a la porción del espacio inutilizable,</strong> cuando un local queda inservible por daños que el inquilino no causó, junto con opciones de terminar el contrato anticipadamente o buscar compensación por pérdidas documentadas causadas por negligencia del propietario.</span></li>
-<li><span data-lang="en"><strong>Enforcement through free city-supported mediation</strong> for landlord-tenant disputes, with the courts as backstop.</span><span data-lang="es"><strong>Aplicación mediante mediación gratuita apoyada por la ciudad</strong> para disputas entre propietario e inquilino, con los tribunales como respaldo.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🧭</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">4. COMMERCIAL BUREAUCRACY ASSISTANCE, FAIR STANDARDS, &amp; LEASE ACCESSIBILITY</span><span data-lang="es">IV. ASISTENCIA EN TRÁMITES COMERCIALES, NORMAS EQUITATIVAS Y ACCESIBILIDAD A LOS CONTRATOS DE ARRENDAMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A dedicated advocacy office, lease templates, and mandatory translation.</span><span data-lang="es">Una oficina de apoyo dedicada, contratos modelo y traducción obligatoria.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Small businesses have next to no help navigating city red tape. We want a dedicated advocacy office, lease templates, and mandatory translation.</span><span data-lang="es">Los pequeños negocios casi no tienen ayuda para navegar la burocracia municipal. Queremos una oficina de apoyo dedicada, contratos modelo y traducción obligatoria.</span></strong></p>
-<p><span data-lang="en">Starting a business in Baltimore means battling a maze of permits, Health, Fire, and Zoning, with zero guidance. We're calling for a centralized support system to help local entrepreneurs navigate city hall and understand their leases. Here's what we're asking for:</span><span data-lang="es">Abrir un negocio en Baltimore significa enfrentar un laberinto de permisos entre Salud, Bomberos y Zonificación, sin ninguna orientación. Exigimos un sistema centralizado de apoyo que ayude a los emprendedores locales a navegar la alcaldía y entender sus contratos. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A one-stop small business portal on the city website</strong> with lease templates, tenant rights guides, available grants, health department requirements, and permitting instructions.</span><span data-lang="es"><strong>Un portal único para pequeños negocios en el sitio web de la ciudad</strong> con contratos modelo, guías de derechos del inquilino, subvenciones disponibles, requisitos del departamento de salud e instrucciones de permisos.</span></li>
-<li><span data-lang="en"><strong>An official city commercial lease template in English,</strong> so every entrepreneur has a clear example of fair leasing terms.</span><span data-lang="es"><strong>Un contrato comercial modelo oficial de la ciudad en inglés,</strong> para que todo emprendedor tenga un ejemplo claro de términos de arrendamiento justos.</span></li>
-<li><span data-lang="en"><strong>Landlords must provide the lease in Spanish</strong> using the city's template, expanding to other languages once they reach 3% of the population, matching the statutory triggers found in the Maryland Language Access Law and Baltimore City Language Access Ordinance.</span><span data-lang="es"><strong>Los propietarios deben proporcionar el contrato en español</strong> usando la plantilla de la ciudad, ampliándose a otros idiomas una vez que alcancen el 3% de la población, conforme a los umbrales legales de la Ley de Acceso Lingüístico de Maryland y la Ordenanza de Acceso Lingüístico de Baltimore.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🏚️</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">5. VACANT STOREFRONT ACCOUNTABILITY</span><span data-lang="es">V. RESPONSABILIDAD SOBRE LOCALES COMERCIALES VACÍOS</span></span>
-<span class="accordion-teaser"><span data-lang="en">A tax on landlords with any long term empty storefronts, and a credit to ones with long term tenants.</span><span data-lang="es">Un impuesto a los propietarios con locales vacíos a largo plazo, y un crédito para quienes conservan inquilinos a largo plazo.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Keeping storefronts dark shouldn't be profitable. We want to penalize landlords who hoard space, not good faith landlords who can't find a tenant, and reward landlords who keep local businesses in place.</span><span data-lang="es">Mantener los locales vacíos no debería ser rentable. Queremos penalizar a los propietarios que acaparan espacio, no a los de buena fe que no encuentran inquilino, y premiar a quienes mantienen negocios locales en su lugar.</span></strong></p>
-<p><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/baltimore-city-council-approves-tax-hike-vacant-homes/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore City just passed a vacancy tax</a> on abandoned residential properties. We're asking City Council to apply that same logic to commercial storefronts, drawing on models that have worked in San Francisco and Washington DC:</span><span data-lang="es"><a href="https://www.cbsnews.com/baltimore/news/baltimore-city-council-approves-tax-hike-vacant-homes/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore acaba de aprobar un impuesto de vacancia</a> sobre propiedades residenciales abandonadas. Pedimos al Concejo Municipal que aplique esa misma lógica a los locales comerciales, siguiendo modelos que han funcionado en San Francisco y Washington DC:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A tax on storefronts empty for more than 6 months,</strong> increasing each year they stay that way. Landlords actively marketing their space for lease or sale in good faith get a temporary exemption: proof required (broker listing or commercial platform, records of showings and inquiry responses, renewed annually) and a two-year limit so it can't be gamed. Fake listings, refusal to show or negotiate, or lease terms designed to prevent any realistic transaction don't count as marketing.</span><span data-lang="es"><strong>Un impuesto a los locales vacíos por más de 6 meses,</strong> que aumenta cada año que sigan así. Los propietarios que comercialicen activamente su espacio de buena fe obtienen una exención temporal: se requiere prueba (publicación de corredor o plataforma comercial, registros de visitas y respuestas a consultas, renovada anualmente) y un límite de dos años para que no se abuse. Publicaciones falsas, negarse a mostrar o negociar, o términos diseñados para impedir cualquier transacción realista no cuentan como comercialización.</span></li>
-<li><span data-lang="en"><strong>Every storefront owner files vacancy status annually,</strong> with penalties for not filing, so the city knows what's actually vacant.</span><span data-lang="es"><strong>Cada propietario de local declara anualmente su estado de vacancia,</strong> con penalidades por no presentarla, para que la ciudad sepa qué está realmente vacío.</span></li>
-<li><span data-lang="en"><strong>The clock pauses for properties in probate, title litigation, or guardianship proceedings,</strong> verified by court records, and for documented renovation or redevelopment, verified by permits. Nobody gets taxed on a building they legally can't lease or sell, or one they're actively fixing up.</span><span data-lang="es"><strong>El reloj se detiene para propiedades en sucesión, litigio de título o procedimientos de tutela,</strong> verificados por registros judiciales, y para renovación o reurbanización documentada, verificada por permisos. Nadie paga impuestos por un edificio que legalmente no puede arrendar ni vender, o que está reparando activamente.</span></li>
-<li><span data-lang="en"><strong>Corridors with sustained high vacancy get an extended runway</strong> before the tax applies, designated annually using the annual filing data.</span><span data-lang="es"><strong>Los corredores con alta vacancia sostenida reciben un plazo extendido</strong> antes de que aplique el impuesto, designados anualmente con los datos de las declaraciones.</span></li>
-<li><span data-lang="en"><strong>A one-time hardship deferral of up to 18 months</strong> for owners facing serious illness, death in the family, or incapacity. Individuals only, not LLCs, with documentation. No combination of exemptions and deferrals extends beyond three years total.</span><span data-lang="es"><strong>Un aplazamiento único por dificultad de hasta 18 meses</strong> para propietarios que enfrenten enfermedad grave, fallecimiento familiar o incapacidad. Solo personas físicas, no LLC, con documentación. Ninguna combinación de exenciones y aplazamientos supera los tres años en total.</span></li>
-<li><span data-lang="en"><strong>A tax credit for landlords who keep the same tenant year after year,</strong> growing with each consecutive year up to a cap.</span><span data-lang="es"><strong>Un crédito fiscal para propietarios que conservan al mismo inquilino año tras año,</strong> creciente con cada año consecutivo hasta un tope.</span></li>
-<li><span data-lang="en"><strong>A Baltimore Small Business Assistance Fund,</strong> paid for by vacancy tax revenue, covering buildouts, equipment, and first-year costs. Corridors above the vacancy threshold get first priority: the tax collects from landlords hoarding space where demand is strong and invests it where vacancy is worst.</span><span data-lang="es"><strong>Un Fondo de Asistencia para Pequeños Negocios de Baltimore,</strong> financiado con los ingresos del impuesto de vacancia, que cubra remodelaciones, equipo y costos del primer año. Los corredores por encima del umbral de vacancia tienen prioridad: el impuesto se cobra a los propietarios que acaparan espacio donde la demanda es fuerte y se invierte donde la vacancia es peor.</span></li>
-<li><span data-lang="en"><strong>A public vacant storefront database,</strong> built by expanding the Baltimore Development Corporation's existing system, so residents and policymakers can see where vacancies are concentrated. Annual filings feed this database.</span><span data-lang="es"><strong>Una base de datos pública de locales vacíos,</strong> construida ampliando el sistema existente de la Baltimore Development Corporation, para que residentes y legisladores vean dónde se concentran las vacancias. Las declaraciones anuales alimentan esta base de datos.</span></li>
-</ul>
-</div>
-</div>
-
-</div>
-
-<div style="font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#666; margin:28px 0 16px; display:flex; align-items:center; gap:10px;"><span style="display:block; width:28px; height:2px; background:#D94F3D; flex-shrink:0;"></span><span data-lang="en">Maryland General Assembly</span><span data-lang="es">Asamblea General de Maryland</span></div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🏠</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">6. ABSENTEE OWNER ACCOUNTABILITY</span><span data-lang="es">VI. RESPONSABILIDAD DEL PROPIETARIO AUSENTE</span></span>
-<span class="accordion-teaser"><span data-lang="en">Higher property tax rate for the out-of-state landlords not paying Maryland income tax.</span><span data-lang="es">Una tasa de impuesto a la propiedad más alta para propietarios de fuera del estado que no pagan impuesto sobre la renta de Maryland.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Owners who leave commercial property vacant while living or operating outside Maryland should pay a higher vacancy rate, and Baltimoreans deserve to know who actually owns their Main Streets. We want the City Council to pass a resolution urging Baltimore's state delegation to act in Annapolis.</span><span data-lang="es">Los propietarios que dejan vacía una propiedad comercial mientras viven u operan fuera de Maryland deberían pagar una tasa de vacancia más alta, y los baltimorenses merecen saber quién es realmente dueño de sus calles principales. Queremos que el Concejo Municipal apruebe una resolución instando a la delegación estatal de Baltimore a actuar en Annapolis.</span></strong></p>
-<p><span data-lang="en">We welcome investment that activates properties. This targets those who unfairly profit from them. A landlord who keeps a storefront leased and maintained has nothing to worry about here, no matter where they live. This is for the ones sitting on empty buildings from three states away. We're asking for:</span><span data-lang="es">Damos la bienvenida a la inversión que activa propiedades. Esto apunta a quienes se benefician injustamente de ellas. Un propietario que mantiene su local arrendado y en buen estado no tiene nada que temer aquí, viva donde viva. Esto es para quienes acaparan edificios vacíos desde tres estados de distancia. Pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>An absentee surcharge on the vacancy tax above,</strong> so a vacant storefront held by an out-of-state owner pays more than one held by an owner down the block. Tying the higher rate to vacancy plus absentee ownership, rather than residency alone, is <a href="https://law.justia.com/codes/new-york/2006/new-york-city-administrative-code-new/adc011-238_11-238.html" target="_blank" style="color:#3D3D3D; text-decoration:underline;">the approach that has held up legally in other jurisdictions</a>.</span><span data-lang="es"><strong>Un recargo por ausentismo sobre el impuesto de vacancia anterior,</strong> para que un local vacío en manos de un dueño de fuera del estado pague más que uno de un dueño de la misma cuadra. Vincular la tasa más alta a la vacancia más la propiedad ausente, y no solo a la residencia, es <a href="https://law.justia.com/codes/new-york/2006/new-york-city-administrative-code-new/adc011-238_11-238.html" target="_blank" style="color:#3D3D3D; text-decoration:underline;">el enfoque que se ha sostenido legalmente en otras jurisdicciones</a>.</span></li>
-<li><span data-lang="en"><strong>Look-through rules so the surcharge applies to the real people</strong> behind an LLC or trust, identified through the annual vacancy filings, and can't be dodged by spending $100 on a Maryland shell company.</span><span data-lang="es"><strong>Reglas de transparencia para que el recargo aplique a las personas reales</strong> detrás de una LLC o fideicomiso, identificadas mediante las declaraciones anuales de vacancia, y no se evada gastando $100 en una empresa fantasma de Maryland.</span></li>
-<li><span data-lang="en"><strong>A dedicated share of surcharge revenue for audits and enforcement,</strong> with the remainder flowing to the Small Business Assistance Fund. Cities that skipped the enforcement step collected a fraction of what they projected.</span><span data-lang="es"><strong>Una parte dedicada de los ingresos del recargo para auditorías y fiscalización,</strong> con el resto destinado al Fondo de Asistencia para Pequeños Negocios. Las ciudades que se saltaron el paso de fiscalización recaudaron una fracción de lo proyectado.</span></li>
-</ul>
-<div style="margin-top:16px; padding:16px 20px; border:2px solid #D94F3D; font-size:13px; line-height:1.6;">
-<span data-lang="en"><strong style="color:#D94F3D;">Why this one goes through Annapolis:</strong> Maryland's constitution requires uniform property tax rates, and only the General Assembly can create new subclasses. That's why Baltimore's delegates fought from 2010 to 2023 just to win the authority to tax cited vacants at a higher rate, and why the city could act on Section V the moment that law passed in 2024. A surcharge based on who owns the building follows the same path. So we're asking the Council to formally call on Baltimore's state delegation to introduce it.</span><span data-lang="es"><strong style="color:#D94F3D;">Por qué esto pasa por Annapolis:</strong> la constitución de Maryland exige tasas uniformes de impuesto a la propiedad, y solo la Asamblea General puede crear nuevas subclases. Por eso los delegados de Baltimore lucharon de 2010 a 2023 solo para obtener la autoridad de gravar los vacantes citados a una tasa mayor, y por eso la ciudad pudo actuar sobre la Sección V en cuanto esa ley pasó en 2024. Un recargo basado en quién es dueño del edificio sigue el mismo camino. Por eso pedimos al Concejo que llame formalmente a la delegación estatal de Baltimore a presentarlo.</span></div>
-</div>
-</div>
-
-
-<div class="precedent">
-<h2><span data-lang="en">Let’s make Baltimore a leader in small business protections.</span><span data-lang="es">Hagamos de Baltimore un líder en la protección de las pequeñas empresas.</span></h2>
-
-<div class="city-cards">
-<div class="city-card">
-<div class="city-name">🗽 <span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
-<p><span data-lang="en"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Commercial Tenant Anti-Harassment Law</a> bans bad-faith tactics with civil penalties up to <strong>$50,000</strong>, plus free legal aid through the Dept. of Small Business Services.</span>
-<span data-lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
-</div>
-<div class="city-card">
-<div class="city-name">🌉 San Francisco</div>
-<p><span data-lang="en"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Enacted an annual tax on owners of commercial spaces that have been vacant for more than six months of a tax year.</a></span>
-<span data-lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
-</div>
-<div class="city-card">
-<div class="city-name">🌳 Oakland, CA</div>
-<p><span data-lang="en"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Voters passed a vacant property tax in 2018 by a <strong>70% majority</strong></a> — up to $6,000 a year per parcel, including vacant ground-floor storefronts. It now raises roughly <strong>$6 million a year</strong>.</span>
-<span data-lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
-</div>
-</div>
-<div class="mamdani-note">
-<span data-lang="en"><strong>Cities are finding new ways to make absentee property owners pay their fair share.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">New York City Mayor Zohran Mamdani just enacted a pied-à-terre tax on luxury second homes owned by non-residents — backed by <strong>93% of New Yorkers</strong> and projected to raise <strong>$500 million a year</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">San Francisco's vacant storefront tax has already collected $5 million</a> — and vacancy rates are dropping. The principle is the same one we're applying here: if you profit from a city without living in it or investing in its community, you owe more back. Baltimore can apply that same logic to absentee commercial landlords letting our storefronts rot.</span>
-<span data-lang="es"><strong>Las ciudades están encontrando nuevas formas de asegurar que los propietarios ausentes paguen lo que les corresponde.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El alcalde de la ciudad de Nueva York, Zohran Mamdani, acaba de implementar un impuesto a las segundas residencias de lujo propiedad de no residentes; una medida respaldada por el <strong>93 % de los neoyorquinos</strong> y con la que se prevé recaudar <strong>500 millones de dólares al año</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El impuesto de San Francisco a los locales comerciales vacíos ya ha recaudado 5 millones de dólares.</a> — y las tasas de desocupación están disminuyendo. El principio es el mismo que aplicamos aquí: si obtienes beneficios de una ciudad sin vivir en ella ni invertir en su comunidad, debes retribuir más. Baltimore puede aplicar esa misma lógica a los propietarios comerciales ausentes que dejan que nuestros negocios se deterioren.</span>
-</div>
-</div>
-
-<!-- ENERGY COSTS WIDGET -->
-<div class="energy-costs">
-<h2><span data-lang="en">What BGE Bills Businesses for Electricity</span><span data-lang="es">Lo que BGE cobra a los negocios por la electricidad</span></h2>
-<iframe id="bge-widget" src="https://bge-report.districtdata.co/?embed=true" title="BGE Electricity Revenue vs Consumption" loading="lazy"></iframe>
 </div>
 
 <div class="supporters">
@@ -950,11 +806,122 @@ We’re asking you to join us - or at least learn more.
 <div class="logo-slot" aria-hidden="true"><img src="assets/businesses/district-data.png" alt=""></div>
 </div>
 </div>
-<div class="add-logo-note">
-<strong><span data-lang="en">Own a Baltimore small business?</span><span data-lang="es">¿Tienes un pequeño negocio en Baltimore?</span></strong> <span data-lang="en">Fill out this quick form and we'll reach out to get your logo on this page.</span><span data-lang="es">Llena este breve formulario y nos comunicaremos para incluir tu logo en esta página.</span>
-<div style="margin-top:16px;">
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;" style="display:block; background:#D94F3D; color:#FFFFFF; border:2px solid #FFFFFF; padding:14px 24px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:22px; letter-spacing:0.06em; text-align:center; text-decoration:none;"><span data-lang="en">Add My Business</span><span data-lang="es">Añade Mi Negocio</span></a>
 </div>
+
+<p class="intro-text">
+<span data-lang="en">Baltimore's small businesses don't just create jobs — <strong>every $100 spent at a local Baltimore business keeps $48 circulating in our local economy.</strong> Independent businesses are the tax base, the community anchors, and the soul of neighborhoods across this city. And right now, they have <strong>almost no legal protection</strong> against a landlord who wants to push them out or charge them unfairly. This absence of basic legal protections for commercial tenants is one reason for the scores of vacant storefronts, and one Baltimore City Council can actually fix.</span>
+<span data-lang="es">Las pequeñas empresas de Baltimore no solo crean empleos: <strong>por cada 100 dólares que se gastan en una empresa local de la ciudad, 48 dólares permanecen circulando en nuestra economía local.</strong> Los negocios independientes constituyen la base impositiva, los pilares de la comunidad y el alma de los barrios de toda la ciudad. Sin embargo, en la actualidad <strong>carecen prácticamente de protección legal</strong> frente a los propietarios que pretenden expulsarlos o cobrarles tarifas injustas. Esta falta de garantías legales básicas para los arrendatarios comerciales es una de las causas de la gran cantidad de locales vacíos, un problema que el Concejo Municipal de Baltimore tiene la capacidad de solucionar.</span>
+</p>
+
+<div class="storefront-photos">
+<div class="sf-grid">
+<img src="assets/IMG_5018.jpeg" alt="An empty storefront with papered-over windows" loading="lazy">
+<img src="assets/IMG_5019.jpeg" alt="A vacant storefront under an old appliance company sign" loading="lazy">
+<img src="assets/IMG_5020.jpeg" alt="A closed-up corner storefront" loading="lazy">
+</div>
+<p class="sf-caption"><span data-lang="en">Every dark window pulls foot traffic off the block and makes it harder for the shop next door.</span><span data-lang="es">Cada local apagado le quita gente a la cuadra y le hace la vida más difícil al negocio de al lado.</span></p>
+</div>
+
+<div class="problems">
+<h2><span data-lang="en">4 ISSUES WE CAN FIX</span><span data-lang="es">Las Reglas Están en Nuestra Contra</span></h2>
+
+<div class="problem-item">
+<div class="problem-number">1</div>
+<div class="problem-text">
+<strong><span data-lang="en">Almost anything a bad landlord does here is legal</span><span data-lang="es">Casi todo lo que hace un mal arrendador aquí es legal</span></strong>
+<p><span data-lang="en">Landlords <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">refuse lease renewals without cause</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">spike rents overnight</a>, and even <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">change the locks</a> with your property still inside. <span class="hl">All of it is legal here.</span> A lease can stick you with a <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">$15,000 repair bill for a building you don't own</a>. You pour tens of thousands into a space, and <span class="hl">it can be taken from you on a whim.</span></span><span data-lang="es">Los arrendadores <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">se niegan a renovar el contrato sin dar razones</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">suben la renta de un día para otro</a>, y hasta <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cambian las cerraduras</a> con tus cosas todavía adentro. <span class="hl">Todo eso es legal aquí.</span> Un contrato te puede dejar una <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cuenta de $15,000 por reparar un edificio que no es tuyo</a>. Metes decenas de miles de dólares en un local y <span class="hl">te lo pueden quitar por capricho.</span></span></p>
+</div>
+</div>
+
+<div class="problem-item">
+<div class="problem-number">2</div>
+<div class="problem-text">
+<strong><span data-lang="en">Nothing stops an owner from sitting on an empty storefront</span><span data-lang="es">Nada impide que un dueño deje un local vacío por años</span></strong>
+<p><span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. <span class="hl">A storefront that's simply empty doesn't qualify.</span> An owner can keep one dark for years, without so much as a for-lease sign, and pay the ordinary rate. <span class="hl">Every dark window pulls foot traffic off the block</span> and makes it harder for the shop next door.</span><span data-lang="es">El impuesto de Baltimore a propiedades vacías solo alcanza a los edificios que la ciudad ya citó por deterioro. <span class="hl">Un local que simplemente está vacío no califica.</span> Un dueño lo puede tener cerrado por años, sin poner ni un letrero de "se renta", y sigue pagando la tasa normal. <span class="hl">Cada local apagado le quita gente a la cuadra</span> y le hace la vida más difícil al negocio de al lado.</span></p>
+</div>
+</div>
+
+<div class="problem-item">
+<div class="problem-number">3</div>
+<div class="problem-text">
+<strong><span data-lang="en">The city makes you fight your way in</span><span data-lang="es">La ciudad te hace pelear solo para poder abrir</span></strong>
+<p><span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. <span class="hl">The process can stretch past six months, and rent comes due every one of them.</span> There are offices you can call, but none of them can move your permit. <span class="hl">You get counseling, not a decision.</span></span><span data-lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por oficinas que no se comunican entre sí. <span class="hl">El proceso se puede alargar más de seis meses, y la renta se paga cada uno de esos meses.</span> Sí hay oficinas a las que puedes llamar, pero ninguna puede destrabar tu permiso. <span class="hl">Te dan orientación, no una respuesta.</span></span></p>
+</div>
+</div>
+
+<div class="problem-item">
+<div class="problem-number">4</div>
+<div class="problem-text">
+<strong><span data-lang="en">The money exists. It just doesn't reach us.</span><span data-lang="es">El dinero existe. Simplemente no nos llega.</span></strong>
+<p><span data-lang="en"><span class="hl">Nearly $2 million in state funding goes unspent in Baltimore every year</span>, by the state's own account, and local grant programs go under-applied. The programs exist. <span class="hl">The capacity to reach and distribute to owners doesn't.</span></span><span data-lang="es"><span class="hl">Casi $2 millones en fondos estatales se quedan sin gastar en Baltimore cada año</span>, según el propio estado, y a los programas de subvenciones locales se postula muy poca gente. Los programas existen. <span class="hl">Lo que falta es la capacidad de llegar a los dueños y hacerles llegar el dinero.</span></span></p>
+</div>
+</div>
+</div>
+
+<section class="asks" id="asks">
+<div class="asks-head">
+<h2><span data-lang="en">What We're Asking For</span><span data-lang="es">Lo Que Pedimos</span></h2>
+<p class="asks-sub"><span data-lang="en">A three-pronged plan to give local businesses greater stability, hold chronically vacant storefronts accountable, and make Baltimore a better place to start and grow a business.</span><span data-lang="es">Un plan de tres partes para dar más estabilidad a los negocios locales, hacer responsables a los dueños de locales vacíos por mucho tiempo y hacer de Baltimore un mejor lugar para abrir y hacer crecer un negocio.</span></p>
+</div>
+
+<div class="ask ask-1">
+<h3><span class="ask-num">1</span><span data-lang="en">Guarantee fair leases for small businesses</span><span data-lang="es">Garantizar contratos justos para los pequeños negocios</span></h3>
+<p class="ask-intro"><span data-lang="en">A basic set of rights for Baltimore small businesses, using best practices from cities around the country.</span><span data-lang="es">Un conjunto básico de derechos para los pequeños negocios de Baltimore, con las mejores prácticas de ciudades de todo el país.</span></p>
+<ul class="ask-list two-col">
+<li><span data-lang="en"><strong>Protection from harassment and retaliation,</strong> including threats, illegal lockouts, utility shutoffs and coercion.</span><span data-lang="es"><strong>Protección contra el acoso y las represalias,</strong> incluidas amenazas, cierres ilegales del local, cortes de servicios y coerción.</span></li>
+<li><span data-lang="en"><strong>Fair warning before major changes,</strong> like unexpected rent increases or a lease that won't be renewed.</span><span data-lang="es"><strong>Aviso justo antes de cambios importantes,</strong> como aumentos inesperados de renta o un contrato que no se va a renovar.</span></li>
+<li><span data-lang="en"><strong>Reasonable financial requirements for leasing a storefront,</strong> including protections against excessive security deposits, fees, and other upfront costs.</span><span data-lang="es"><strong>Requisitos financieros razonables para arrendar un local,</strong> incluidas protecciones contra depósitos de seguridad, cargos y otros costos iniciales excesivos.</span></li>
+<li><span data-lang="en"><strong>Clear information during an eviction,</strong> so owners know their rights, deadlines and resources.</span><span data-lang="es"><strong>Información clara durante un desalojo,</strong> para que los dueños conozcan sus derechos, plazos y recursos.</span></li>
+<li><span data-lang="en"><strong>A chance to buy their storefront</strong> when a landlord decides to sell.</span><span data-lang="es"><strong>La oportunidad de comprar su local</strong> cuando el propietario decida venderlo.</span></li>
+<li><span data-lang="en"><strong>Basic maintenance protections,</strong> making landlords responsible for roofs, plumbing, electricity, HVAC and structure, with remedies when repairs don't happen.</span><span data-lang="es"><strong>Protecciones básicas de mantenimiento,</strong> que hagan a los propietarios responsables del techo, la plomería, la electricidad, la climatización y la estructura, con soluciones cuando no se hagan las reparaciones.</span></li>
+</ul>
+</div>
+
+<div class="ask-pair">
+<div class="ask ask-2">
+<h3><span class="ask-num">2</span><span data-lang="en">Bring vacant storefronts back to life</span><span data-lang="es">Darle nueva vida a los locales vacíos</span></h3>
+<ul class="ask-list">
+<li><span data-lang="en"><strong>Track vacant storefronts,</strong> with a public database of units showing how long spaces have been empty and whether they're available.</span><span data-lang="es"><strong>Registrar los locales vacíos,</strong> con una base de datos pública que muestre cuánto tiempo han estado vacíos y si están disponibles.</span></li>
+<li><span data-lang="en"><strong>A Commercial Vacancy Tax,</strong> to hold owners of long-vacant storefronts accountable and get more usable commercial space online.</span><span data-lang="es"><strong>Un impuesto a los locales comerciales vacíos,</strong> para hacer responsables a los dueños de locales vacíos por mucho tiempo y poner más espacio comercial en uso.</span></li>
+<li><span data-lang="en"><strong>Investing in tenant buildouts,</strong> providing financial support for storefront renovations and reducing barriers for small businesses moving into vacant spaces.</span><span data-lang="es"><strong>Invertir en la adecuación de locales,</strong> con apoyo financiero para renovar locales y menos barreras para los pequeños negocios que se mudan a espacios vacíos.</span></li>
+</ul>
+</div>
+<div class="ask ask-3">
+<h3><span class="ask-num">3</span><span data-lang="en">Make it easier to open and grow a small business</span><span data-lang="es">Facilitar abrir y hacer crecer un pequeño negocio</span></h3>
+<ul class="ask-list">
+<li><span data-lang="en"><strong>Cutting red tape,</strong> by streamlining the arduous permitting process and reducing the lead times delaying the opening of a business.</span><span data-lang="es"><strong>Reducir la burocracia,</strong> simplificando el pesado proceso de permisos y acortando los tiempos de espera que retrasan la apertura de un negocio.</span></li>
+<li><span data-lang="en"><strong>Make City Hall easier to navigate,</strong> with dedicated assistance for small businesses working through City permitting and requirements.</span><span data-lang="es"><strong>Hacer más fácil navegar la alcaldía,</strong> con asistencia dedicada para pequeños negocios que tramitan permisos y requisitos de la ciudad.</span></li>
+<li><span data-lang="en"><strong>Expand access to financing and business resources,</strong> helping entrepreneurs find commercial space, access government grants and contract opportunities, and remain in their neighborhoods.</span><span data-lang="es"><strong>Ampliar el acceso a financiamiento y recursos para negocios,</strong> ayudando a los emprendedores a encontrar locales, acceder a subvenciones y contratos del gobierno, y quedarse en sus vecindarios.</span></li>
+</ul>
+</div>
+</div>
+
+<div class="ask-status"><span data-lang="en"><strong>Where it stands:</strong> Councilmember Zac Blanchard is leading the effort at City Hall, and Council President Zeke Cohen has endorsed the vacancy tax. We expect the first bills in early 2027.</span><span data-lang="es"><strong>Dónde estamos:</strong> el concejal Zac Blanchard lidera el esfuerzo en la alcaldía, y el presidente del Concejo, Zeke Cohen, respaldó el impuesto a los locales vacíos. Esperamos los primeros proyectos de ley a principios de 2027.</span></div>
+</section>
+
+<div class="precedent">
+<h2><span data-lang="en">Let’s make Baltimore a leader in small business protections.</span><span data-lang="es">Hagamos de Baltimore un líder en la protección de las pequeñas empresas.</span></h2>
+
+<div class="city-cards">
+<div class="city-card">
+<div class="city-name">🗽 <span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
+<p><span data-lang="en"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Commercial Tenant Anti-Harassment Law</a> bans bad-faith tactics with civil penalties up to <strong>$50,000</strong>, plus free legal aid through the Dept. of Small Business Services.</span>
+<span data-lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
+</div>
+<div class="city-card">
+<div class="city-name">🌉 San Francisco</div>
+<p><span data-lang="en"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Enacted an annual tax on owners of commercial spaces that have been vacant for more than six months of a tax year.</a></span>
+<span data-lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
+</div>
+<div class="city-card">
+<div class="city-name">🌳 Oakland, CA</div>
+<p><span data-lang="en"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Voters passed a vacant property tax in 2018 by a <strong>70% majority</strong></a> — up to $6,000 a year per parcel, including vacant ground-floor storefronts. It now raises roughly <strong>$6 million a year</strong>.</span>
+<span data-lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
+</div>
+</div>
+<div class="mamdani-note">
+<span data-lang="en"><strong>Cities are finding new ways to make absentee property owners pay their fair share.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">New York City Mayor Zohran Mamdani just enacted a pied-à-terre tax on luxury second homes owned by non-residents — backed by <strong>93% of New Yorkers</strong> and projected to raise <strong>$500 million a year</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">San Francisco's vacant storefront tax has already collected $5 million</a> — and vacancy rates are dropping. The principle is the same one we're applying here: if you profit from a city without living in it or investing in its community, you owe more back. Baltimore can apply that same logic to absentee commercial landlords letting our storefronts rot.</span>
+<span data-lang="es"><strong>Las ciudades están encontrando nuevas formas de asegurar que los propietarios ausentes paguen lo que les corresponde.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El alcalde de la ciudad de Nueva York, Zohran Mamdani, acaba de implementar un impuesto a las segundas residencias de lujo propiedad de no residentes; una medida respaldada por el <strong>93 % de los neoyorquinos</strong> y con la que se prevé recaudar <strong>500 millones de dólares al año</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El impuesto de San Francisco a los locales comerciales vacíos ya ha recaudado 5 millones de dólares.</a> — y las tasas de desocupación están disminuyendo. El principio es el mismo que aplicamos aquí: si obtienes beneficios de una ciudad sin vivir en ella ni invertir en su comunidad, debes retribuir más. Baltimore puede aplicar esa misma lógica a los propietarios comerciales ausentes que dejan que nuestros negocios se deterioren.</span>
 </div>
 </div>
 
@@ -990,8 +957,37 @@ so this one form is moved into the side drawer when the floating button is used.
 </div>
 </div>
 
+<div class="do-more" id="do-more">
+<h2><span data-lang="en">Want to do more?</span><span data-lang="es">¿Quieres hacer más?</span></h2>
+<div class="do-more-grid">
+<a class="dm-card" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;">
+<span class="dm-icon">🏪</span>
+<strong><span data-lang="en">Own a Baltimore small business?</span><span data-lang="es">¿Tienes un pequeño negocio en Baltimore?</span></strong>
+<span class="dm-text"><span data-lang="en">Fill out this quick form and we'll reach out to get your logo on this page.</span><span data-lang="es">Llena este breve formulario y nos comunicaremos para incluir tu logo en esta página.</span></span>
+<em><span data-lang="en">Add My Business &rarr;</span><span data-lang="es">Añade Mi Negocio &rarr;</span></em>
+</a>
+<a class="dm-card" href="#" onclick="openInvolveDrawer(); return false;">
+<span class="dm-icon">🤝</span>
+<strong><span data-lang="en">Join the coalition</span><span data-lang="es">Únete a la coalición</span></strong>
+<span class="dm-text"><span data-lang="en">Volunteer to research, lead marketing, and pack City Hall when the bills hit the floor.</span><span data-lang="es">Sé voluntario para investigar, liderar el marketing y llenar el Palacio Municipal cuando lleguen los proyectos de ley.</span></span>
+<em><span data-lang="en">Get Involved &rarr;</span><span data-lang="es">Participar &rarr;</span></em>
+</a>
+<a class="dm-card fund" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">
+<span class="dm-icon">💛</span>
+<strong><span data-lang="en">Keep this campaign running</span><span data-lang="es">Mantén viva esta campaña</span></strong>
+<span class="dm-text"><span data-lang="en">We're a volunteer coalition of Baltimore small business owners and neighbors. Every dollar goes to organizing, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Somos una coalición voluntaria de dueños de pequeños negocios y vecinos de Baltimore. Cada dólar se destina a organizar, imprimir y llevar a los dueños a la alcaldía.</span></span>
+<em><span data-lang="en">Chip In on GoFundMe &rarr;</span><span data-lang="es">Contribuir en GoFundMe &rarr;</span></em>
+</a>
+</div>
 </div>
 
+<!-- ENERGY COSTS WIDGET -->
+<div class="energy-costs">
+<h2><span data-lang="en">What BGE Bills Businesses for Electricity</span><span data-lang="es">Lo que BGE cobra a los negocios por la electricidad</span></h2>
+<iframe id="bge-widget" src="https://bge-report.districtdata.co/?embed=true" title="BGE Electricity Revenue vs Consumption" loading="lazy"></iframe>
+</div>
+
+</div>
 
 
 <footer>
