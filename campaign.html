@@ -528,6 +528,17 @@ flex-direction: column;
 .dm-card:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; }
 .dm-icon { font-size: 26px; line-height: 0; }
 
+
+/* ── Member logo wall ── */
+.logo-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.logo-tile { background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
+.logo-tile.filled { padding: 4px; }
+.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.logo-wall:not(.open) .logo-tile:nth-child(n+25) { display: none; }
+.logo-more { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; background: #1C1C1C; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #D94F3D; padding: 10px 22px; cursor: pointer; margin-bottom: 20px; }
+.logo-more:hover { background: #D94F3D; }
+@media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
+@media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { padding: 6px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
 /* ── Owner story ── */
 .story { background: #1C1C1C; border-bottom: 3px solid #1C1C1C; padding: 48px 40px; }
 .story-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: center; }
@@ -733,232 +744,120 @@ span[data-lang="es"] { display: none; }
 <p class="supporters-sub"><span data-lang="en">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Baltimore Small Business Bill of Rights.
 </span><span data-lang="es">Estos pequeños negocios de Baltimore respaldan la Small Business Bill of Rights. ¿Está tu negocio incluido? Contáctanos para añadir tu logo aquí.</span></p>
 <p class="logo-count"><span data-lang="en">125+ Baltimore small businesses have signed on</span><span data-lang="es">Más de 125 pequeños negocios de Baltimore se han sumado</span></p>
-<div class="logo-carousel">
-<div class="logo-track">
-<div class="logo-slot"><img src="assets/businesses/mobtown.png" alt="Mobtown Vintage & Thrift"></div>
-<div class="logo-slot"><img src="assets/businesses/wight%20tea.png" alt="Wight Tea Co"></div>
-<div class="logo-slot"><img src="assets/businesses/wishbone.png" alt="Wishbone"></div>
-<div class="logo-slot"><img src="assets/businesses/BLWC.png" alt="Best Level Wellness Center"></div>
-<div class="logo-slot"><img src="assets/businesses/affogatto.png" alt="Affogatto Cafe + Cats"></div>
-<div class="logo-slot"><img src="assets/businesses/CWB.png" alt="Community Wealth Builders"></div>
-<div class="logo-slot"><img src="assets/businesses/Chopped%20Broadway.png" alt="Chopped Broadway"></div>
-<div class="logo-slot"><img src="assets/businesses/The%20Artist%20Exchange.png" alt="The Artist Exchange"></div>
-<div class="logo-slot"><img src="assets/businesses/Tom%20Cats.png" alt="Tom Cats"></div>
-<div class="logo-slot"><img src="assets/businesses/Sacre%20Sucre.png" alt="Sacré Sucré"></div>
-<div class="logo-slot"><img src="assets/businesses/nevermore.png" alt="The Nevermore Haunt"></div>
-<div class="logo-slot"><img src="assets/businesses/meet%20haus.png" alt="Meet Haus"></div>
-<div class="logo-slot"><img src="assets/businesses/giacomo.png" alt="Giacomo"></div>
-<div class="logo-slot"><img src="assets/businesses/sweet%20king.png" alt="Sweet King"></div>
-<div class="logo-slot"><img src="assets/businesses/thrive.png" alt="The Thrive Sanctuary"></div>
-<div class="logo-slot"><img src="assets/businesses/city%20rat.png" alt="City Rat Records"></div>
-<div class="logo-slot"><img src="assets/businesses/kelly%20casey.png" alt="Kelly Casey Co"></div>
-<div class="logo-slot"><img src="assets/businesses/opportunity.png" alt="Opportunity"></div>
-<div class="logo-slot"><img src="assets/businesses/canton%20games.png" alt="Canton Games"></div>
-<div class="logo-slot"><img src="assets/businesses/everything%20nice.png" alt="Everything Nice"></div>
-<div class="logo-slot"><img src="assets/businesses/Stoop%20Shop.png" alt="Stoop Shop"></div>
-<div class="logo-slot"><img src="assets/businesses/dandelions.png" alt="Dandelions Flower Stand"></div>
-<div class="logo-slot"><img src="assets/businesses/soul%20smoked.png" alt="Soul Smoked"></div>
-<div class="logo-slot"><img src="assets/businesses/neat%20freak.png" alt="Neat Freak"></div>
-<div class="logo-slot"><img src="assets/businesses/mount%20royal%20soaps.png" alt="Mount Royal Soaps"></div>
-<div class="logo-slot"><img src="assets/businesses/charm%20city%20books.png" alt="Charm City Books"></div>
-<div class="logo-slot"><img src="assets/businesses/love%20story.png" alt="Love Story Mobile Winery"></div>
-<div class="logo-slot"><img src="assets/businesses/le%20mondo.png" alt="Le Mondo"></div>
-<div class="logo-slot"><img src="assets/businesses/harp%20vision.png" alt="Harp Vision"></div>
-<div class="logo-slot"><img src="assets/businesses/beyond%20video.png" alt="Beyond Video"></div>
-<div class="logo-slot"><img src="assets/businesses/greedy%20reads.png" alt="Greedy Reads"></div>
-<div class="logo-slot"><img src="assets/businesses/lez%20black%20gurls.png" alt="Lez Black Gurls"></div>
-<div class="logo-slot"><img src="assets/businesses/dreamers.png" alt="Dreamers & Make-Believers"></div>
-<div class="logo-slot"><img src="assets/businesses/babys%20on%20fire%20workers%20united.png" alt="Baby's On Fire Workers United"></div>
-<div class="logo-slot"><img src="assets/businesses/Baltimore%20coffee%20collective.png" alt="Baltimore Coffee Collective"></div>
-<div class="logo-slot"><img src="assets/businesses/crosshook.png" alt="Crosshook Creative"></div>
-<div class="logo-slot"><img src="assets/businesses/oleum.png" alt="Oleum"></div>
-<div class="logo-slot"><img src="assets/businesses/mishmish.png" alt="Mishmish"></div>
-<div class="logo-slot"><img src="assets/businesses/pillion%20tea.png" alt="Pillion Tea"></div>
-<div class="logo-slot"><img src="assets/businesses/no%20land%20beyond.png" alt="No Land Beyond"></div>
-<div class="logo-slot"><img src="assets/businesses/the%20glamour%20barn.png" alt="The Glamour Barn"></div>
-<div class="logo-slot"><img src="assets/businesses/dear%20globe.png" alt="Dear Globe Coffee Roasters"></div>
-<div class="logo-slot"><img src="assets/businesses/high%20grounds%20cafe.png" alt="High Grounds Cafe!"></div>
-<div class="logo-slot"><img src="assets/businesses/crafted.png" alt="Crafted Hair Studio"></div>
-<div class="logo-slot"><img src="assets/businesses/fringe.png" alt="Fringe Baltimore"></div>
-<div class="logo-slot"><img src="assets/businesses/atomic.png" alt="Atomic Books"></div>
-<div class="logo-slot"><img src="assets/businesses/boe.png" alt="brows over everything"></div>
-<div class="logo-slot"><img src="assets/businesses/charmington.png" alt="Charmington Holistics"></div>
-<div class="logo-slot"><img src="assets/businesses/transformative.png" alt="Baltimore Transformative Learning Collective"></div>
-<div class="logo-slot"><img src="assets/businesses/challenge.png" alt="Challenge 2 Change"></div>
-<div class="logo-slot"><img src="assets/businesses/mmc.png" alt="MMC Event Space"></div>
-<div class="logo-slot"><img src="assets/businesses/impacthub.png" alt="Impact Hub Baltimore"></div>
-<div class="logo-slot"><img src="assets/businesses/stitch.png" alt="Local Stitch"></div>
-<div class="logo-slot"><img src="assets/businesses/sam.png" alt="New Vintage By Sam"></div>
-<div class="logo-slot"><img src="assets/businesses/district-data.png" alt="District Data"></div>
-<div class="logo-slot"><img src="assets/businesses/b%20marie.png" alt="B. Marie" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/cafe%20soleil.png" alt="Café Soleil" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/leons.png" alt="Leon&#x27;s" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/tiny%20brick%20oven.png" alt="Tiny Brick Oven" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/fleur%20de%20lis.png" alt="Fleur de Lis" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/bemos.png" alt="Bemo&#x27;s" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/a%20la%20mode.png" alt="À la Mode Intimates" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/jays%20watermelonade.png" alt="Jay&#x27;s Watermelonade" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/black%20acres.png" alt="Black Acres Roastery" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/modern%20world.png" alt="Modern World" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/zehbras.png" alt="Zehbras" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/my%20mamas%20vegan.png" alt="My Mama&#x27;s Vegan" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/balmer.png" alt="Balmer" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/kannix.png" alt="Kannix" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/community%20midwives.png" alt="Baltimore Community Midwives" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/yellow%20hen.png" alt="The Yellow Hen" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/sporty%20dog.png" alt="Sporty Dog Creations" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/propr.png" alt="Propr" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/instull.png" alt="InStull Innovations" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/ethnicitees.png" alt="Ethnicitees LLC" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/ojo%20investments.png" alt="Ojo Investments" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/artstar.png" alt="Artstar Custom Paintworks" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/root%20city.png" alt="Root City Kava Bar &amp; Lounge" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/keppel%20and%20kismet.png" alt="Keppel &amp; Kismet" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/girl%20in%20space.png" alt="Girl in Space Club" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/matriarch%20coffee.png" alt="Matriarch Coffee" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/land%20of%20kush.png" alt="The Land of Kush" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/helping%20hands.png" alt="Helping Hands" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/purple%20peach.png" alt="The Purple Peach Nail Bar" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/catalog%20coffee.png" alt="Catalog Coffee" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/pandoras%20box.png" alt="Pandora&#x27;s Box" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/bmore%20romantic.png" alt="Bmore Romantic" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/carnation%20member.png" alt="Member business" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/mova%20nature.png" alt="Mova Nature" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/golden%20west.png" alt="Golden West Cafe" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/adees.png" alt="Adee&#x27;s Coffee &amp; Bar" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/sparkplug.png" alt="Sparkplug Coffee" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/highwire%20improv.png" alt="Highwire Improv" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/qaffee%20house.png" alt="Qaffee House" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/red%20river.png" alt="Red River Smokehouse" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/captn%20crabby.png" alt="Capt&#x27;n Crabby" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/patterson%20pins.png" alt="Patterson Pins" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/chesapeake%20wine.png" alt="Chesapeake Wine Company" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/keyvins%20kitchen.png" alt="Keyvin&#x27;s Kitchen" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/southern%20butter.png" alt="Southern Butter" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/cafe%20noury.png" alt="Café Noury" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/womb%20room.png" alt="The Womb Room" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/mri%20studios.png" alt="MRI Studios" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/grand%20media.png" alt="Grand Media" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/blue%20moon.png" alt="Blue Moon Cafe" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/urban%20reads.png" alt="Urban Reads Bookstore" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/we%20live%20in%20truth.png" alt="We Live in Truth" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/sew%20chic.png" alt="Sew Chic" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/found%20studio.png" alt="Found Studio Shop" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/extra%20roardinary.png" alt="Extra ROARdinary" loading="lazy"></div>
-<div class="logo-slot"><img src="assets/businesses/potluck.png" alt="Potluck" loading="lazy"></div>
-
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mobtown.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/wight%20tea.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/wishbone.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/BLWC.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/affogatto.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/CWB.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Chopped%20Broadway.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/The%20Artist%20Exchange.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Tom%20Cats.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Sacre%20Sucre.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/nevermore.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/meet%20haus.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/giacomo.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sweet%20king.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/thrive.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/city%20rat.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/kelly%20casey.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/opportunity.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/canton%20games.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/everything%20nice.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Stoop%20Shop.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dandelions.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/soul%20smoked.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/neat%20freak.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mount%20royal%20soaps.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/charm%20city%20books.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/love%20story.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/le%20mondo.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/harp%20vision.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/beyond%20video.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/greedy%20reads.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/lez%20black%20gurls.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dreamers.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/babys%20on%20fire%20workers%20united.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Baltimore%20coffee%20collective.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/crosshook.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/oleum.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mishmish.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/pillion%20tea.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/no%20land%20beyond.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/the%20glamour%20barn.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dear%20globe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/high%20grounds%20cafe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/crafted.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/fringe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/atomic.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/boe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/charmington.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/transformative.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/challenge.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mmc.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/impacthub.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/stitch.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sam.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/district-data.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/b%20marie.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/cafe%20soleil.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/leons.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/tiny%20brick%20oven.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/fleur%20de%20lis.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/bemos.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/a%20la%20mode.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/jays%20watermelonade.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/black%20acres.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/modern%20world.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/zehbras.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/my%20mamas%20vegan.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/balmer.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/kannix.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/community%20midwives.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/yellow%20hen.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sporty%20dog.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/propr.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/instull.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/ethnicitees.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/ojo%20investments.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/artstar.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/root%20city.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/keppel%20and%20kismet.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/girl%20in%20space.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/matriarch%20coffee.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/land%20of%20kush.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/helping%20hands.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/purple%20peach.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/catalog%20coffee.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/pandoras%20box.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/bmore%20romantic.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/carnation%20member.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mova%20nature.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/golden%20west.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/adees.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sparkplug.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/highwire%20improv.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/qaffee%20house.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/red%20river.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/captn%20crabby.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/patterson%20pins.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/chesapeake%20wine.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/keyvins%20kitchen.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/southern%20butter.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/cafe%20noury.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/womb%20room.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mri%20studios.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/grand%20media.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/blue%20moon.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/urban%20reads.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/we%20live%20in%20truth.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sew%20chic.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/found%20studio.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/extra%20roardinary.png" alt="" loading="lazy"></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/potluck.png" alt="" loading="lazy"></div>
+<div class="logo-wall" id="logo-wall">
+<div class="logo-tile"><img src="assets/businesses/blue%20moon.png" alt="Blue Moon Cafe" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/golden%20west.png" alt="Golden West Cafe" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/atomic.png" alt="Atomic Books" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/leons.png" alt="Leon&#x27;s" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/charm%20city%20books.png" alt="Charm City Books" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/le%20mondo.png" alt="Le Mondo" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/greedy%20reads.png" alt="Greedy Reads" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/land%20of%20kush.png" alt="The Land of Kush" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/impacthub.png" alt="Impact Hub Baltimore" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/fringe.png" alt="Fringe Baltimore" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#f3ceb3"><img src="assets/businesses/pandoras%20box.png" alt="Pandora&#x27;s Box" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/the%20glamour%20barn.png" alt="The Glamour Barn" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mount%20royal%20soaps.png" alt="Mount Royal Soaps" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/city%20rat.png" alt="City Rat Records" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/Baltimore%20coffee%20collective.png" alt="Baltimore Coffee Collective" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/black%20acres.png" alt="Black Acres Roastery" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/matriarch%20coffee.png" alt="Matriarch Coffee" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/zehbras.png" alt="Zehbras" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/cafe%20noury.png" alt="Café Noury" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/stitch.png" alt="Local Stitch" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/red%20river.png" alt="Red River Smokehouse" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/urban%20reads.png" alt="Urban Reads Bookstore" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/dear%20globe.png" alt="Dear Globe Coffee Roasters" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/Chopped%20Broadway.png" alt="Chopped Broadway" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mobtown.png" alt="Mobtown Vintage & Thrift" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/wight%20tea.png" alt="Wight Tea Co" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/wishbone.png" alt="Wishbone" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/BLWC.png" alt="Best Level Wellness Center" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/affogatto.png" alt="Affogatto Cafe + Cats" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/CWB.png" alt="Community Wealth Builders" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/The%20Artist%20Exchange.png" alt="The Artist Exchange" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/Tom%20Cats.png" alt="Tom Cats" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/Sacre%20Sucre.png" alt="Sacré Sucré" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/nevermore.png" alt="The Nevermore Haunt" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/meet%20haus.png" alt="Meet Haus" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/giacomo.png" alt="Giacomo" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/sweet%20king.png" alt="Sweet King" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/thrive.png" alt="The Thrive Sanctuary" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/kelly%20casey.png" alt="Kelly Casey Co" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/opportunity.png" alt="Opportunity" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/canton%20games.png" alt="Canton Games" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/everything%20nice.png" alt="Everything Nice" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/Stoop%20Shop.png" alt="Stoop Shop" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/dandelions.png" alt="Dandelions Flower Stand" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/soul%20smoked.png" alt="Soul Smoked" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/neat%20freak.png" alt="Neat Freak" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/love%20story.png" alt="Love Story Mobile Winery" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/harp%20vision.png" alt="Harp Vision" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/beyond%20video.png" alt="Beyond Video" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/lez%20black%20gurls.png" alt="Lez Black Gurls" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/dreamers.png" alt="Dreamers & Make-Believers" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/babys%20on%20fire%20workers%20united.png" alt="Baby's On Fire Workers United" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/crosshook.png" alt="Crosshook Creative" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/oleum.png" alt="Oleum" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mishmish.png" alt="Mishmish" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/pillion%20tea.png" alt="Pillion Tea" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/no%20land%20beyond.png" alt="No Land Beyond" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/high%20grounds%20cafe.png" alt="High Grounds Cafe!" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/crafted.png" alt="Crafted Hair Studio" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/boe.png" alt="brows over everything" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/charmington.png" alt="Charmington Holistics" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/transformative.png" alt="Baltimore Transformative Learning Collective" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/challenge.png" alt="Challenge 2 Change" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mmc.png" alt="MMC Event Space" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/sam.png" alt="New Vintage By Sam" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/district-data.png" alt="District Data" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/b%20marie.png" alt="B. Marie" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#f7f0e6"><img src="assets/businesses/cafe%20soleil.png" alt="Café Soleil" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#d4cac9"><img src="assets/businesses/tiny%20brick%20oven.png" alt="Tiny Brick Oven" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#272727"><img src="assets/businesses/fleur%20de%20lis.png" alt="Fleur de Lis" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/bemos.png" alt="Bemo&#x27;s" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/a%20la%20mode.png" alt="À la Mode Intimates" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/jays%20watermelonade.png" alt="Jay&#x27;s Watermelonade" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/modern%20world.png" alt="Modern World" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#00a44d"><img src="assets/businesses/my%20mamas%20vegan.png" alt="My Mama&#x27;s Vegan" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/balmer.png" alt="Balmer" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#3b3d3e"><img src="assets/businesses/kannix.png" alt="Kannix" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/community%20midwives.png" alt="Baltimore Community Midwives" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/yellow%20hen.png" alt="The Yellow Hen" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/sporty%20dog.png" alt="Sporty Dog Creations" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/propr.png" alt="Propr" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#050507"><img src="assets/businesses/instull.png" alt="InStull Innovations" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#141414"><img src="assets/businesses/ethnicitees.png" alt="Ethnicitees LLC" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#47704c"><img src="assets/businesses/ojo%20investments.png" alt="Ojo Investments" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/artstar.png" alt="Artstar Custom Paintworks" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/root%20city.png" alt="Root City Kava Bar &amp; Lounge" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/keppel%20and%20kismet.png" alt="Keppel &amp; Kismet" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/girl%20in%20space.png" alt="Girl in Space Club" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/helping%20hands.png" alt="Helping Hands" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#050505"><img src="assets/businesses/purple%20peach.png" alt="The Purple Peach Nail Bar" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/catalog%20coffee.png" alt="Catalog Coffee" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#e16dad"><img src="assets/businesses/bmore%20romantic.png" alt="Bmore Romantic" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/carnation%20member.png" alt="Member business" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mova%20nature.png" alt="Mova Nature" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/adees.png" alt="Adee&#x27;s Coffee &amp; Bar" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/sparkplug.png" alt="Sparkplug Coffee" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/highwire%20improv.png" alt="Highwire Improv" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/qaffee%20house.png" alt="Qaffee House" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/captn%20crabby.png" alt="Capt&#x27;n Crabby" loading="lazy"></div>
+<div class="logo-tile filled" style="background:#325d81"><img src="assets/businesses/patterson%20pins.png" alt="Patterson Pins" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/chesapeake%20wine.png" alt="Chesapeake Wine Company" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/keyvins%20kitchen.png" alt="Keyvin&#x27;s Kitchen" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/southern%20butter.png" alt="Southern Butter" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/womb%20room.png" alt="The Womb Room" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/mri%20studios.png" alt="MRI Studios" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/grand%20media.png" alt="Grand Media" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/we%20live%20in%20truth.png" alt="We Live in Truth" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/sew%20chic.png" alt="Sew Chic" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/found%20studio.png" alt="Found Studio Shop" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/extra%20roardinary.png" alt="Extra ROARdinary" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/potluck.png" alt="Potluck" loading="lazy"></div>
 </div>
+<button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 125+ businesses';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 125 negocios';"><span data-lang="en" class="m-en">See all 125+ businesses</span><span data-lang="es" class="m-es">Ver los más de 125 negocios</span></button>
 </div>
 </div>
 
