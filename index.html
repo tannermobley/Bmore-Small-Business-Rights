@@ -47,7 +47,7 @@ main { flex: 1; }
 .banner img { width: 100%; max-height: 130px; object-fit: contain; display: block; }
 .welcome { max-width: 800px; margin: 0 auto; padding: 20px 24px 56px; text-align: center; }
 .welcome h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(42px, 7vw, 62px); line-height: .92; letter-spacing: .005em; color: #1C1C1C; }
-.welcome h1 span { color: #D94F3D; display: block; }
+.welcome h1 em { color: #D94F3D; display: block; font-style: normal; }
 .welcome .desc a { color: #D94F3D; text-decoration: underline; }
 .welcome .desc a:hover { color: #B83D2D; }
 .welcome .desc { text-wrap: balance; font-size: 16px; color: #3D3D3D; max-width: 700px; margin: 18px auto 0; line-height: 1.7; }
@@ -81,6 +81,8 @@ footer a { color: #D94F3D; font-weight: 600; text-decoration: none; }
 [data-lang="es"] { display: none; }
 body.es [data-lang="en"] { display: none; }
 body.es [data-lang="es"] { display: inline; }
+.more-help { margin-top: 22px; font-size: 16px; color: #1C1C1C; }
+.more-help a { color: #D94F3D; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -99,8 +101,8 @@ body.es [data-lang="es"] { display: inline; }
 <div class="banner"><img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration"></div>
 
 <section class="welcome">
-<h1>Baltimore <span>Small Business Coalition</span></h1>
-<p class="desc"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors. <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">Predatory landlords can push them out</a> with almost no legal limits, and the city makes them <a href="https://www.thebanner.com/culture/food-drink/restaurant-permit-process-baltimore-delay-DUUC4MLTMFBQTDQ76DDYXITYAI/" target="_blank" rel="noopener">fight through red tape just to open</a>. It’s time for us to say enough&nbsp;is&nbsp;enough.</span><span data-lang="es">Los establecimientos de nuestro barrio, esos que le dan su encanto a Charm City, corren el riesgo constante de cerrar sus puertas. <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" rel="noopener">Los propietarios abusivos pueden sacarlos</a> casi sin límites legales, y la ciudad los hace <a href="https://www.thebanner.com/culture/food-drink/restaurant-permit-process-baltimore-delay-DUUC4MLTMFBQTDQ76DDYXITYAI/" target="_blank" rel="noopener">pelear contra la burocracia solo para poder abrir</a>. Es hora de que digamos basta&nbsp;ya.</span></p>
+<h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
+<p class="desc"><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. All of it is legal. We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and Councilmember Zac Blanchard is carrying the bills.</span><span data-lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y el concejal Zac Blanchard lleva los proyectos.</span></p>
 
 <div class="choices">
 <a class="choice supporters" href="/campaign">
@@ -109,19 +111,18 @@ body.es [data-lang="es"] { display: inline; }
 <span class="what"><span data-lang="en">See what we're fighting for and send a letter to your City Council member.</span><span data-lang="es">Mira por qué estamos luchando y envía una carta a tu concejal.</span></span>
 <span class="go"><span data-lang="en">Take action &rarr;</span><span data-lang="es">Actúa &rarr;</span></span>
 </a>
-<a class="choice business" href="/resources">
+<a class="choice business" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener">
 <span class="who"><span data-lang="en">For small businesses</span><span data-lang="es">Para pequeños negocios</span></span>
-<strong><span data-lang="en">Get help for your business</span><span data-lang="es">Consigue ayuda para tu negocio</span></strong>
-<span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
-<span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es">Ver recursos &rarr;</span></span>
+<strong><span data-lang="en">Sign your business on</span><span data-lang="es">Suma tu negocio</span></strong>
+<span class="what"><span data-lang="en">Add your name and logo to the 125+ Baltimore businesses already backing the Bill of Rights. It takes two minutes.</span><span data-lang="es">Suma tu nombre y tu logo a los más de 125 negocios de Baltimore que ya apoyan el Bill of Rights. Toma dos minutos.</span></span>
+<span class="go"><span data-lang="en">Sign on &rarr;</span><span data-lang="es">Únete &rarr;</span></span>
 </a>
 </div>
+<p class="more-help"><span data-lang="en">Need grants, loans, or help with your lease?</span><span data-lang="es">¿Necesitas subvenciones, préstamos o ayuda con tu contrato?</span> <a href="/resources"><span data-lang="en">Small business resources &rarr;</span><span data-lang="es">Recursos para negocios &rarr;</span></a></p>
 </section>
 </main>
 
 <footer>
-<span><span data-lang="en">An initiative of the B'More Small Business Coalition</span><span data-lang="es">Una iniciativa de la B'More Small Business Coalition</span></span>
-<span style="color:#7fa9bf;">|</span>
 <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener">@bmoresmallbizrights</a>
 </footer>
 
