@@ -526,7 +526,12 @@ flex-direction: column;
 .dm-card:nth-child(2) { border-top-color: #E8895A; }
 .dm-card.fund { border-top-color: #FAB829; }
 .dm-card:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; }
-.dm-icon { font-size: 26px; }
+.dm-icon { font-size: 26px; line-height: 0; }
+.ico { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.16em; margin-right: .3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.dm-icon .ico { width: 34px; height: 34px; margin: 0; stroke: #1C1C1C; }
+.city-name .ico { stroke: #1C1C1C; }
+.letter-button .ico, .bar-btn.primary .ico { stroke: #1C1C1C; }
+
 .dm-card strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 23px; line-height: 1.02; }
 .dm-text { font-size: 13.5px; font-weight: 300; color: #3D3D3D; line-height: 1.55; }
 .dm-card em { font-style: normal; margin-top: auto; padding-top: 6px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; color: #D94F3D; }
@@ -577,6 +582,18 @@ span[data-lang="es"] { display: none; }
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-letter" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="14" fill="#E8A838"/><path d="M2.5 6.5 12 13.5l9.5-7"/></symbol>
+<symbol id="i-involve" viewBox="0 0 24 24"><path d="M3 9.5v5h3.5L16 19.5v-15L6.5 9.5z" fill="#E8A838"/><path d="M7 14.5 8.5 20h3l-1.2-4.6"/><path d="M19 9c1.4 1.7 1.4 4.3 0 6"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="11" fill="#FFFFFF"/><path d="M2.5 3.5h19l1 6h-21z" fill="#D94F3D"/><path d="M8.5 3.5 8 9.5M12 3.5v6M15.5 3.5l.5 6" stroke="#FFFFFF" stroke-width="1.6"/><path d="M2.5 3.5h19l1 6h-21z" fill="none"/><rect x="10" y="13.5" width="4" height="7" fill="#C8E6F5"/><path d="M6.5 13h2v2.5h-2zM15.5 13h2v2.5h-2z"/></symbol>
+<symbol id="i-houses" viewBox="0 0 24 24"><path d="M2 21V10.5l3.5-3.5L9 10.5V21z" fill="#C8E6F5"/><path d="M9 21V8l3.5-4L16 8v13z" fill="#E8A838"/><path d="M16 21V10.5l3-3 3 3V21z" fill="#D94F3D"/><path d="M1 21h22M11.5 21v-4h2v4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 20.5 9c0 6.3-8.5 11.5-8.5 11.5z" fill="#D94F3D"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 7l1.8-2.8h4.4L16 7"/><rect x="2.5" y="7" width="19" height="13" fill="#E8A838"/><circle cx="12" cy="13.5" r="3.6" fill="#FFFFFF"/></symbol>
+<symbol id="i-torch" viewBox="0 0 24 24"><path d="M12 2c2.2 2.4 3 4.6 0 7.5-3-2.9-2.2-5.1 0-7.5z" fill="#E8A838"/><path d="M7.5 9.5h9L14.5 13h-5z" fill="#C8E6F5"/><path d="M10.5 13h3v8.5h-3z" fill="#C8E6F5"/></symbol>
+<symbol id="i-bridge" viewBox="0 0 24 24"><path d="M6 3.5v18M18 3.5v18" stroke="#D94F3D" stroke-width="2.6"/><path d="M6 5c2 6 10 6 12 0M1 10c2.5 0 4-2 5-5M18 5c1 3 2.5 5 5 5"/><path d="M1 15h22" stroke-width="2.4"/><path d="M9 15v-4.5M12 15v-4M15 15v-4.5" stroke-width="1.4"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2.5c3 0 5 2.2 5 4.5 2.2.6 3.5 2.4 3.5 4.5 0 2.8-2.4 4.5-5 4.5h-7c-2.6 0-5-1.7-5-4.5 0-2.1 1.3-3.9 3.5-4.5 0-2.3 2-4.5 5-4.5z" fill="#E8A838"/><path d="M12 21.5v-9M12 16l-2.5-2.5M12 14.5l2.5-2"/></symbol>
+</svg>
+
 <!-- SITE NAV BAR -->
 <nav class="site-bar" aria-label="Site">
 <div class="site-bar-inner">
@@ -600,7 +617,7 @@ span[data-lang="es"] { display: none; }
 <h1><span style="font-size:0.5em; display:block; color:#1C1C1C; letter-spacing:0.05em; margin-bottom:4px;"><span data-lang="en">IT'S TIME FOR A BALTIMORE</span><span data-lang="es">Es el Momento para un Baltimore</span></span><span><span data-lang="en">SMALL BUSINESS <span style="white-space:nowrap;">BILL OF RIGHTS</span></span><span data-lang="es">Small Business <span style="white-space:nowrap;">Bill of Rights</span></span></span></h1>
 <p class="hero-sub"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors because of unchecked predatory landlords. They <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank">force them to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">even change the locks</a> with business property still inside. This leads to closures and hundreds of vacant spaces, often for years. Nobody expects running a small business to be easy, but a rigged system makes it 10x harder. It’s time for us to say enough is enough.</span><span data-lang="es">Los establecimientos de nuestro barrio —esos que le dan su encanto a Charm City— corren el riesgo constante de cerrar sus puertas debido a propietarios abusivos que actúan sin control. Ellos <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a><a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank"> obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Todo esto deriva en cierres y en la existencia de cientos de locales vacíos, a menudo durante años. Es hora de que digamos basta ya.</span></p>
 <div class="hero-ctas">
-<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en">✊ Send a Letter</span><span data-lang="es">✊ Envía tu Carta</span></button>
+<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Envía tu Carta</span></button>
 <a class="hero-link" href="#asks"><span data-lang="en">See what we're asking for &darr;</span><span data-lang="es">Mira lo que pedimos &darr;</span></a>
 </div>
 <div style="display:flex; align-items:center; gap:10px; margin-top:4px; justify-content:center;">
@@ -1012,17 +1029,17 @@ We’re asking you to join us - or at least learn more.
 
 <div class="city-cards">
 <div class="city-card">
-<div class="city-name">🗽 <span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
+<div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-torch"/></svg><span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
 <p><span data-lang="en"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Commercial Tenant Anti-Harassment Law</a> bans bad-faith tactics with civil penalties up to <strong>$50,000</strong>, plus free legal aid through the Dept. of Small Business Services.</span>
 <span data-lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
 </div>
 <div class="city-card">
-<div class="city-name">🌉 San Francisco</div>
+<div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-bridge"/></svg>San Francisco</div>
 <p><span data-lang="en"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Enacted an annual tax on owners of commercial spaces that have been vacant for more than six months of a tax year.</a></span>
 <span data-lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
 </div>
 <div class="city-card">
-<div class="city-name">🌳 Oakland, CA</div>
+<div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>Oakland, CA</div>
 <p><span data-lang="en"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Voters passed a vacant property tax in 2018 by a <strong>70% majority</strong></a> — up to $6,000 a year per parcel, including vacant ground-floor storefronts. It now raises roughly <strong>$6 million a year</strong>.</span>
 <span data-lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
 </div>
@@ -1053,7 +1070,7 @@ so this one form is moved into the side drawer when the floating button is used.
 <h3><span data-lang="en">Thank You, Baltimore.</span><span data-lang="es">Gracias, Baltimore.</span></h3>
 <p><span data-lang="en">Your letter is on its way to your councilmember. Every letter brings us closer to real change for small businesses across this city. Help spread the word.</span><span data-lang="es">Tu carta va en camino a tu concejal. Cada carta nos acerca más a un cambio real para los pequeños negocios de esta ciudad. Ayuda a correr la voz.</span></p>
 <div style="margin:20px 0;">
-<a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en">🤝 Want to do more? Join the Coalition</span><span data-lang="es">🤝 ¿Quieres hacer más? Únete a la Coalición</span></a>
+<a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>Want to do more? Join the Coalition</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>¿Quieres hacer más? Únete a la Coalición</span></a>
 </div>
 <div class="share-btns">
 <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights.%20I%20just%20wrote%20my%20councilmember%20%E2%80%94%20join%20me.%20https%3A%2F%2Fwww.bmoresmallbusinessrights.com%2Fcampaign" target="_blank">X / Twitter</a>
@@ -1069,19 +1086,19 @@ so this one form is moved into the side drawer when the floating button is used.
 <h2><span data-lang="en">Want to do more?</span><span data-lang="es">¿Quieres hacer más?</span></h2>
 <div class="do-more-grid">
 <a class="dm-card" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;">
-<span class="dm-icon">🏪</span>
+<span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg></span>
 <strong><span data-lang="en">Own a Baltimore small business?</span><span data-lang="es">¿Tienes un pequeño negocio en Baltimore?</span></strong>
 <span class="dm-text"><span data-lang="en">Fill out this quick form and we'll reach out to get your logo on this page.</span><span data-lang="es">Llena este breve formulario y nos comunicaremos para incluir tu logo en esta página.</span></span>
 <em><span data-lang="en">Add My Business &rarr;</span><span data-lang="es">Añade Mi Negocio &rarr;</span></em>
 </a>
 <a class="dm-card" href="#" onclick="openInvolveDrawer(); return false;">
-<span class="dm-icon">🤝</span>
+<span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg></span>
 <strong><span data-lang="en">Join the coalition</span><span data-lang="es">Únete a la coalición</span></strong>
 <span class="dm-text"><span data-lang="en">Volunteer to research, lead marketing, and pack City Hall when the bills hit the floor.</span><span data-lang="es">Sé voluntario para investigar, liderar el marketing y llenar el Palacio Municipal cuando lleguen los proyectos de ley.</span></span>
 <em><span data-lang="en">Get Involved &rarr;</span><span data-lang="es">Participar &rarr;</span></em>
 </a>
 <a class="dm-card fund" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">
-<span class="dm-icon">💛</span>
+<span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
 <strong><span data-lang="en">Keep this campaign running</span><span data-lang="es">Mantén viva esta campaña</span></strong>
 <span class="dm-text"><span data-lang="en">We're a volunteer coalition of Baltimore small business owners and neighbors. Every dollar goes to organizing, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Somos una coalición voluntaria de dueños de pequeños negocios y vecinos de Baltimore. Cada dólar se destina a organizar, imprimir y llevar a los dueños a la alcaldía.</span></span>
 <em><span data-lang="en">Chip In on GoFundMe &rarr;</span><span data-lang="es">Contribuir en GoFundMe &rarr;</span></em>
@@ -1106,7 +1123,7 @@ so this one form is moved into the side drawer when the floating button is used.
 <span style="color:#C8DDE8;">|</span>
 <a href="/resources" style="color:#1C1C1C; font-weight:600;"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para pequeños negocios</span></a>
 <span style="color:#C8DDE8;">|</span>
-<a href="https://instagram.com/bmoresmallbizrights" target="_blank" style="color:#D94F3D; font-weight:600; text-decoration:none;">📷: @bmoresmallbizrights</a>
+<a href="https://instagram.com/bmoresmallbizrights" target="_blank" style="color:#D94F3D; font-weight:600; text-decoration:none;"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>@bmoresmallbizrights</a>
 </footer>
 
 <script>
@@ -1294,7 +1311,7 @@ if (saved === 'es') setLang('es');
 <div class="drawer-overlay" id="involve-overlay" onclick="closeInvolveDrawer()"></div>
 <div class="involve-drawer" id="involve-drawer">
 <div class="involve-drawer-header">
-<h3>🤝 Get Involved</h3>
+<h3><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Get Involved</h3>
 <button class="involve-drawer-close" onclick="closeInvolveDrawer()">✕</button>
 </div>
 <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform?embedded=true" loading="lazy">Loading…</iframe>
@@ -1304,7 +1321,7 @@ if (saved === 'es') setLang('es');
 <div class="drawer-overlay" id="biz-overlay" onclick="closeBizDrawer()"></div>
 <div class="involve-drawer" id="biz-drawer">
 <div class="involve-drawer-header">
-<h3><span data-lang="en">🏪 Add My Business</span><span data-lang="es">🏪 Añade Mi Negocio</span></h3>
+<h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
 <button class="involve-drawer-close" onclick="closeBizDrawer()">✕</button>
 </div>
 <a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:12px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
@@ -1313,8 +1330,8 @@ if (saved === 'es') setLang('es');
 
 <!-- SIGN FAB -->
 <div class="action-bar">
-<button class="action-bar-btn primary" onclick="openDrawer()"><span data-lang="en">✊ Send a Letter</span><span data-lang="es">✊ Enviar Carta</span></button>
-<button class="action-bar-btn secondary" onclick="openInvolveDrawer()"><span data-lang="en">🤝 Get Involved</span><span data-lang="es">🤝 Participar</span></button>
+<button class="action-bar-btn primary" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Enviar Carta</span></button>
+<button class="action-bar-btn secondary" onclick="openInvolveDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Get Involved</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Participar</span></button>
 </div>
 
 <!-- SIGN DRAWER -->
