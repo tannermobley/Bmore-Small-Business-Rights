@@ -766,6 +766,9 @@ span[data-lang="es"] { display: none; }
 .petition-form h2 { text-shadow: 2px 2px 0 #D94F3D; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.sb-l { white-space: nowrap; }
+@media (max-width: 760px) { .sb-l { display: block; } }
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -786,7 +789,7 @@ span[data-lang="es"] { display: none; }
 <!-- SITE NAV BAR -->
 <nav class="site-bar" aria-label="Site">
 <div class="site-bar-inner">
-<a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
+<a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
 <div class="lang-toggle">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-pressed="true">EN</button>
 <button class="lang-btn" onclick="setLang('es')" id="btn-es" aria-pressed="false" lang="es">ES</button>

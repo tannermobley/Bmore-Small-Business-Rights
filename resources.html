@@ -238,6 +238,9 @@
   .cf-res-body { padding: 28px 24px 30px; }
   .cf-houses { display: block; width: 170px; margin: 30px auto 8px; transform: rotate(-3deg); }
   @media print { .cf-stripes, .cf-houses { display: none; } }
+
+.sb-l { white-space: nowrap; }
+@media (max-width: 760px) { .sb-l { display: block; } }
 </style>
 </head>
 <body>
@@ -257,7 +260,7 @@
 
 <nav class="site-bar" aria-label="Site">
   <div class="site-bar-inner">
-    <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
+    <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
