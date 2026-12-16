@@ -14,8 +14,8 @@
   function es() { return (document.documentElement.lang || '').indexOf('es') === 0; }
 
   var T = {
-    en: { head: ['Sick of', 'your favorite', 'local shops', 'closing?'], tag: ['Me too. So I told City Council:', 'Protect Baltimore small businesses.'], keep: 'Keep {shop} open.', sub: 'Protect Baltimore small businesses.', turn: 'Your turn', mins: 'Send a letter in one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your favorite local shop (optional)', ph: 'The spot you would hate to lose', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Sick of your favorite local shops closing? Me too. So I told City Council: protect Baltimore small businesses. Your turn.' },
-    es: { head: ['¿Harto de', 'que cierren', 'tus negocios', 'favoritos?'], tag: ['Yo también. Le pedí al Concejo:', 'Protejan los pequeños negocios de Baltimore.'], keep: 'Que {shop} siga abierto.', sub: 'Protejamos los pequeños negocios de Baltimore.', turn: 'Te toca', mins: 'Envía una carta en un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu negocio local favorito (opcional)', ph: 'El lugar que no quieres perder', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Harto de que cierren tus negocios favoritos? Yo también. Le pedí al Concejo: protejan los pequeños negocios de Baltimore. Te toca.' }
+    en: { head: ['Sick of', 'your favorite', 'local shops', 'closing?'], tag: ['Me too. So I told City Council:', 'Protect Baltimore small businesses.'], keep: 'This one’s for {shop}.', sub: 'Protect Baltimore small businesses.', turn: 'Your turn', mins: 'Send a letter in one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your favorite local shop (optional)', ph: 'The spot you would hate to lose', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Sick of your favorite local shops closing? Me too. So I told City Council: protect Baltimore small businesses. Your turn.' },
+    es: { head: ['¿Harto de', 'que cierren', 'tus negocios', 'favoritos?'], tag: ['Yo también. Le pedí al Concejo:', 'Protejan los pequeños negocios de Baltimore.'], keep: 'Esta va por {shop}.', sub: 'Protejamos los pequeños negocios de Baltimore.', turn: 'Te toca', mins: 'Envía una carta en un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu negocio local favorito (opcional)', ph: 'El lugar que no quieres perder', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Harto de que cierren tus negocios favoritos? Yo también. Le pedí al Concejo: protejan los pequeños negocios de Baltimore. Te toca.' }
   };
 
   var state = { letterNo: 0, hood: '' };
@@ -70,15 +70,16 @@
       var sh = Math.round(size * 0.055); t.head.forEach(function (ln, i) { shadowText(ctx, ln.toUpperCase(), cx, y + i * lh, sh, INK, YEL); });
       y += (t.head.length - 1) * lh;
 
-      // the answer, in a black block: what I did, and what it is about
-      var l1 = t.tag[0].toUpperCase(), l2 = (state.hood ? t.keep.replace('{shop}', state.hood) : t.tag[1]).toUpperCase();
-      var s1 = fit(ctx, l1, maxW - 70, 56, '800', COND), s2 = fit(ctx, l2, maxW - 70, 64, '800', COND);
-      ctx.font = '800 ' + s1 + 'px ' + COND; var w1 = ctx.measureText(l1).width;
-      ctx.font = '800 ' + s2 + 'px ' + COND; var w2 = ctx.measureText(l2).width;
-      var bw2 = Math.max(w1, w2) + 70, bh2 = s1 + s2 + 66, by2 = y + 64;
+      // the answer, in a black block: what I did, what it is about, and who it is for
+      var l1 = t.tag[0].toUpperCase(), l2 = t.tag[1].toUpperCase(), l3 = state.hood ? t.keep.replace('{shop}', state.hood).toUpperCase() : '';
+      var s1 = fit(ctx, l1, maxW - 70, 56, '800', COND), w1 = ctx.measureText(l1).width;
+      var s2 = fit(ctx, l2, maxW - 70, 64, '800', COND), w2 = ctx.measureText(l2).width;
+      var s3 = 0, w3 = 0; if (l3) { s3 = fit(ctx, l3, maxW - 70, 52, '800', COND); w3 = ctx.measureText(l3).width; }
+      var bw2 = Math.max(w1, w2, w3) + 70, bh2 = s1 + s2 + 66 + (l3 ? s3 + 26 : 0), by2 = y + 64;
       ctx.fillStyle = INK; ctx.fillRect(cx - bw2 / 2, by2, bw2, bh2);
       ctx.font = '800 ' + s1 + 'px ' + COND; ctx.fillStyle = '#FFFFFF'; ctx.fillText(l1, cx, by2 + 22 + s1 * 0.8);
       ctx.font = '800 ' + s2 + 'px ' + COND; ctx.fillStyle = YEL; ctx.fillText(l2, cx, by2 + 38 + s1 + s2 * 0.8);
+      if (l3) { ctx.font = '800 ' + s3 + 'px ' + COND; ctx.fillStyle = '#FFFFFF'; ctx.fillText(l3, cx, by2 + 64 + s1 + s2 + s3 * 0.8); }
       y = by2 + bh2 - 70;
 
       // houses sit on the call-to-action sign; the sky band starts just above them
