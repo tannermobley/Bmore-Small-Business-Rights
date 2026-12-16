@@ -51,7 +51,7 @@ main { flex: 1; }
 .welcome { max-width: 800px; margin: 0 auto; padding: 20px 24px 56px; text-align: center; }
 .welcome h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(42px, 7vw, 62px); line-height: .92; letter-spacing: .005em; color: #1C1C1C; }
 .welcome h1 em { color: #D94F3D; display: block; font-style: normal; }
-.welcome .desc a { color: #D94F3D; text-decoration: underline; }
+.welcome .desc p { margin: 0 0 12px; } .desc p:last-child { margin-bottom: 0; } .desc strong { color: #1C1C1C; font-weight: 700; white-space: nowrap; } .desc a { color: #D94F3D; text-decoration: underline; }
 .welcome .desc a:hover { color: #B83D2D; }
 .welcome .desc { text-wrap: balance; font-size: 16px; color: #3D3D3D; max-width: 700px; margin: 18px auto 0; line-height: 1.7; }
 
@@ -123,7 +123,11 @@ footer.cf a.cf-chip { font-weight: 700; }
 
 <section class="welcome">
 <h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es" lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
-<p class="desc"><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. All of it is legal. And when owners go looking for help, the city has it scattered across dozens of websites. We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and building the help owners need in the meantime.</span><span data-lang="es" lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. Y cuando los dueños buscan ayuda, la ciudad la tiene dispersa en docenas de sitios web. Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y mientras tanto creando la ayuda que los dueños necesitan.</span></p>
+<div class="desc">
+<p><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. <strong>All of it is legal.</strong></span><span data-lang="es" lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. <strong>Todo es legal.</strong></span></p>
+<p><span data-lang="en"><strong>The city adds to it,</strong> with slow permits, red tape nobody explains, and almost no help when a landlord crosses the line.</span><span data-lang="es" lang="es"><strong>La ciudad lo empeora,</strong> con permisos lentos, trámites que nadie explica y casi ninguna ayuda cuando un arrendador se pasa de la raya.</span></p>
+<p><span data-lang="en">We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and building the help owners need in the meantime.</span><span data-lang="es" lang="es">Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y mientras tanto creando la ayuda que los dueños necesitan.</span></p>
+</div>
 
 <div class="choices">
 <a class="choice supporters" href="/campaign">
