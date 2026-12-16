@@ -461,26 +461,25 @@ flex-direction: column;
 
 /* SITE NAV BAR (shared with resources.html) */
 .site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
-.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 14px; }
-.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; }
-.site-brand img { width: 34px; height: 34px; object-fit: contain; display: block; }
-.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1; }
-.site-links { display: flex; gap: 4px; min-width: 0; }
-.site-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; color: #1C1C1C; text-decoration: none; padding: 5px 10px; border: 2px solid transparent; line-height: 1.1; white-space: nowrap; }
-.site-links a:hover { border-color: #1C1C1C; }
-.site-links a[aria-current="page"] { background: #1C1C1C; color: #FAB829; }
+.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; min-width: 0; }
+.site-brand img { width: 36px; height: 36px; object-fit: contain; display: block; flex-shrink: 0; }
+.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1.05; }
+.site-links { display: flex; gap: 10px; }
+/* Tabs: raised with a shadow = you can click it. Black and pressed flat = the page you're on. */
+.site-links a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 6px 18px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: transform .1s ease, box-shadow .1s ease, background .1s ease; }
+.site-links a:hover { background: #FAB829; color: #1C1C1C; transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1C1C1C; }
+.site-links a:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #1C1C1C; }
+.site-links a[aria-current="page"], .site-links a[aria-current="page"]:hover { background: #1C1C1C; color: #FAB829; transform: translate(3px,3px); box-shadow: none; cursor: default; }
 @media (max-width: 760px) {
-.site-bar-inner { padding: 7px 12px; gap: 8px; }
-.site-brand span { display: none; }
-.site-links a { font-size: 16px; padding: 4px 7px; }
-.lang-btn { padding: 4px 8px !important; font-size: 14px !important; }
-}
-@media (max-width: 400px) {
-.site-bar-inner { gap: 6px; padding: 7px 10px; }
+.site-bar-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand lang" "links links"; gap: 10px 10px; padding: 9px 14px 13px; }
+.site-brand { grid-area: brand; margin-right: 0; }
 .site-brand img { width: 30px; height: 30px; }
-.site-links { gap: 2px; }
-.site-links a { font-size: 15px; padding: 4px 6px; }
-.nav-the { display: none; }
+.site-brand span { font-size: 15px; }
+.site-links { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 4px; }
+.site-links a { font-size: 17px; padding: 6px 8px; min-height: 44px; }
+.lang-toggle { grid-area: lang; }
+.lang-btn { padding: 5px 10px !important; font-size: 14px !important; }
 }
 
 /* LANGUAGE TOGGLE (sits inside the site bar) */
@@ -494,6 +493,7 @@ overflow: hidden;
 flex-shrink: 0;
 }
 .lang-btn {
+line-height: 20px;
 padding: 6px 14px;
 font-size: 15px;
 letter-spacing: .1em;
@@ -518,8 +518,8 @@ span[data-lang="es"] { display: none; }
 <div class="site-bar-inner">
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt="B'More Small Business Coalition logo"><span>B'More Small Business Coalition</span></a>
 <div class="site-links">
-<a href="/" aria-current="page"><span data-lang="en"><span class="nav-the">The </span>Campaign</span><span data-lang="es">La Campaña</span></a>
-<a href="/resources"><span data-lang="en">Resources</span><span data-lang="es">Recursos</span></a>
+<a href="/" aria-current="page"><span data-lang="en">Bill of Rights</span><span data-lang="es">Bill of Rights</span></a>
+<a href="/resources"><span data-lang="en">Business Help</span><span data-lang="es">Ayuda para negocios</span></a>
 </div>
 <div class="lang-toggle">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>

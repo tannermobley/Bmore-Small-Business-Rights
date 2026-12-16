@@ -43,31 +43,30 @@
   button { font: inherit; }
 
   /* SITE NAV (same bar as the homepage) */
-  .site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
-  .site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 14px; }
-  .site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; }
-  .site-brand img { width: 34px; height: 34px; object-fit: contain; display: block; }
-  .site-brand span { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1; }
-  .site-links { display: flex; gap: 4px; min-width: 0; }
-  .site-links a { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; color: #1C1C1C; text-decoration: none; padding: 5px 10px; border: 2px solid transparent; line-height: 1.1; white-space: nowrap; }
-  .site-links a:hover { border-color: #1C1C1C; color: #1C1C1C; }
-  .site-links a[aria-current="page"] { background: #1C1C1C; color: #FAB829; }
-  .lang { display: flex; flex-shrink: 0; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; background: #FFFFFF; }
-  .lang button { background: none; border: none; padding: 6px 14px; font-family: var(--cond); font-weight: 700; font-size: 15px; letter-spacing: .1em; color: #666; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: #D94F3D; color: #FFFFFF; }
-  @media (max-width: 760px) {
-    .site-bar-inner { padding: 7px 12px; gap: 8px; }
-    .site-brand span { display: none; }
-    .site-links a { font-size: 16px; padding: 4px 7px; }
-    .lang button { padding: 4px 8px; font-size: 14px; }
-  }
-  @media (max-width: 400px) {
-    .site-bar-inner { gap: 6px; padding: 7px 10px; }
-    .site-brand img { width: 30px; height: 30px; }
-    .site-links { gap: 2px; }
-    .site-links a { font-size: 15px; padding: 4px 6px; }
-    .nav-the { display: none; }
-  }
+.lang { display: flex; flex-shrink: 0; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; background: #FFFFFF; }
+.lang button { background: none; border: none; line-height: 20px; padding: 6px 14px; font-family: var(--cond); font-weight: 700; font-size: 15px; letter-spacing: .1em; color: #666; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #D94F3D; color: #FFFFFF; }
+.site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
+.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; min-width: 0; }
+.site-brand img { width: 36px; height: 36px; object-fit: contain; display: block; flex-shrink: 0; }
+.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1.05; }
+.site-links { display: flex; gap: 10px; }
+/* Tabs: raised with a shadow = you can click it. Black and pressed flat = the page you're on. */
+.site-links a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 6px 18px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: transform .1s ease, box-shadow .1s ease, background .1s ease; }
+.site-links a:hover { background: #FAB829; color: #1C1C1C; transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1C1C1C; }
+.site-links a:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #1C1C1C; }
+.site-links a[aria-current="page"], .site-links a[aria-current="page"]:hover { background: #1C1C1C; color: #FAB829; transform: translate(3px,3px); box-shadow: none; cursor: default; }
+@media (max-width: 760px) {
+.site-bar-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand lang" "links links"; gap: 10px 10px; padding: 9px 14px 13px; }
+.site-brand { grid-area: brand; margin-right: 0; }
+.site-brand img { width: 30px; height: 30px; }
+.site-brand span { font-size: 15px; }
+.site-links { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 4px; }
+.site-links a { font-size: 17px; padding: 6px 8px; min-height: 44px; }
+.lang { grid-area: lang; }
+.lang button { padding: 5px 10px; font-size: 14px; }
+}
 
   /* Header */
   header { background: var(--sky); padding: 34px 24px 34px; border-bottom: 3px solid var(--ink); }
@@ -123,7 +122,7 @@
   .bar-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
   .bar-buttons button { background: var(--white); border: 2px solid var(--ink); padding: 5px 14px; font-family: var(--cond); font-weight: 800; text-transform: uppercase; cursor: pointer; }
   .bar-buttons button:hover { background: var(--yellow); }
-  .picked { background: var(--ink); color: var(--white); padding: 14px 18px 18px; margin: 0 0 16px; scroll-margin-top: 64px; }
+  .picked { background: var(--ink); color: var(--white); padding: 14px 18px 18px; margin: 0 0 16px; scroll-margin-top: 120px; }
   .back-btn { background: none; border: 0; color: var(--yellow); font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1rem; padding: 0; cursor: pointer; }
   .back-btn:hover { text-decoration: underline; }
   .back-dark { color: var(--red); font-size: 1.1rem; }
@@ -131,7 +130,7 @@
   .picked-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.1; margin: 2px 0 0; color: var(--yellow); outline: none; }
   .group-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.75rem; line-height: 1.1; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--red); }
   #categories > .group-title:first-child { margin-top: 8px; }
-  #situations-title { scroll-margin-top: 64px; }
+  #situations-title { scroll-margin-top: 120px; }
   .also { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.2rem; margin: 26px 0 10px; color: #444; }
   .audience-note { background: var(--sky); padding: 10px 14px; margin-bottom: 14px; display: none; }
   .empty { padding: 20px; border: 2px dashed var(--ink); text-align: center; display: none; }
@@ -214,8 +213,8 @@
   <div class="site-bar-inner">
     <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt="B'More Small Business Coalition logo"><span>B'More Small Business Coalition</span></a>
     <div class="site-links">
-      <a href="/" data-same=""><span data-t="navThe" class="nav-the">The </span><span data-t="navHome">Campaign</span></a>
-      <a href="/resources" data-same="" aria-current="page" data-t="navResources">Resources</a>
+      <a href="/" data-same="" data-t="navHome">Bill of Rights</a>
+      <a href="/resources" data-same="" aria-current="page" data-t="navResources">Business Help</a>
     </div>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -337,7 +336,7 @@ var T = {
       return w + ". Pick a topic, search, or open a section below.";
     },
     empty: "Nothing matches that. Try another word, or tap Show all resources.",
-    navThe: "The ", navHome: "Campaign", navResources: "Resources",
+    navHome: "Bill of Rights", navResources: "Business Help",
     audienceNone: function (g) { return "We don't have resources here for that filter yet, but all of these are open to you"; },
     madeForTitle: function (g) { return g; },
     pickedGroups: "Matching the filters you picked",
@@ -399,7 +398,7 @@ var T = {
       return w + ". Elija un tema, busque o abra una sección abajo.";
     },
     empty: "No encontramos nada. Pruebe otra palabra o toque Mostrar todos los recursos.",
-    navThe: "La ", navHome: "Campaña", navResources: "Recursos",
+    navHome: "Bill of Rights", navResources: "Ayuda para negocios",
     audienceNone: function (g) { return "Todavía no tenemos recursos aquí para ese filtro, pero todo esto está abierto para usted"; },
     madeForTitle: function (g) { return g; },
     pickedGroups: "Según los filtros que eligió",
