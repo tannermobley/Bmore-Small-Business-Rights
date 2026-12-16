@@ -773,6 +773,14 @@ span[data-lang="es"] { display: none; }
 
 .sb-l { white-space: nowrap; }
 @media (max-width: 760px) { .sb-l { display: block; } }
+/* Phone text sizes: nothing under 14px for reading text */
+@media (max-width: 760px) {
+.hero-kicker { font-size: 15px !important; }
+.team-card figcaption span { font-size: 14px; }
+.publication-card p, .publication-card .pub-quote { font-size: 14px; }
+.an-fallback, .ft-email, .form-note-es { font-size: 14px; }
+.publication-kicker { font-size: 13px; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -1465,7 +1473,7 @@ if (saved === 'es') setLang('es');
 <h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
 <button class="involve-drawer-close" aria-label="Close" onclick="closeBizDrawer()">✕</button>
 </div>
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:12px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
+<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:14px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
 <iframe id="biz-iframe" data-src="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform?embedded=true" title="Add My Business form">Loading…</iframe>
 </div>
 
@@ -1549,5 +1557,6 @@ v.classList.toggle('at-end',t.scrollLeft+t.clientWidth>=t.scrollWidth-4);}
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();
 </script>
 <script src="assets/share-card.js"></script>
+<script src="assets/tidy-text.js"></script>
 </body>
 </html>

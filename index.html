@@ -101,6 +101,7 @@ footer.cf a.cf-chip { font-weight: 700; }
 
 .sb-l { white-space: nowrap; }
 @media (max-width: 760px) { .sb-l { display: block; } }
+@media (max-width: 760px) { .choice .what { font-size: 14.5px !important; } }
 </style>
 </head>
 <body>
@@ -167,5 +168,6 @@ try { saved = localStorage.getItem('bsbc-lang'); } catch (err) {}
 if (saved === 'es' || (!saved && (navigator.language || '').toLowerCase().indexOf('es') === 0)) setLang('es');
 })();
 </script>
+<script src="assets/tidy-text.js"></script>
 </body>
 </html>

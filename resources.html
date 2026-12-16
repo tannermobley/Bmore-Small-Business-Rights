@@ -118,7 +118,7 @@
   .situations button { display: flex; align-items: center; text-align: left; background: var(--sky); color: var(--ink); border: 2px solid var(--ink); padding: 12px; font-family: inherit; font-weight: 500; font-size: 0.95rem; line-height: 1.2; cursor: pointer; min-height: 64px; border-left: 6px solid var(--red); }
   .situations button:hover { background: var(--white); }
   .situations button .tico { width: 28px; height: 28px; flex: 0 0 28px; margin-right: 10px; fill: none; stroke: #1C1C1C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-  @media (max-width: 480px) { .situations { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .situations { grid-template-columns: 1fr 1fr; } .situations button { padding: 10px 9px; font-size: 0.9rem; } .situations button .tico { width: 24px; height: 24px; flex-basis: 24px; margin-right: 8px; } }
   .situations button[aria-pressed="true"] { background: var(--yellow); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 
   /* Search and filters */
@@ -241,6 +241,8 @@
 
 .sb-l { white-space: nowrap; }
 @media (max-width: 760px) { .sb-l { display: block; } }
+  @media (max-width: 760px) { .last-checked, .unconfirmed { font-size: 14px !important; } }
+  .contact li, .contact a { overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -1611,5 +1613,6 @@ window.addEventListener("beforeprint", function () {
   renderStatic();
 })();
 </script>
+<script src="assets/tidy-text.js"></script>
 </body>
 </html>
