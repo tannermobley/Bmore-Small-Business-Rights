@@ -6,7 +6,7 @@
    doesn't open the menu. */
 (function () {
   var KEY = 'bsbc-a11y';
-  var OPTS = ['big', 'font', 'contrast', 'links', 'still'];
+  var OPTS = ['speak', 'big', 'font', 'contrast', 'links', 'still'];
   var root = document.documentElement;
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
@@ -55,6 +55,13 @@
     '.a11y-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;background:#FFFFFF;border:2px solid #1C1C1C;box-shadow:3px 3px 0 #1C1C1C;cursor:pointer;padding:0;margin-left:10px;}' +
     '.a11y-btn:hover,.a11y-btn[aria-expanded="true"]{background:#FAB829;}' +
     '.a11y-btn svg{width:24px;height:24px;}' +
+    '.a11y-btn{position:relative;}' +
+    '.a11y-btn:after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);right:-2px;background:#1C1C1C;color:#FFFFFF;padding:6px 10px;font:700 14px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5;}' +
+    '.a11y-btn:hover:after,.a11y-btn:focus-visible:after{opacity:1;}' +
+    '.a11y-btn[aria-expanded="true"]:after{opacity:0 !important;}' +
+    'html.a11y-speak main p,html.a11y-speak main li,html.a11y-speak main h1,html.a11y-speak main h2,html.a11y-speak main h3,html.a11y-speak main blockquote,html.a11y-speak main td{cursor:pointer;}' +
+    '.a11y-speaking{background:#FAB829 !important;color:#1C1C1C !important;box-shadow:0 0 0 4px #FAB829 !important;}' +
+    '.a11y-hint{font-size:13px;line-height:1.4;margin:-2px 0 10px;color:#1C1C1C;}' +
     '.a11y-right{display:flex;align-items:center;flex-shrink:0;}' +
     '.a11y-panel{position:fixed;z-index:9999;right:16px;top:64px;width:min(330px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#FFFFFF;border:3px solid #1C1C1C;box-shadow:6px 6px 0 #1C1C1C;padding:16px;font-family:"Lexend",sans-serif;color:#1C1C1C;text-align:left;}' +
     '.a11y-panel[hidden]{display:none;}' +
@@ -78,8 +85,8 @@
     '@media print{.a11y-btn,.a11y-panel,.a11y-skip{display:none !important;}}';
 
   var T = {
-    en: { title: 'Accessibility', open: 'Accessibility options', skip: 'Skip to main content', big: 'Bigger text', font: 'Easier-to-read font', contrast: 'More contrast', links: 'Underline links', still: 'Stop animations', read: 'Read page aloud', stop: 'Stop reading', reset: 'Reset', close: 'Close' },
-    es: { title: 'Accesibilidad', open: 'Opciones de accesibilidad', skip: 'Saltar al contenido', big: 'Texto más grande', font: 'Letra más fácil de leer', contrast: 'Más contraste', links: 'Subrayar enlaces', still: 'Detener animaciones', read: 'Leer la página en voz alta', stop: 'Dejar de leer', reset: 'Restablecer', close: 'Cerrar' }
+    en: { speak: 'Tap text to hear it', hint: 'Turn this on, then tap any paragraph or heading and it will be read out loud. You can also highlight text to hear just that part.', title: 'Accessibility', open: 'Accessibility options', skip: 'Skip to main content', big: 'Bigger text', font: 'Easier-to-read font', contrast: 'More contrast', links: 'Underline links', still: 'Stop animations', read: 'Read page aloud', stop: 'Stop reading', reset: 'Reset', close: 'Close' },
+    es: { speak: 'Toca el texto para escucharlo', hint: 'Actívalo y luego toca cualquier párrafo o título para escucharlo en voz alta. También puedes seleccionar texto para escuchar solo esa parte.', title: 'Accesibilidad', open: 'Opciones de accesibilidad', skip: 'Saltar al contenido', big: 'Texto más grande', font: 'Letra más fácil de leer', contrast: 'Más contraste', links: 'Subrayar enlaces', still: 'Detener animaciones', read: 'Leer la página en voz alta', stop: 'Dejar de leer', reset: 'Restablecer', close: 'Cerrar' }
   };
   function lang() { return (root.lang || 'en').indexOf('es') === 0 ? 'es' : 'en'; }
 
@@ -114,6 +121,7 @@
       panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-labelledby', 'a11y-title');
       var h = '<h2 id="a11y-title"></h2>';
       OPTS.forEach(function (k) { h += '<button type="button" class="a11y-opt" data-k="' + k + '" aria-pressed="false"><span></span><i class="sw" aria-hidden="true"></i></button>'; });
+      h = h.replace('</button>', '</button><p class="a11y-hint"></p>');
       h += '<div class="a11y-row"><button type="button" class="a11y-read"></button><button type="button" class="a11y-reset"></button></div>';
       panel.innerHTML = h;
       document.body.appendChild(panel);
@@ -121,13 +129,13 @@
       btn.addEventListener('click', function () { panel.hidden ? openP() : closeP(); });
       panel.addEventListener('click', function (e) {
         var o = e.target.closest('.a11y-opt');
-        if (o) { var k = o.dataset.k; saved[k] = !saved[k]; save(); }
+        if (o) { var k = o.dataset.k; saved[k] = !saved[k]; save(); if (k === 'speak' && !saved.speak) stopReading(); }
         if (e.target.closest('.a11y-reset')) { saved = {}; save(); stopReading(); }
         if (e.target.closest('.a11y-read')) { reading ? stopReading() : readPage(); }
       });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { closeP(); btn.focus(); } });
       document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) closeP(); });
-      if (!('speechSynthesis' in window)) panel.querySelector('.a11y-read').hidden = true;
+      if (!('speechSynthesis' in window)) { panel.querySelector('.a11y-read').hidden = true; panel.querySelector('[data-k="speak"]').hidden = true; panel.querySelector('.a11y-hint').hidden = true; }
     }
 
     function openP() {
@@ -144,7 +152,8 @@
       var t = T[lang()];
       if (skip) skip.textContent = t.skip;
       if (!btn) return;
-      btn.setAttribute('aria-label', t.open); btn.title = t.title;
+      btn.setAttribute('aria-label', t.open); btn.setAttribute('data-tip', t.title);
+      panel.querySelector('.a11y-hint').textContent = t.hint;
       panel.querySelector('#a11y-title').textContent = t.title;
       panel.querySelectorAll('.a11y-opt').forEach(function (o) {
         o.querySelector('span').textContent = t[o.dataset.k];
@@ -168,7 +177,29 @@
         speechSynthesis.speak(u);
       });
     }
-    function stopReading() { if ('speechSynthesis' in window) speechSynthesis.cancel(); reading = false; label(); }
+    function say(text, el) {
+      if (!('speechSynthesis' in window) || !text) return;
+      speechSynthesis.cancel();
+      document.querySelectorAll('.a11y-speaking').forEach(function (x) { x.classList.remove('a11y-speaking'); });
+      var parts = text.replace(/\s+/g, ' ').trim().match(/[^.!?¿¡]+[.!?]*/g) || [text];
+      var l = lang() === 'es' ? 'es-US' : 'en-US';
+      if (el) el.classList.add('a11y-speaking');
+      parts.forEach(function (p, i) {
+        var u = new SpeechSynthesisUtterance(p.trim()); u.lang = l; u.rate = 0.95;
+        if (i === parts.length - 1) u.onend = function () { if (el) el.classList.remove('a11y-speaking'); };
+        speechSynthesis.speak(u);
+      });
+    }
+    // Tap text to hear it: reads a highlighted selection, or the paragraph/heading that was tapped.
+    // Links, buttons and form fields keep working normally.
+    document.addEventListener('click', function (e) {
+      if (!saved.speak || e.target.closest('a, button, input, textarea, select, summary, label, iframe, .a11y-panel, .site-bar')) return;
+      var sel = String(window.getSelection ? window.getSelection() : '').trim();
+      if (sel.length > 1) { say(sel); return; }
+      var el = e.target.closest('main p, main li, main h1, main h2, main h3, main h4, main blockquote, main td, main th, footer p');
+      if (el) say(el.innerText, el);
+    });
+    function stopReading() { if ('speechSynthesis' in window) speechSynthesis.cancel(); document.querySelectorAll('.a11y-speaking').forEach(function (x) { x.classList.remove('a11y-speaking'); }); reading = false; label(); }
 
     syncContrast();
     label();
