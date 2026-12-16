@@ -219,6 +219,19 @@
     footer { background: none; color: #000; }
   }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+.cf-stripes { display: flex; height: 10px; }
+.cf-stripes span { flex: 1; }
+.cf-stripes span:nth-child(1) { background: #E8895F; } .cf-stripes span:nth-child(2) { background: #FAB829; } .cf-stripes span:nth-child(3) { background: #FFFFFF; } .cf-stripes span:nth-child(4) { background: #D94F3D; } .cf-stripes span:nth-child(5) { background: #1C1C1C; }
+.cf-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 0 auto; }
+.cf-chip { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: #1C1C1C !important; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 9px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .02em; text-decoration: none !important; }
+.cf-chip:hover { background: #FAB829; }
+.cf-chip svg { width: 20px; height: 20px; flex-shrink: 0; }
+.cf-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 15px; color: #1C1C1C; margin: 0; }
+  footer.cf-res { padding: 0; background: #C8E6F5; }
+  .cf-res-body { padding: 28px 24px 30px; }
+  .cf-houses { display: block; width: 170px; margin: 30px auto 8px; transform: rotate(-3deg); }
+  @media print { .cf-stripes, .cf-houses { display: none; } }
 </style>
 </head>
 <body>
@@ -316,14 +329,19 @@
   </details>
 </main>
 
-<footer>
+<footer class="cf-res">
+  <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="cf-res-body">
   <p style="margin:0 0 14px" data-t="suggestText">Don't see what you need, or had trouble finding something?</p>
   <a class="report-btn suggest-link" href="mailto:bmoresmallbizrights@gmail.com?subject=Suggestion%20for%20the%20Resources%20page&amp;body=What%20were%20you%20looking%20for%3F%0A%0AWhere%20did%20you%20look%20for%20it%20on%20the%20page%3F%0A%0A(Optional)%20Your%20name%20and%20business%3A%0A" data-t="suggestBtn">Let us know</a>
   <p style="margin:22px 0 14px" data-t="reportText">Spot a wrong phone number, a broken link, or a resource that has closed? Tell us and we'll fix it.</p>
   <a class="report-btn" id="report" href="mailto:bmoresmallbizrights@gmail.com?subject=Error%20on%20the%20Resources%20page&amp;body=Which%20resource%20is%20wrong%3F%0A%0AWhat%20needs%20to%20change%3F%0A%0A(Optional)%20Your%20name%20and%20business%3A%0A" data-t="reportBtn">Report an error</a>
   <p style="margin:22px 0 0"><a class="back-site" data-same="" href="/" data-t="backSite">← Back to home</a></p>
-  <p style="margin:22px 0 0"><span data-t="contactLabel">Contact us:</span> <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a></p>
-  <div class="footer-brand"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></div>
+  <p style="margin:26px 0 10px"><span data-t="contactLabel">Contact us:</span></p>
+  <div class="cf-chips"><a class="cf-chip" href="mailto:bmoresmallbizrights@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14" fill="#E8A838" stroke="#1C1C1C" stroke-width="2"></rect><path d="M2.5 6.5 12 13.5l9.5-7" fill="none" stroke="#1C1C1C" stroke-width="2"></path></svg>bmoresmallbizrights@gmail.com</a></div>
+  <img class="cf-houses" src="assets/coalition-banner.png" alt="" loading="lazy">
+  <p class="cf-name">Baltimore Small Business Coalition</p>
+  </div>
 </footer>
 
 <noscript><p style="padding:16px;text-align:center">Search, topic buttons, and Spanish need JavaScript turned on. La búsqueda, los temas y el español necesitan JavaScript.</p></noscript>
