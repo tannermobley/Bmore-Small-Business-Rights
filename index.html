@@ -37,7 +37,7 @@
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { background: #C8E6F5 !important; color: #1C1C1C !important; -webkit-text-size-adjust: 100%; color-scheme: light only; }
-body { font-family: 'Lexend', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; }
+body { font-family: 'Lexend', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; overflow-x: clip; }
 
 /* every display face in the site */
 .hero h1, .fund-button, .counter-text strong, .stat-number, .section-label,
@@ -459,17 +459,39 @@ flex-direction: column;
 
 @media (max-width: 760px) { .sign-drawer { width: 100vw; } }
 
-/* LANGUAGE TOGGLE */
+/* SITE NAV BAR (shared with resources.html) */
+.site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
+.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 14px; }
+.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; }
+.site-brand img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1; }
+.site-links { display: flex; gap: 4px; min-width: 0; }
+.site-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; color: #1C1C1C; text-decoration: none; padding: 5px 10px; border: 2px solid transparent; line-height: 1.1; white-space: nowrap; }
+.site-links a:hover { border-color: #1C1C1C; }
+.site-links a[aria-current="page"] { background: #1C1C1C; color: #FAB829; }
+@media (max-width: 760px) {
+.site-bar-inner { padding: 7px 12px; gap: 8px; }
+.site-brand span { display: none; }
+.site-links a { font-size: 16px; padding: 4px 7px; }
+.lang-btn { padding: 4px 8px !important; font-size: 14px !important; }
+}
+@media (max-width: 400px) {
+.site-bar-inner { gap: 6px; padding: 7px 10px; }
+.site-brand img { width: 30px; height: 30px; }
+.site-links { gap: 2px; }
+.site-links a { font-size: 15px; padding: 4px 6px; }
+.nav-the { display: none; }
+}
+
+/* LANGUAGE TOGGLE (sits inside the site bar) */
 .lang-toggle {
-position: fixed;
-top: 14px;
-left: 14px;
-z-index: 1000;
+position: static;
 background: #FFFFFF;
 border: 2px solid #1C1C1C;
 box-shadow: 3px 3px 0 #1C1C1C;
 display: flex;
 overflow: hidden;
+flex-shrink: 0;
 }
 .lang-btn {
 padding: 6px 14px;
@@ -491,13 +513,23 @@ span[data-lang="es"] { display: none; }
 </style>
 </head>
 <body>
+<!-- SITE NAV BAR -->
+<nav class="site-bar" aria-label="Site">
+<div class="site-bar-inner">
+<a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt="B'More Small Business Coalition logo"><span>B'More Small Business Coalition</span></a>
+<div class="site-links">
+<a href="/" aria-current="page"><span data-lang="en"><span class="nav-the">The </span>Campaign</span><span data-lang="es">La Campaña</span></a>
+<a href="/resources"><span data-lang="en">Resources</span><span data-lang="es">Recursos</span></a>
+</div>
 <div class="lang-toggle">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
 <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
 </div>
+</div>
+</nav>
 
 <!-- TOP BANNER -->
-<div style="width:100%; overflow:hidden; line-height:0; background:#C8E6F5; padding-top:32px;">
+<div style="width:100%; overflow:hidden; line-height:0; background:#C8E6F5; padding-top:18px;">
 <img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration" style="width:100%; display:block; object-fit:contain; max-height:200px;">
 </div>
 
@@ -980,6 +1012,8 @@ so this one form is moved into the side drawer when the floating button is used.
 <span style="font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500; color:#666; letter-spacing:0.02em;">An initiative of the B'More Small Business Coalition</span>
 </div>
 <span style="color:#C8DDE8;">|</span>
+<a href="/resources" style="color:#1C1C1C; font-weight:600;"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para pequeños negocios</span></a>
+<span style="color:#C8DDE8;">|</span>
 <a href="https://instagram.com/bmoresmallbizrights" target="_blank" style="color:#D94F3D; font-weight:600; text-decoration:none;">📷: @bmoresmallbizrights</a>
 </footer>
 
@@ -1141,6 +1175,7 @@ window.addEventListener('load', fetchCount);
 setInterval(fetchCount, 60000);
 
 function setLang(lang) {
+try { localStorage.setItem('bsbc-lang', lang); } catch (err) {}
 if (lang === 'es') {
 document.body.classList.add('es');
 document.getElementById('btn-es').classList.add('active');
@@ -1155,6 +1190,11 @@ var widgetUrl = new URL(widget.src);
 widgetUrl.searchParams.set('lang', lang);
 widget.src = widgetUrl.toString();
 }
+(function () {
+var saved = null;
+try { saved = localStorage.getItem('bsbc-lang'); } catch (err) {}
+if (saved === 'es') setLang('es');
+})();
 </script>
 
 
