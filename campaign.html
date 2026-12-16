@@ -622,9 +622,10 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 
 /* ── Leadership toggle ── */
 .team { margin: 6px 0 10px; }
-.team summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; color: #1C1C1C; border-bottom: 2px solid #D94F3D; padding-bottom: 2px; }
+.team summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: 22px; color: #1C1C1C; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #FAB829; padding: 12px 22px; margin-top: 6px; }
+.team summary:hover { background: #FAB829; box-shadow: 4px 4px 0 #1C1C1C; }
 .team summary::-webkit-details-marker { display: none; }
-.team summary::after { content: '+'; font-size: 22px; line-height: 1; }
+.team summary::after { content: '+'; font-size: 26px; line-height: 1; }
 .team[open] summary::after { content: '\2212'; }
 .team-sub { font-size: 15px; color: #2B2B2B; margin: 12px 0 14px; }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -633,7 +634,7 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 .team-card figcaption { padding: 8px 10px 10px; }
 .team-card strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 18px; line-height: 1.05; }
 .team-card figcaption > span { font-size: 13px; color: #3D3D3D; }
-@media (max-width: 720px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 720px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .team summary { font-size: 19px; padding: 11px 16px; white-space: nowrap; } }
 /* ── Owner story ── */
 .story.story-alt { background: #FAB829; }
 .story.story-alt .story-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
