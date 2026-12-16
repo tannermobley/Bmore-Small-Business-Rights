@@ -14,8 +14,8 @@
   function es() { return (document.documentElement.lang || '').indexOf('es') === 0; }
 
   var T = {
-    en: { head: ['Sick of', 'your favorite', 'local shops', 'closing?'], tag: ['Me too. So I told City Council:', 'Protect Baltimore small businesses.'], tagFrom: 'Me too. So I told City Council from ', sub: 'Protect Baltimore small businesses.', turn: 'Your turn', mins: 'Send a letter in one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your neighborhood (optional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Sick of your favorite local shops closing? Me too. So I told City Council: protect Baltimore small businesses. Your turn.' },
-    es: { head: ['¿Harto de', 'que cierren', 'tus negocios', 'favoritos?'], tag: ['Yo también. Le pedí al Concejo:', 'Protejan los pequeños negocios de Baltimore.'], tagFrom: 'Yo también. Le pedí al Concejo desde ', sub: 'Protejamos los pequeños negocios de Baltimore.', turn: 'Te toca', mins: 'Envía una carta en un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu barrio (opcional)', ph: 'Highlandtown, Pigtown, Waverly…', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Harto de que cierren tus negocios favoritos? Yo también. Le pedí al Concejo: protejan los pequeños negocios de Baltimore. Te toca.' }
+    en: { head: ['Sick of', 'your favorite', 'local shops', 'closing?'], tag: ['Me too. So I told City Council:', 'Protect Baltimore small businesses.'], keep: 'Keep {shop} open.', sub: 'Protect Baltimore small businesses.', turn: 'Your turn', mins: 'Send a letter in one minute', url: 'bmoresmallbusinessrights.com', title: 'Share that you sent your letter', lead: 'Post this to your story so your friends send theirs too. Add a link sticker to bmoresmallbusinessrights.com.', hood: 'Your favorite local shop (optional)', ph: 'The spot you would hate to lose', share: 'Share to your story', dl: 'Download image', close: 'Close', saved: 'Saved! Post it to your story.', open: 'Already sent yours? Make a share card', alt: 'Sick of your favorite local shops closing? Me too. So I told City Council: protect Baltimore small businesses. Your turn.' },
+    es: { head: ['¿Harto de', 'que cierren', 'tus negocios', 'favoritos?'], tag: ['Yo también. Le pedí al Concejo:', 'Protejan los pequeños negocios de Baltimore.'], keep: 'Que {shop} siga abierto.', sub: 'Protejamos los pequeños negocios de Baltimore.', turn: 'Te toca', mins: 'Envía una carta en un minuto', url: 'bmoresmallbusinessrights.com', title: 'Comparte que enviaste tu carta', lead: 'Publícalo en tu historia para que tus amigos envíen la suya. Agrega un sticker de enlace a bmoresmallbusinessrights.com.', hood: 'Tu negocio local favorito (opcional)', ph: 'El lugar que no quieres perder', share: 'Compartir en tu historia', dl: 'Descargar imagen', close: 'Cerrar', saved: '¡Listo! Publícalo en tu historia.', open: '¿Ya enviaste la tuya? Crea tu imagen para compartir', alt: '¿Harto de que cierren tus negocios favoritos? Yo también. Le pedí al Concejo: protejan los pequeños negocios de Baltimore. Te toca.' }
   };
 
   var state = { letterNo: 0, hood: '' };
@@ -71,7 +71,7 @@
       y += (t.head.length - 1) * lh;
 
       // the answer, in a black block: what I did, and what it is about
-      var l1 = (state.hood ? t.tagFrom + state.hood + ':' : t.tag[0]).toUpperCase(), l2 = t.tag[1].toUpperCase();
+      var l1 = t.tag[0].toUpperCase(), l2 = (state.hood ? t.keep.replace('{shop}', state.hood) : t.tag[1]).toUpperCase();
       var s1 = fit(ctx, l1, maxW - 70, 56, '800', COND), s2 = fit(ctx, l2, maxW - 70, 64, '800', COND);
       ctx.font = '800 ' + s1 + 'px ' + COND; var w1 = ctx.measureText(l1).width;
       ctx.font = '800 ' + s2 + 'px ' + COND; var w2 = ctx.measureText(l2).width;
@@ -133,7 +133,7 @@
     '.sc-modal h3{font:700 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:4px 40px 10px 0;text-shadow:2px 2px 0 #FAB829;}' +
     '.sc-modal p{font-size:15px;line-height:1.5;margin:0 0 16px;}' +
     '.sc-modal label{display:block;font:700 16px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;}' +
-    '.sc-modal input{width:100%;box-sizing:border-box;border:2px solid #1C1C1C;padding:11px 12px;font:400 16px "Lexend",sans-serif;background:#FFFFFF;margin-bottom:16px;}' +
+    '.sc-modal input{width:100%;box-sizing:border-box;border:2px solid #1C1C1C;padding:11px 12px;font:400 16px "Lexend",sans-serif;background:#FFFFFF;margin-bottom:28px;}' +
     '.sc-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2px solid #1C1C1C;box-shadow:4px 4px 0 #1C1C1C;padding:13px 16px;font:700 21px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin-bottom:12px;}' +
     '.sc-share{background:#D94F3D;color:#FFFFFF;}' +
     '.sc-dl{background:#FFFFFF;color:#1C1C1C;}' +
@@ -149,7 +149,7 @@
     overlay.innerHTML = '<div class="sc-modal" role="dialog" aria-modal="true" aria-labelledby="sc-title">' +
       '<canvas width="' + W + '" height="' + H + '" role="img"></canvas>' +
       '<div><button type="button" class="sc-x"></button><h3 id="sc-title"></h3><p class="sc-lead"></p>' +
-      '<label for="sc-hood"></label><input id="sc-hood" type="text" maxlength="28" autocomplete="off">' +
+      '<label for="sc-hood"></label><input id="sc-hood" type="text" maxlength="32" autocomplete="off">' +
       '<button type="button" class="sc-btn sc-share"></button><button type="button" class="sc-btn sc-dl"></button><p class="sc-note" aria-live="polite"></p></div></div>';
     document.body.appendChild(overlay);
     canvas = overlay.querySelector('canvas');
