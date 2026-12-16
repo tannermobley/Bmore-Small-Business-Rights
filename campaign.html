@@ -619,6 +619,21 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 .news-dots span { width: 10px; height: 10px; border: 2px solid #1C1C1C; background: #FFFFFF; }
 .news-dots span.on { background: #1C1C1C; }
 .precedent-sub { font-size: 18px; font-weight: 500; color: #1C1C1C; margin: -6px 0 22px; }
+
+/* ── Leadership toggle ── */
+.team { margin: 6px 0 10px; }
+.team summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; color: #1C1C1C; border-bottom: 2px solid #D94F3D; padding-bottom: 2px; }
+.team summary::-webkit-details-marker { display: none; }
+.team summary::after { content: '+'; font-size: 22px; line-height: 1; }
+.team[open] summary::after { content: '\2212'; }
+.team-sub { font-size: 15px; color: #2B2B2B; margin: 12px 0 14px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.team-card { margin: 0; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; }
+.team-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-bottom: 2px solid #1C1C1C; }
+.team-card figcaption { padding: 8px 10px 10px; }
+.team-card strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 18px; line-height: 1.05; }
+.team-card figcaption > span { font-size: 13px; color: #3D3D3D; }
+@media (max-width: 720px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 /* ── Owner story ── */
 .story.story-alt { background: #FAB829; }
 .story.story-alt .story-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
@@ -942,19 +957,19 @@ span[data-lang="es"] { display: none; }
 <div class="logo-tile"><img src="assets/businesses/b%20marie.png" alt="B. Marie" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#f7f0e6"><img src="assets/businesses/cafe%20soleil.png" alt="Café Soleil" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#d4cac9"><img src="assets/businesses/tiny%20brick%20oven.png" alt="Tiny Brick Oven" loading="lazy"></div>
-<div class="logo-tile filled" style="background:#272727"><img src="assets/businesses/fleur%20de%20lis.png" alt="Fleur de Lis" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/fleur%20de%20lis.png" alt="Fleur de Lis" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/bemos.png" alt="Bemo&#x27;s" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/a%20la%20mode.png" alt="À la Mode Intimates" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/jays%20watermelonade.png" alt="Jay&#x27;s Watermelonade" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/modern%20world.png" alt="Modern World" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#00a44d"><img src="assets/businesses/my%20mamas%20vegan.png" alt="My Mama&#x27;s Vegan" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/balmer.png" alt="Balmer" loading="lazy"></div>
-<div class="logo-tile filled" style="background:#3b3d3e"><img src="assets/businesses/kannix.png" alt="Kannix" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/kannix.png" alt="Kannix" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/community%20midwives.png" alt="Baltimore Community Midwives" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/yellow%20hen.png" alt="The Yellow Hen" loading="lazy"></div>
-<div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/sporty%20dog.png" alt="Sporty Dog Creations" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/sporty%20dog.png" alt="Sporty Dog Creations" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/propr.png" alt="Propr" loading="lazy"></div>
-<div class="logo-tile filled" style="background:#050507"><img src="assets/businesses/instull.png" alt="InStull Innovations" loading="lazy"></div>
+<div class="logo-tile"><img src="assets/businesses/instull.png" alt="InStull Innovations" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#141414"><img src="assets/businesses/ethnicitees.png" alt="Ethnicitees LLC" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#47704c"><img src="assets/businesses/ojo%20investments.png" alt="Ojo Investments" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/artstar.png" alt="Artstar Custom Paintworks" loading="lazy"></div>
@@ -986,6 +1001,20 @@ span[data-lang="es"] { display: none; }
 <div class="logo-tile"><img src="assets/businesses/potluck.png" alt="Potluck" loading="lazy"></div>
 </div>
 <button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 125+ businesses';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 125 negocios';"><span data-lang="en" class="m-en">See all 125+ businesses</span><span data-lang="es" class="m-es">Ver los más de 125 negocios</span></button>
+<details class="team">
+<summary><span data-lang="en">Meet our leadership team</span><span data-lang="es">Conoce a nuestro equipo de liderazgo</span></summary>
+<p class="team-sub"><span data-lang="en">An all-volunteer team of Baltimore business owners and neighbors.</span><span data-lang="es">Un equipo de voluntarios: dueños de negocios y vecinos de Baltimore.</span></p>
+<div class="team-grid">
+<figure class="team-card"><img src="assets/team/diante.jpg" alt="Dianté Edwards" loading="lazy" width="400" height="400"><figcaption><strong>Dianté Edwards</strong><span><span data-lang="en">Organizing Chair</span><span data-lang="es">Presidente de Organización</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/markida.jpg" alt="Markida Walker" loading="lazy" width="400" height="400"><figcaption><strong>Markida Walker</strong><span><span data-lang="en">Engagement Chair</span><span data-lang="es">Presidenta de Participación</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/bri.jpg" alt="Bri" loading="lazy" width="400" height="400"><figcaption><strong>Bri</strong><span><span data-lang="en">Engagement Vice Chair</span><span data-lang="es">Vicepresidenta de Participación</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/sean.jpg" alt="Sean Gordon" loading="lazy" width="400" height="400"><figcaption><strong>Sean Gordon</strong><span><span data-lang="en">Advocacy Chair</span><span data-lang="es">Presidente de Incidencia</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/alejandro.jpg" alt="Alejandro Sosa" loading="lazy" width="400" height="400"><figcaption><strong>Alejandro Sosa</strong><span><span data-lang="en">Data Chair</span><span data-lang="es">Presidente de Datos</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/emily.jpg" alt="Emily Peterson" loading="lazy" width="400" height="400"><figcaption><strong>Emily Peterson</strong><span><span data-lang="en">Admin Chair</span><span data-lang="es">Presidenta de Administración</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/billy.jpg" alt="Billy Dalton" loading="lazy" width="400" height="400"><figcaption><strong>Billy Dalton</strong><span><span data-lang="en">Comms Chair</span><span data-lang="es">Presidente de Comunicaciones</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/tanner.jpg" alt="Tanner Mobley" loading="lazy" width="400" height="400"><figcaption><strong>Tanner Mobley</strong><span><span data-lang="en">Lead Organizer</span><span data-lang="es">Organizador Principal</span></span></figcaption></figure>
+</div>
+</details>
 </div>
 
 
