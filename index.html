@@ -83,6 +83,7 @@ body.es [data-lang="en"] { display: none; }
 body.es [data-lang="es"] { display: inline; }
 footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
 footer .contact a { color: #1C1C1C; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
@@ -91,8 +92,8 @@ footer .contact a { color: #1C1C1C; font-weight: 600; }
 <div class="site-bar-inner">
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
 <div class="lang-toggle" role="group" aria-label="Language / Idioma">
-<button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
-<button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+<button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-pressed="true">EN</button>
+<button class="lang-btn" onclick="setLang('es')" id="btn-es" aria-pressed="false" lang="es">ES</button>
 </div>
 </div>
 </nav>
@@ -101,28 +102,28 @@ footer .contact a { color: #1C1C1C; font-weight: 600; }
 <div class="banner"><img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration"></div>
 
 <section class="welcome">
-<h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
-<p class="desc"><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. All of it is legal. We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and Councilmember Zac Blanchard is leading the effort at City Hall.</span><span data-lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y el concejal Zac Blanchard lidera el esfuerzo en la alcaldía.</span></p>
+<h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es" lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
+<p class="desc"><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. All of it is legal. We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and Councilmember Zac Blanchard is leading the effort at City Hall.</span><span data-lang="es" lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y el concejal Zac Blanchard lidera el esfuerzo en la alcaldía.</span></p>
 
 <div class="choices">
 <a class="choice supporters" href="/campaign">
-<span class="who"><span data-lang="en">For supporters</span><span data-lang="es">Para simpatizantes</span></span>
-<strong><span data-lang="en">Back the Small Business Bill of Rights</span><span data-lang="es">Apoya el Small Business Bill of Rights</span></strong>
-<span class="what"><span data-lang="en">See what we're fighting for and send a letter to your City Council member.</span><span data-lang="es">Mira por qué estamos luchando y envía una carta a tu concejal.</span></span>
-<span class="go"><span data-lang="en">Take action &rarr;</span><span data-lang="es">Actúa &rarr;</span></span>
+<span class="who"><span data-lang="en">For supporters</span><span data-lang="es" lang="es">Para simpatizantes</span></span>
+<strong><span data-lang="en">Back the Small Business Bill of Rights</span><span data-lang="es" lang="es">Apoya el Small Business Bill of Rights</span></strong>
+<span class="what"><span data-lang="en">See what we're fighting for and send a letter to your City Council member.</span><span data-lang="es" lang="es">Mira por qué estamos luchando y envía una carta a tu concejal.</span></span>
+<span class="go"><span data-lang="en">Take action &rarr;</span><span data-lang="es" lang="es">Actúa &rarr;</span></span>
 </a>
 <a class="choice business" href="/resources">
-<span class="who"><span data-lang="en">For small businesses</span><span data-lang="es">Para pequeños negocios</span></span>
-<strong><span data-lang="en">Get help for your business</span><span data-lang="es">Consigue ayuda para tu negocio</span></strong>
-<span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
-<span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es">Ver recursos &rarr;</span></span>
+<span class="who"><span data-lang="en">For small businesses</span><span data-lang="es" lang="es">Para pequeños negocios</span></span>
+<strong><span data-lang="en">Get help for your business</span><span data-lang="es" lang="es">Consigue ayuda para tu negocio</span></strong>
+<span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es" lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
+<span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es" lang="es">Ver recursos &rarr;</span></span>
 </a>
 </div>
 </section>
 </main>
 
 <footer>
-<span class="contact"><span data-lang="en">Contact us:</span><span data-lang="es">Contáctanos:</span> <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a></span>
+<span class="contact"><span data-lang="en">Contact us:</span><span data-lang="es" lang="es">Contáctanos:</span> <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a></span>
 <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener">@bmoresmallbizrights</a>
 </footer>
 
@@ -133,6 +134,8 @@ document.body.classList.toggle('es', lang === 'es');
 document.documentElement.lang = lang;
 document.getElementById('btn-es').classList.toggle('active', lang === 'es');
 document.getElementById('btn-en').classList.toggle('active', lang !== 'es');
+document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
+document.getElementById('btn-en').setAttribute('aria-pressed', lang !== 'es');
 }
 (function () {
 var saved = null;

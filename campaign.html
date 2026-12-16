@@ -134,6 +134,7 @@ flex-direction: row; align-items: center; padding-bottom: 52px}
 @media (prefers-reduced-motion: reduce) { .publication-photo img { transition: none; } .publication-card:hover .publication-photo img { transform: none; } }
 .publication-name { font-size: 26px; letter-spacing: .015em; margin-bottom: 10px; color: #1C1C1C; line-height: 1; }
 .publication-card p { font-size: 13px; color: #3D3D3D; line-height: 1.6; }
+.publication-card .pub-h { font-size: 1em; }
 .publication-logo img {height: 50px; }
 
 /* PROBLEMS */
@@ -522,7 +523,7 @@ flex-direction: column;
 @media (max-width: 760px) {
 .publication-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px 12px; padding: 4px 20px 14px; -webkit-overflow-scrolling: touch; }
 .publication-card { flex: 0 0 82%; scroll-snap-align: start; }
-.publication-card h4 { font-size: 14px; }
+.publication-card h4, .publication-card .pub-h { font-size: 14px; }
 .news-swipe { display: block; }
 }
 
@@ -743,6 +744,7 @@ body.es [data-lang="es"] { display: block; }
 body.es span[data-lang="es"] { display: inline; }
 body.es span[data-lang="en"] { display: none; }
 span[data-lang="es"] { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
@@ -763,12 +765,13 @@ span[data-lang="es"] { display: none; }
 <div class="site-bar-inner">
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
 <div class="lang-toggle">
-<button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
-<button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+<button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-pressed="true">EN</button>
+<button class="lang-btn" onclick="setLang('es')" id="btn-es" aria-pressed="false" lang="es">ES</button>
 </div>
 </div>
 </nav>
 
+<main id="main">
 <!-- TOP BANNER -->
 <div class="top-banner"><img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration"></div>
 
@@ -776,12 +779,12 @@ span[data-lang="es"] { display: none; }
 <section class="hero">
 <div class="hero-inner">
 <div class="hero-left">
-<h1><span class="hero-kicker"><span data-lang="en">The Baltimore Small Business Bill of Rights</span><span data-lang="es">El Small Business Bill of Rights de Baltimore</span></span><span class="hero-hook"><span data-lang="en">Tired of empty storefronts?</span><span data-lang="es">¿Cansado de los locales vacíos?</span></span></h1>
-<p class="hero-sub"><span data-lang="en"><strong>In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal.</strong> It’s a big reason our neighborhood spots keep closing and storefronts sit empty for years. We’re asking City Council to fix it, and Councilmember Zac Blanchard is leading the effort.</span><span data-lang="es"><strong>En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal.</strong> Por eso nuestros negocios de barrio siguen cerrando y tantos locales pasan años vacíos. Le estamos pidiendo al Concejo Municipal que lo arregle, y el concejal Zac Blanchard lidera el esfuerzo.</span></p>
+<h1><span class="hero-kicker"><span data-lang="en">The Baltimore Small Business Bill of Rights</span><span data-lang="es" lang="es">El Small Business Bill of Rights de Baltimore</span></span><span class="hero-hook"><span data-lang="en">Tired of empty storefronts?</span><span data-lang="es" lang="es">¿Cansado de los locales vacíos?</span></span></h1>
+<p class="hero-sub"><span data-lang="en"><strong>In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal.</strong> It’s a big reason our neighborhood spots keep closing and storefronts sit empty for years. We’re asking City Council to fix it, and Councilmember Zac Blanchard is leading the effort.</span><span data-lang="es" lang="es"><strong>En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal.</strong> Por eso nuestros negocios de barrio siguen cerrando y tantos locales pasan años vacíos. Le estamos pidiendo al Concejo Municipal que lo arregle, y el concejal Zac Blanchard lidera el esfuerzo.</span></p>
 <div class="hero-ctas">
-<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Envía tu Carta</span></button>
-<button class="fund-button owner-button" onclick="openBizDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Own a Business? Sign On</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>¿Tienes un Negocio? Únete</span></button>
-<a class="hero-link" href="#asks"><span data-lang="en">See what we're asking for &darr;</span><span data-lang="es">Mira lo que pedimos &darr;</span></a>
+<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Envía tu Carta</span></button>
+<button class="fund-button owner-button" onclick="openBizDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Own a Business? Sign On</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>¿Tienes un Negocio? Únete</span></button>
+<a class="hero-link" href="#asks"><span data-lang="en">See what we're asking for &darr;</span><span data-lang="es" lang="es">Mira lo que pedimos &darr;</span></a>
 </div>
 </div>
 <div class="hero-art"><img src="assets/coalition-banner.png" alt=""></div>
@@ -793,12 +796,12 @@ span[data-lang="es"] { display: none; }
 <div class="counter-inner">
 <div class="counter-top">
 <div class="counter-text">
-<strong id="sig-count">—</strong> <span data-lang="en">letters sent to City Council</span><span data-lang="es">cartas enviadas al Concejo Municipal</span>
+<strong id="sig-count">—</strong> <span data-lang="en">letters sent to City Council</span><span data-lang="es" lang="es">cartas enviadas al Concejo Municipal</span>
 &nbsp;&nbsp;<span class="live-badge"><span class="live-dot"></span> Live</span>
 </div>
-<div class="togo" id="togo" hidden><span data-lang="en"><b id="togo-n">0</b> to go to 750</span><span data-lang="es">Faltan <b id="togo-n-es">0</b> para 750</span></div>
+<div class="togo" id="togo" hidden><span data-lang="en"><b id="togo-n">0</b> to go to 750</span><span data-lang="es" lang="es">Faltan <b id="togo-n-es">0</b> para 750</span></div>
 </div>
-<div class="progress-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="750" aria-valuenow="0" id="progress-wrap">
+<div class="progress-wrap" role="progressbar" aria-label="Letters sent toward the goal of 750" aria-valuemin="0" aria-valuemax="750" aria-valuenow="0" id="progress-wrap">
 <span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span>
 <div class="progress-fill" id="progress-fill"><svg class="progress-house" viewBox="0 0 34 30" aria-hidden="true"><path d="M3 14 L17 3 L31 14 L31 28 L3 28 Z" fill="#D94F3D" stroke="#1C1C1C" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="18" width="8" height="10" fill="#1C1C1C"/><rect x="7" y="15" width="4" height="4" fill="#FFF"/><rect x="23" y="15" width="4" height="4" fill="#FFF"/></svg></div>
 </div>
@@ -809,11 +812,11 @@ span[data-lang="es"] { display: none; }
 <div class="story-inner">
 <img class="story-photo" src="assets/stories/ernestine-chambers.jpg" alt="Ernestine Chambers outside her store" width="870" height="675" loading="lazy">
 <div class="story-text">
-<div class="story-kicker"><span data-lang="en">One member's story</span><span data-lang="es">La historia de una integrante</span></div>
-<blockquote><span data-lang="en">“I literally lost my entire store in one day.”</span><span data-lang="es">“Literalmente perdí toda mi tienda en un día.”</span></blockquote>
-<p><span data-lang="en">Ernestine got a call from her opening staff: “Miss Ernie? It’s raining in the store.” Her landlord lives in Canada, so nobody local could get in to shut off the water. It ran for six hours. “I'm literally out of business because this landlord refused to be accountable for his lack of maintenance to his property.”</span><span data-lang="es">Su empleado la llamó: “¿Señora Ernie? Está lloviendo dentro de la tienda.” Su arrendador vive en Canadá, así que nadie aquí pudo entrar a cerrar el agua. Corrió por seis horas. “Literalmente me quedé sin negocio porque este arrendador se negó a hacerse responsable del mantenimiento de su propiedad.”</span></p>
+<div class="story-kicker"><span data-lang="en">One member's story</span><span data-lang="es" lang="es">La historia de una integrante</span></div>
+<blockquote><span data-lang="en">“I literally lost my entire store in one day.”</span><span data-lang="es" lang="es">“Literalmente perdí toda mi tienda en un día.”</span></blockquote>
+<p><span data-lang="en">Ernestine got a call from her opening staff: “Miss Ernie? It’s raining in the store.” Her landlord lives in Canada, so nobody local could get in to shut off the water. It ran for six hours. “I'm literally out of business because this landlord refused to be accountable for his lack of maintenance to his property.”</span><span data-lang="es" lang="es">Su empleado la llamó: “¿Señora Ernie? Está lloviendo dentro de la tienda.” Su arrendador vive en Canadá, así que nadie aquí pudo entrar a cerrar el agua. Corrió por seis horas. “Literalmente me quedé sin negocio porque este arrendador se negó a hacerse responsable del mantenimiento de su propiedad.”</span></p>
 <div class="story-sign"><img class="story-logo" src="assets/stories/chopped-broadway-logo.png" alt="Chopped Broadway Bodega logo" width="600" height="228" loading="lazy">
-<div class="story-name">Ernestine Chambers<span><span data-lang="en">Owner, Chopped Broadway Bodega (2024–2026)</span><span data-lang="es">Dueña, Chopped Broadway Bodega (2024–2026)</span></span></div>
+<div class="story-name">Ernestine Chambers<span><span data-lang="en">Owner, Chopped Broadway Bodega (2024–2026)</span><span data-lang="es" lang="es">Dueña, Chopped Broadway Bodega (2024–2026)</span></span></div>
 </div>
 </div>
 </div>
@@ -823,53 +826,53 @@ span[data-lang="es"] { display: none; }
 
 <section class="asks" id="asks">
 <div class="asks-head">
-<h2><span data-lang="en">What We're Asking For</span><span data-lang="es">Lo Que Pedimos</span></h2>
-<p class="asks-sub"><span data-lang="en">A three-pronged plan to give local businesses greater stability, hold chronically vacant storefronts accountable, and make Baltimore a better place to start and grow a business.</span><span data-lang="es">Un plan de tres partes para dar más estabilidad a los negocios locales, hacer responsables a los dueños de locales vacíos por mucho tiempo y hacer de Baltimore un mejor lugar para abrir y hacer crecer un negocio.</span></p>
+<h2><span data-lang="en">What We're Asking For</span><span data-lang="es" lang="es">Lo Que Pedimos</span></h2>
+<p class="asks-sub"><span data-lang="en">A three-pronged plan to give local businesses greater stability, hold chronically vacant storefronts accountable, and make Baltimore a better place to start and grow a business.</span><span data-lang="es" lang="es">Un plan de tres partes para dar más estabilidad a los negocios locales, hacer responsables a los dueños de locales vacíos por mucho tiempo y hacer de Baltimore un mejor lugar para abrir y hacer crecer un negocio.</span></p>
 </div>
 
 <div class="ask ask-1">
-<h3><span class="ask-num">1</span><span data-lang="en">Guarantee fair leases for small businesses</span><span data-lang="es">Garantizar contratos justos para los pequeños negocios</span></h3>
-<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es">El problema:</span></strong> <span data-lang="en">Almost anything a bad landlord does here is legal. They can refuse to renew without cause, raise rent with no notice, stick you with a $15,000 repair bill, or lock you out with your equipment inside.</span><span data-lang="es">Casi todo lo que hace un mal arrendador aquí es legal. Puede negarse a renovar sin causa, subir la renta sin aviso, cobrarte una reparación de $15,000 o dejarte fuera con tu equipo adentro.</span></p>
+<h3><span class="ask-num">1</span><span data-lang="en">Guarantee fair leases for small businesses</span><span data-lang="es" lang="es">Garantizar contratos justos para los pequeños negocios</span></h3>
+<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Almost anything a bad landlord does here is legal. They can refuse to renew without cause, raise rent with no notice, stick you with a $15,000 repair bill, or lock you out with your equipment inside.</span><span data-lang="es" lang="es">Casi todo lo que hace un mal arrendador aquí es legal. Puede negarse a renovar sin causa, subir la renta sin aviso, cobrarte una reparación de $15,000 o dejarte fuera con tu equipo adentro.</span></p>
 <ul class="ask-list two-col collapsible">
-<li><span data-lang="en"><strong>Protection from harassment and retaliation,</strong> including threats, illegal lockouts, utility shutoffs and coercion.</span><span data-lang="es"><strong>Protección contra el acoso y las represalias,</strong> incluidas amenazas, cierres ilegales del local, cortes de servicios y coerción.</span></li>
-<li><span data-lang="en"><strong>Fair warning before major changes,</strong> like unexpected rent increases or a lease that won't be renewed.</span><span data-lang="es"><strong>Aviso justo antes de cambios importantes,</strong> como aumentos inesperados de renta o un contrato que no se va a renovar.</span></li>
-<li><span data-lang="en"><strong>Reasonable financial requirements for leasing a storefront,</strong> including protections against excessive security deposits, fees, and other upfront costs.</span><span data-lang="es"><strong>Requisitos financieros razonables para arrendar un local,</strong> incluidas protecciones contra depósitos de seguridad, cargos y otros costos iniciales excesivos.</span></li>
-<li><span data-lang="en"><strong>Clear information during an eviction,</strong> so owners know their rights, deadlines and resources.</span><span data-lang="es"><strong>Información clara durante un desalojo,</strong> para que los dueños conozcan sus derechos, plazos y recursos.</span></li>
-<li><span data-lang="en"><strong>A chance to buy their storefront</strong> when a landlord decides to sell.</span><span data-lang="es"><strong>La oportunidad de comprar su local</strong> cuando el propietario decida venderlo.</span></li>
-<li><span data-lang="en"><strong>Basic maintenance protections,</strong> making landlords responsible for roofs, plumbing, electricity, HVAC and structure, with remedies when repairs don't happen.</span><span data-lang="es"><strong>Protecciones básicas de mantenimiento,</strong> que hagan a los propietarios responsables del techo, la plomería, la electricidad, la climatización y la estructura, con soluciones cuando no se hagan las reparaciones.</span></li>
+<li><span data-lang="en"><strong>Protection from harassment and retaliation,</strong> including threats, illegal lockouts, utility shutoffs and coercion.</span><span data-lang="es" lang="es"><strong>Protección contra el acoso y las represalias,</strong> incluidas amenazas, cierres ilegales del local, cortes de servicios y coerción.</span></li>
+<li><span data-lang="en"><strong>Fair warning before major changes,</strong> like unexpected rent increases or a lease that won't be renewed.</span><span data-lang="es" lang="es"><strong>Aviso justo antes de cambios importantes,</strong> como aumentos inesperados de renta o un contrato que no se va a renovar.</span></li>
+<li><span data-lang="en"><strong>Reasonable financial requirements for leasing a storefront,</strong> including protections against excessive security deposits, fees, and other upfront costs.</span><span data-lang="es" lang="es"><strong>Requisitos financieros razonables para arrendar un local,</strong> incluidas protecciones contra depósitos de seguridad, cargos y otros costos iniciales excesivos.</span></li>
+<li><span data-lang="en"><strong>Clear information during an eviction,</strong> so owners know their rights, deadlines and resources.</span><span data-lang="es" lang="es"><strong>Información clara durante un desalojo,</strong> para que los dueños conozcan sus derechos, plazos y recursos.</span></li>
+<li><span data-lang="en"><strong>A chance to buy their storefront</strong> when a landlord decides to sell.</span><span data-lang="es" lang="es"><strong>La oportunidad de comprar su local</strong> cuando el propietario decida venderlo.</span></li>
+<li><span data-lang="en"><strong>Basic maintenance protections,</strong> making landlords responsible for roofs, plumbing, electricity, HVAC and structure, with remedies when repairs don't happen.</span><span data-lang="es" lang="es"><strong>Protecciones básicas de mantenimiento,</strong> que hagan a los propietarios responsables del techo, la plomería, la electricidad, la climatización y la estructura, con soluciones cuando no se hagan las reparaciones.</span></li>
 </ul>
-<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" class="am-es">Ver la lista completa</span></button>
+<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" lang="es" class="am-es">Ver la lista completa</span></button>
 </div>
 
 <div class="ask-pair">
 <div class="ask ask-2">
-<h3><span class="ask-num">2</span><span data-lang="en">Bring vacant storefronts back to life</span><span data-lang="es">Darle nueva vida a los locales vacíos</span></h3>
-<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es">El problema:</span></strong> <span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. An owner can keep a storefront dark for years, with no for-lease sign, and pay the ordinary rate.</span><span data-lang="es">El impuesto a los locales vacíos de Baltimore solo alcanza a los edificios que la ciudad declaró en ruinas. Un dueño puede dejar un local cerrado por años, sin letrero de "se renta", y pagar la tasa normal.</span></p>
+<h3><span class="ask-num">2</span><span data-lang="en">Bring vacant storefronts back to life</span><span data-lang="es" lang="es">Darle nueva vida a los locales vacíos</span></h3>
+<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. An owner can keep a storefront dark for years, with no for-lease sign, and pay the ordinary rate.</span><span data-lang="es" lang="es">El impuesto a los locales vacíos de Baltimore solo alcanza a los edificios que la ciudad declaró en ruinas. Un dueño puede dejar un local cerrado por años, sin letrero de "se renta", y pagar la tasa normal.</span></p>
 <div class="sf-grid sf-in-ask">
 <img src="assets/IMG_5018.jpeg" alt="An empty storefront with papered-over windows" loading="lazy">
 <img src="assets/IMG_5019.jpeg" alt="A vacant storefront under an old appliance company sign" loading="lazy">
 <img src="assets/IMG_5020.jpeg" alt="A closed-up corner storefront" loading="lazy">
 </div>
 <ul class="ask-list collapsible">
-<li><span data-lang="en"><strong>Track vacant storefronts,</strong> with a public database of units showing how long spaces have been empty and whether they're available.</span><span data-lang="es"><strong>Registrar los locales vacíos,</strong> con una base de datos pública que muestre cuánto tiempo han estado vacíos y si están disponibles.</span></li>
-<li><span data-lang="en"><strong>A Commercial Vacancy Tax,</strong> to hold owners of long-vacant storefronts accountable and get more usable commercial space online.</span><span data-lang="es"><strong>Un impuesto a los locales comerciales vacíos,</strong> para hacer responsables a los dueños de locales vacíos por mucho tiempo y poner más espacio comercial en uso.</span></li>
-<li><span data-lang="en"><strong>Investing in tenant buildouts,</strong> providing financial support for storefront renovations and reducing barriers for small businesses moving into vacant spaces.</span><span data-lang="es"><strong>Invertir en la adecuación de locales,</strong> con apoyo financiero para renovar locales y menos barreras para los pequeños negocios que se mudan a espacios vacíos.</span></li>
+<li><span data-lang="en"><strong>Track vacant storefronts,</strong> with a public database of units showing how long spaces have been empty and whether they're available.</span><span data-lang="es" lang="es"><strong>Registrar los locales vacíos,</strong> con una base de datos pública que muestre cuánto tiempo han estado vacíos y si están disponibles.</span></li>
+<li><span data-lang="en"><strong>A Commercial Vacancy Tax,</strong> to hold owners of long-vacant storefronts accountable and get more usable commercial space online.</span><span data-lang="es" lang="es"><strong>Un impuesto a los locales comerciales vacíos,</strong> para hacer responsables a los dueños de locales vacíos por mucho tiempo y poner más espacio comercial en uso.</span></li>
+<li><span data-lang="en"><strong>Investing in tenant buildouts,</strong> providing financial support for storefront renovations and reducing barriers for small businesses moving into vacant spaces.</span><span data-lang="es" lang="es"><strong>Invertir en la adecuación de locales,</strong> con apoyo financiero para renovar locales y menos barreras para los pequeños negocios que se mudan a espacios vacíos.</span></li>
 </ul>
-<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" class="am-es">Ver la lista completa</span></button>
+<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" lang="es" class="am-es">Ver la lista completa</span></button>
 </div>
 <div class="ask ask-3">
-<h3><span class="ask-num">3</span><span data-lang="en">Make it easier to open and grow a small business</span><span data-lang="es">Facilitar abrir y hacer crecer un pequeño negocio</span></h3>
-<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es">El problema:</span></strong> <span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. Opening can take six months or more while rent comes due, and nearly $2 million in state funding goes unspent here every year.</span><span data-lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por agencias que no se comunican entre sí. Abrir puede tomar seis meses o más mientras vence la renta, y casi $2 millones en fondos estatales se quedan sin usar aquí cada año.</span></p>
+<h3><span class="ask-num">3</span><span data-lang="en">Make it easier to open and grow a small business</span><span data-lang="es" lang="es">Facilitar abrir y hacer crecer un pequeño negocio</span></h3>
+<p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. Opening can take six months or more while rent comes due, and nearly $2 million in state funding goes unspent here every year.</span><span data-lang="es" lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por agencias que no se comunican entre sí. Abrir puede tomar seis meses o más mientras vence la renta, y casi $2 millones en fondos estatales se quedan sin usar aquí cada año.</span></p>
 <ul class="ask-list collapsible">
-<li><span data-lang="en"><strong>Cutting red tape,</strong> by streamlining the arduous permitting process and reducing the lead times delaying the opening of a business.</span><span data-lang="es"><strong>Reducir la burocracia,</strong> simplificando el pesado proceso de permisos y acortando los tiempos de espera que retrasan la apertura de un negocio.</span></li>
-<li><span data-lang="en"><strong>Make City Hall easier to navigate,</strong> with dedicated assistance for small businesses working through City permitting and requirements.</span><span data-lang="es"><strong>Hacer más fácil navegar la alcaldía,</strong> con asistencia dedicada para pequeños negocios que tramitan permisos y requisitos de la ciudad.</span></li>
-<li><span data-lang="en"><strong>Expand access to financing and business resources,</strong> helping entrepreneurs find commercial space, access government grants and contract opportunities, and remain in their neighborhoods.</span><span data-lang="es"><strong>Ampliar el acceso a financiamiento y recursos para negocios,</strong> ayudando a los emprendedores a encontrar locales, acceder a subvenciones y contratos del gobierno, y quedarse en sus vecindarios.</span></li>
+<li><span data-lang="en"><strong>Cutting red tape,</strong> by streamlining the arduous permitting process and reducing the lead times delaying the opening of a business.</span><span data-lang="es" lang="es"><strong>Reducir la burocracia,</strong> simplificando el pesado proceso de permisos y acortando los tiempos de espera que retrasan la apertura de un negocio.</span></li>
+<li><span data-lang="en"><strong>Make City Hall easier to navigate,</strong> with dedicated assistance for small businesses working through City permitting and requirements.</span><span data-lang="es" lang="es"><strong>Hacer más fácil navegar la alcaldía,</strong> con asistencia dedicada para pequeños negocios que tramitan permisos y requisitos de la ciudad.</span></li>
+<li><span data-lang="en"><strong>Expand access to financing and business resources,</strong> helping entrepreneurs find commercial space, access government grants and contract opportunities, and remain in their neighborhoods.</span><span data-lang="es" lang="es"><strong>Ampliar el acceso a financiamiento y recursos para negocios,</strong> ayudando a los emprendedores a encontrar locales, acceder a subvenciones y contratos del gobierno, y quedarse en sus vecindarios.</span></li>
 </ul>
-<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" class="am-es">Ver la lista completa</span></button>
+<button type="button" class="ask-more" onclick="var l=this.previousElementSibling;var o=l.classList.toggle('open');this.querySelector('.am-en').textContent=o?'Show less':'See the full list';this.querySelector('.am-es').textContent=o?'Ver menos':'Ver la lista completa';"><span data-lang="en" class="am-en">See the full list</span><span data-lang="es" lang="es" class="am-es">Ver la lista completa</span></button>
 </div>
 </div>
 
-<div class="ask-status"><span data-lang="en"><strong>Where it stands:</strong> Councilmember Zac Blanchard is leading the effort at City Hall, and Council President Zeke Cohen has <a href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">endorsed the vacancy tax</a>. We expect the first bills in early 2027.</span><span data-lang="es"><strong>Dónde estamos:</strong> el concejal Zac Blanchard lidera el esfuerzo en la alcaldía, y el presidente del Concejo, Zeke Cohen, <a href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">respaldó el impuesto a los locales vacíos</a>. Esperamos los primeros proyectos de ley a principios de 2027.</span></div>
+<div class="ask-status"><span data-lang="en"><strong>Where it stands:</strong> Councilmember Zac Blanchard is leading the effort at City Hall, and Council President Zeke Cohen has <a href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">endorsed the vacancy tax</a>. We expect the first bills in early 2027.</span><span data-lang="es" lang="es"><strong>Dónde estamos:</strong> el concejal Zac Blanchard lidera el esfuerzo en la alcaldía, y el presidente del Concejo, Zeke Cohen, <a href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">respaldó el impuesto a los locales vacíos</a>. Esperamos los primeros proyectos de ley a principios de 2027.</span></div>
 </section>
 
 </div>
@@ -877,11 +880,11 @@ span[data-lang="es"] { display: none; }
 <div class="story-inner">
 <img class="story-photo" src="assets/stories/marvin-rodriguez.jpg" alt="Marvin Rodriguez and the Aru Aru team at their food stand" width="1100" height="653" loading="lazy">
 <div class="story-text">
-<div class="story-kicker"><span data-lang="en">Another member's story</span><span data-lang="es">La historia de otro integrante</span></div>
-<blockquote><span data-lang="en">“This could’ve been done in three, four months tops.”</span><span data-lang="es">“Esto se pudo haber hecho en tres, cuatro meses como mucho.”</span></blockquote>
-<p><span data-lang="en">Marvin grew up working in his family's Baltimore County restaurant. When he set out to open Aru Aru on Eastern Avenue, permits, inspections, and contractors stacked up delay after delay. A change to the city's permit portal alone cost him almost three months. “If you wanna be a city that says we wanna bring in small businesses, help build a new city... if we're dealing with issues like this, it makes it very difficult.”</span><span data-lang="es">Marvin creció trabajando en el restaurante de su familia en el condado de Baltimore. Cuando quiso abrir Aru Aru en Eastern Avenue, los permisos, las inspecciones y los contratistas sumaron retraso tras retraso. Solo un cambio en el portal de permisos de la ciudad le costó casi tres meses. “Si quieres ser una ciudad que dice que quiere atraer pequeños negocios... si estamos lidiando con problemas como este, se hace muy difícil.”</span></p>
+<div class="story-kicker"><span data-lang="en">Another member's story</span><span data-lang="es" lang="es">La historia de otro integrante</span></div>
+<blockquote><span data-lang="en">“This could’ve been done in three, four months tops.”</span><span data-lang="es" lang="es">“Esto se pudo haber hecho en tres, cuatro meses como mucho.”</span></blockquote>
+<p><span data-lang="en">Marvin grew up working in his family's Baltimore County restaurant. When he set out to open Aru Aru on Eastern Avenue, permits, inspections, and contractors stacked up delay after delay. A change to the city's permit portal alone cost him almost three months. “If you wanna be a city that says we wanna bring in small businesses, help build a new city... if we're dealing with issues like this, it makes it very difficult.”</span><span data-lang="es" lang="es">Marvin creció trabajando en el restaurante de su familia en el condado de Baltimore. Cuando quiso abrir Aru Aru en Eastern Avenue, los permisos, las inspecciones y los contratistas sumaron retraso tras retraso. Solo un cambio en el portal de permisos de la ciudad le costó casi tres meses. “Si quieres ser una ciudad que dice que quiere atraer pequeños negocios... si estamos lidiando con problemas como este, se hace muy difícil.”</span></p>
 <div class="story-sign"><div class="story-sign"><img class="story-logo" style="width:200px;flex-basis:200px" src="assets/stories/aru-aru-logo.png" alt="Aru Aru logo" width="900" height="293" loading="lazy">
-<div class="story-name">Marvin Rodriguez<span><span data-lang="en">Owner, Aru Aru Modern Latin Street Food</span><span data-lang="es">Dueño, Aru Aru Modern Latin Street Food</span></span></div>
+<div class="story-name">Marvin Rodriguez<span><span data-lang="en">Owner, Aru Aru Modern Latin Street Food</span><span data-lang="es" lang="es">Dueño, Aru Aru Modern Latin Street Food</span></span></div>
 </div>
 </div>
 </div>
@@ -889,33 +892,33 @@ span[data-lang="es"] { display: none; }
 </section>
 <div class="content" style="padding-top:8px">
 <div class="precedent">
-<h2><span data-lang="en">Other cities already do this.</span><span data-lang="es">Otras ciudades ya lo hacen.</span></h2>
-<p class="precedent-sub"><span data-lang="en">Baltimore would be catching up, not experimenting.</span><span data-lang="es">Baltimore se estaría poniendo al día, no experimentando.</span></p>
+<h2><span data-lang="en">Other cities already do this.</span><span data-lang="es" lang="es">Otras ciudades ya lo hacen.</span></h2>
+<p class="precedent-sub"><span data-lang="en">Baltimore would be catching up, not experimenting.</span><span data-lang="es" lang="es">Baltimore se estaría poniendo al día, no experimentando.</span></p>
 
 <div class="city-cards">
 <div class="city-card">
-<div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-torch"/></svg><span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
+<div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-torch"/></svg><span data-lang="en">New York City</span><span data-lang="es" lang="es">Ciudad de Nueva York</span></div>
 <p><span data-lang="en"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Commercial Tenant Anti-Harassment Law</a> bans bad-faith tactics with civil penalties up to <strong>$50,000</strong>, plus free legal aid through the Dept. of Small Business Services.</span>
-<span data-lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
+<span data-lang="es" lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
 </div>
 <div class="city-card">
 <div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-bridge"/></svg>San Francisco</div>
 <p><span data-lang="en"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Enacted an annual tax on owners of commercial spaces that have been vacant for more than six months of a tax year.</a></span>
-<span data-lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
+<span data-lang="es" lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
 </div>
 <div class="city-card">
 <div class="city-name"><svg class="ico" aria-hidden="true"><use href="#i-tree"/></svg>Oakland, CA</div>
 <p><span data-lang="en"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Voters passed a vacant property tax in 2018 by a <strong>70% majority</strong></a>, up to $6,000 a year per parcel, including vacant ground-floor storefronts. It now raises roughly <strong>$6 million a year</strong>.</span>
-<span data-lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
+<span data-lang="es" lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
 </div>
 </div>
 </div>
 
 <div class="supporters">
-<h2><span data-lang="en">Who We Are</span><span data-lang="es">Negocios que Apoyan Esta Causa</span></h2>
+<h2><span data-lang="en">Who We Are</span><span data-lang="es" lang="es">Negocios que Apoyan Esta Causa</span></h2>
 <p class="supporters-sub"><span data-lang="en">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Baltimore Small Business Bill of Rights.
-</span><span data-lang="es">Estos pequeños negocios de Baltimore respaldan la Small Business Bill of Rights. ¿Está tu negocio incluido? Contáctanos para añadir tu logo aquí.</span></p>
-<p class="logo-count"><span data-lang="en">125+ Baltimore small businesses have signed on</span><span data-lang="es">Más de 125 pequeños negocios de Baltimore se han sumado</span></p>
+</span><span data-lang="es" lang="es">Estos pequeños negocios de Baltimore respaldan la Small Business Bill of Rights. ¿Está tu negocio incluido? Contáctanos para añadir tu logo aquí.</span></p>
+<p class="logo-count"><span data-lang="en">125+ Baltimore small businesses have signed on</span><span data-lang="es" lang="es">Más de 125 pequeños negocios de Baltimore se han sumado</span></p>
 <div class="logo-wall" id="logo-wall">
 <div class="logo-tile"><img src="assets/businesses/blue%20moon.png" alt="Blue Moon Cafe" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/golden%20west.png" alt="Golden West Cafe" loading="lazy"></div>
@@ -1030,19 +1033,19 @@ span[data-lang="es"] { display: none; }
 <div class="logo-tile"><img src="assets/businesses/extra%20roardinary.png" alt="Extra ROARdinary" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/potluck.png" alt="Potluck" loading="lazy"></div>
 </div>
-<button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 125+ businesses';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 125 negocios';"><span data-lang="en" class="m-en">See all 125+ businesses</span><span data-lang="es" class="m-es">Ver los más de 125 negocios</span></button>
+<button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 125+ businesses';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 125 negocios';"><span data-lang="en" class="m-en">See all 125+ businesses</span><span data-lang="es" lang="es" class="m-es">Ver los más de 125 negocios</span></button>
 <details class="team">
-<summary><span data-lang="en">Meet our leadership team</span><span data-lang="es">Conoce a nuestro equipo de liderazgo</span></summary>
-<p class="team-sub"><span data-lang="en">An all-volunteer team of Baltimore business owners and neighbors.</span><span data-lang="es">Un equipo de voluntarios: dueños de negocios y vecinos de Baltimore.</span></p>
+<summary><span data-lang="en">Meet our leadership team</span><span data-lang="es" lang="es">Conoce a nuestro equipo de liderazgo</span></summary>
+<p class="team-sub"><span data-lang="en">An all-volunteer team of Baltimore business owners and neighbors.</span><span data-lang="es" lang="es">Un equipo de voluntarios: dueños de negocios y vecinos de Baltimore.</span></p>
 <div class="team-grid">
-<figure class="team-card"><img src="assets/team/tanner.jpg" alt="Tanner Mobley" loading="lazy" width="400" height="400"><figcaption><strong>Tanner Mobley</strong><span><span data-lang="en">Lead Organizer</span><span data-lang="es">Organizador Principal</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/diante.jpg" alt="Dianté Edwards" loading="lazy" width="400" height="400"><figcaption><strong>Dianté Edwards</strong><span><span data-lang="en">Organizing Chair</span><span data-lang="es">Presidente de Organización</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/markida.jpg" alt="Markida Walker" loading="lazy" width="400" height="400"><figcaption><strong>Markida Walker</strong><span><span data-lang="en">Engagement Chair</span><span data-lang="es">Presidenta de Participación</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/bri.jpg" alt="Bri Murray" loading="lazy" width="400" height="400"><figcaption><strong>Bri Murray</strong><span><span data-lang="en">Engagement Vice Chair</span><span data-lang="es">Vicepresidenta de Participación</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/sean.jpg" alt="Sean Gordon" loading="lazy" width="400" height="400"><figcaption><strong>Sean Gordon</strong><span><span data-lang="en">Advocacy Chair</span><span data-lang="es">Presidente de Incidencia</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/alejandro.jpg" alt="Alejandro Sosa" loading="lazy" width="400" height="400"><figcaption><strong>Alejandro Sosa</strong><span><span data-lang="en">Data Chair</span><span data-lang="es">Presidente de Datos</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/emily.jpg" alt="Emily Peterson" loading="lazy" width="400" height="400"><figcaption><strong>Emily Peterson</strong><span><span data-lang="en">Admin Chair</span><span data-lang="es">Presidenta de Administración</span></span></figcaption></figure>
-<figure class="team-card"><img src="assets/team/billy.jpg" alt="Billy Dalton" loading="lazy" width="400" height="400"><figcaption><strong>Billy Dalton</strong><span><span data-lang="en">Comms Chair</span><span data-lang="es">Presidente de Comunicaciones</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/tanner.jpg" alt="Tanner Mobley" loading="lazy" width="400" height="400"><figcaption><strong>Tanner Mobley</strong><span><span data-lang="en">Lead Organizer</span><span data-lang="es" lang="es">Organizador Principal</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/diante.jpg" alt="Dianté Edwards" loading="lazy" width="400" height="400"><figcaption><strong>Dianté Edwards</strong><span><span data-lang="en">Organizing Chair</span><span data-lang="es" lang="es">Presidente de Organización</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/markida.jpg" alt="Markida Walker" loading="lazy" width="400" height="400"><figcaption><strong>Markida Walker</strong><span><span data-lang="en">Engagement Chair</span><span data-lang="es" lang="es">Presidenta de Participación</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/bri.jpg" alt="Bri Murray" loading="lazy" width="400" height="400"><figcaption><strong>Bri Murray</strong><span><span data-lang="en">Engagement Vice Chair</span><span data-lang="es" lang="es">Vicepresidenta de Participación</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/sean.jpg" alt="Sean Gordon" loading="lazy" width="400" height="400"><figcaption><strong>Sean Gordon</strong><span><span data-lang="en">Advocacy Chair</span><span data-lang="es" lang="es">Presidente de Incidencia</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/alejandro.jpg" alt="Alejandro Sosa" loading="lazy" width="400" height="400"><figcaption><strong>Alejandro Sosa</strong><span><span data-lang="en">Data Chair</span><span data-lang="es" lang="es">Presidente de Datos</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/emily.jpg" alt="Emily Peterson" loading="lazy" width="400" height="400"><figcaption><strong>Emily Peterson</strong><span><span data-lang="en">Admin Chair</span><span data-lang="es" lang="es">Presidenta de Administración</span></span></figcaption></figure>
+<figure class="team-card"><img src="assets/team/billy.jpg" alt="Billy Dalton" loading="lazy" width="400" height="400"><figcaption><strong>Billy Dalton</strong><span><span data-lang="en">Comms Chair</span><span data-lang="es" lang="es">Presidente de Comunicaciones</span></span></figcaption></figure>
 </div>
 </details>
 </div>
@@ -1050,7 +1053,7 @@ span[data-lang="es"] { display: none; }
 
 <div class="news">
 <div class="news-head">
-<h2><span data-lang="en">In the News</span><span data-lang="es">En las noticias</span></h2>
+<h2><span data-lang="en">In the News</span><span data-lang="es" lang="es">En las noticias</span></h2>
 <div class="news-arrows">
 <span class="news-count" id="news-count" aria-live="polite"></span>
 <button type="button" class="news-arrow" id="news-prev" aria-label="Previous story">&larr;</button>
@@ -1063,59 +1066,59 @@ span[data-lang="es"] { display: none; }
 <a class="publication-photo" href="https://baltimorebeat.com/baltimores-small-business-owners-want-the-city-to-codify-more-protections/" target="_blank" tabindex="-1" aria-hidden="true"><img src="https://baltimorebeat.com/wp-content/uploads/2026/10/MCB240914_Boulevard_theater-037-scaled.jpg" alt="" loading="lazy" width="900" height="600"></a>
 <div class="publication-body">
 <div class="publication-name"><a href="https://baltimorebeat.com/baltimores-small-business-owners-want-the-city-to-codify-more-protections/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore Beat</a></div>
-<span data-lang="en"><h4>"Business owners are at the mercy of the property owners," said Jeanelle Spencer, owner of Zehbras CrossFit.</h4> <br /><p>Jaisal Noor</p></span>
-<span data-lang="es"><h4>"Los dueños de negocios están a merced de los dueños de las propiedades", dijo Jeanelle Spencer, dueña de Zehbras CrossFit.</h4> <br /><p>Jaisal Noor</p></span>
+<span data-lang="en"><h3 class="pub-h">"Business owners are at the mercy of the property owners," said Jeanelle Spencer, owner of Zehbras CrossFit.</h3> <br /><p>Jaisal Noor</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">"Los dueños de negocios están a merced de los dueños de las propiedades", dijo Jeanelle Spencer, dueña de Zehbras CrossFit.</h3> <br /><p>Jaisal Noor</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" tabindex="-1" aria-hidden="true"><img src="https://foxbaltimore.com/resources/media2/16x9/1920/1174/0x1/80/38c10448-29a9-4820-bc77-90a69d8c81dc-624_BROOKE_BMOREMAINSTREETS_SOTVO1.00_00_13_02.Still001.jpg" alt="" loading="lazy" width="900" height="551"></a>
 <div class="publication-body">
-<div class="publication-kicker"><span data-lang="en">City Council</span><span data-lang="es">Concejo Municipal</span></div>
+<div class="publication-kicker"><span data-lang="en">City Council</span><span data-lang="es" lang="es">Concejo Municipal</span></div>
 <div class="publication-name"><a href="https://foxbaltimore.com/spotlight-on-maryland/city-council-president-says-baltimores-main-streets-not-in-healthy-shape" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Fox45: Spotlight on Maryland</a></div>
-<span data-lang="en"><h4>Council President Zeke Cohen backs a higher tax on vacant property</h4><p class="pub-quote">"If folks want to sit on vacant and abandoned property, I think the tax threshold should be higher."</p><p>Brooke Conrad</p></span>
-<span data-lang="es"><h4>El presidente del Concejo, Zeke Cohen, respalda un impuesto más alto a las propiedades vacías</h4><p class="pub-quote">"Si la gente quiere quedarse con propiedades vacías y abandonadas, creo que el umbral del impuesto debería ser más alto."</p><p>Brooke Conrad</p></span>
+<span data-lang="en"><h3 class="pub-h">Council President Zeke Cohen backs a higher tax on vacant property</h3><p class="pub-quote">"If folks want to sit on vacant and abandoned property, I think the tax threshold should be higher."</p><p>Brooke Conrad</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">El presidente del Concejo, Zeke Cohen, respalda un impuesto más alto a las propiedades vacías</h3><p class="pub-quote">"Si la gente quiere quedarse con propiedades vacías y abandonadas, creo que el umbral del impuesto debería ser más alto."</p><p>Brooke Conrad</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wmar.jpg" alt="" loading="lazy" width="900" height="472" style="object-position: 50% 20%;"></a>
 <div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span><span data-lang="es"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span></div>
-<span data-lang="en"><h4>"The space was gorgeous, and then that landlord changed the locks overnight, the day before their grand opening," Mobley said.</h4> <br /><p>Taylor Epps</p></span>
-<span data-lang="es"><h4>"El local era precioso, y entonces el arrendador cambió las cerraduras de la noche a la mañana, el día antes de la gran apertura", dijo Mobley.</h4> <br /><p>Taylor Epps</p></span>
+<div class="publication-name"><span data-lang="en"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span><span data-lang="es" lang="es"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span></div>
+<span data-lang="en"><h3 class="pub-h">"The space was gorgeous, and then that landlord changed the locks overnight, the day before their grand opening," Mobley said.</h3> <br /><p>Taylor Epps</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">"El local era precioso, y entonces el arrendador cambió las cerraduras de la noche a la mañana, el día antes de la gran apertura", dijo Mobley.</h3> <br /><p>Taylor Epps</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://www.wypr.org/show/the-engagement/2026-11-30/what-does-ai-mean-for-marylands-jobs-and-your-holiday-budget" target="_blank" tabindex="-1" aria-hidden="true" style="background:#FFFFFF; display:flex; align-items:center; justify-content:center;"><img src="assets/businesses/modern%20world.png" alt="" loading="lazy" style="object-fit:contain; width:70%; height:auto; max-height:80%;"></a>
 <div class="publication-body">
-<div class="publication-kicker"><span data-lang="en">Radio</span><span data-lang="es">Radio</span></div>
+<div class="publication-kicker"><span data-lang="en">Radio</span><span data-lang="es" lang="es">Radio</span></div>
 <div class="publication-name"><a href="https://www.wypr.org/show/the-engagement/2026-11-30/what-does-ai-mean-for-marylands-jobs-and-your-holiday-budget" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WYPR: The Engagement</a></div>
-<span data-lang="en"><h4>Laurie Hefner, owner of Modern World in Hampden, and coalition marketing chair Billy Dalton on why Baltimore businesses are fighting for a Small Business Bill of Rights.</h4> <br /><p>D. Watkins, Amy Walters, Elizabeth Nonemaker</p></span>
-<span data-lang="es"><h4>Laurie Hefner, dueña de Modern World en Hampden, y Billy Dalton, encargado de mercadeo de la coalición, explican por qué los negocios de Baltimore luchan por un Small Business Bill of Rights.</h4> <br /><p>D. Watkins, Amy Walters, Elizabeth Nonemaker</p></span>
+<span data-lang="en"><h3 class="pub-h">Laurie Hefner, owner of Modern World in Hampden, and coalition marketing chair Billy Dalton on why Baltimore businesses are fighting for a Small Business Bill of Rights.</h3> <br /><p>D. Watkins, Amy Walters, Elizabeth Nonemaker</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">Laurie Hefner, dueña de Modern World en Hampden, y Billy Dalton, encargado de mercadeo de la coalición, explican por qué los negocios de Baltimore luchan por un Small Business Bill of Rights.</h3> <br /><p>D. Watkins, Amy Walters, Elizabeth Nonemaker</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/technically.jpg" alt="" loading="lazy" width="900" height="675"></a>
 <div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span><span data-lang="es"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span></div>
-<span data-lang="en"><h4>200+ small businesses partner with Baltimore council member on landlord regulations and bureaucratic challenges</h4> <br /><p>Maria Eberhart</p></span>
-<span data-lang="es"><h4>Más de 200 pequeños negocios se unen a un concejal de Baltimore para enfrentar las reglas de arrendamiento y la burocracia</h4> <br /><p>Maria Eberhart</p></span>
+<div class="publication-name"><span data-lang="en"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span><span data-lang="es" lang="es"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span></div>
+<span data-lang="en"><h3 class="pub-h">200+ small businesses partner with Baltimore council member on landlord regulations and bureaucratic challenges</h3> <br /><p>Maria Eberhart</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">Más de 200 pequeños negocios se unen a un concejal de Baltimore para enfrentar las reglas de arrendamiento y la burocracia</h3> <br /><p>Maria Eberhart</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wjz.jpg" alt="" loading="lazy" width="726" height="381"></a>
 <div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span><span data-lang="es"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span></div>
-<span data-lang="en"><h4>"If you wanna be a city that says we wanna bring in small businesses, help build a new city -- if we're dealing with issues like this, it makes it very difficult," Rodriguez said.</h4> <br /><p>Dennis Valera</p></span>
-<span data-lang="es"><h4>“Si quieres ser una ciudad que dice que quiere atraer pequeñas empresas, ayude a construir una nueva ciudad — si estamos lidiando con problemas como este, lo hace muy difícil', dijo Rodríguez.</h4> <br /><p>Dennis Valera</p></span>
+<div class="publication-name"><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span><span data-lang="es" lang="es"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span></div>
+<span data-lang="en"><h3 class="pub-h">"If you wanna be a city that says we wanna bring in small businesses, help build a new city -- if we're dealing with issues like this, it makes it very difficult," Rodriguez said.</h3> <br /><p>Dennis Valera</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">“Si quieres ser una ciudad que dice que quiere atraer pequeñas empresas, ayude a construir una nueva ciudad — si estamos lidiando con problemas como este, lo hace muy difícil', dijo Rodríguez.</h3> <br /><p>Dennis Valera</p></span>
 </div>
 </div>
 <div class="publication-card">
 <a class="publication-photo" href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/beat.jpg" alt="" loading="lazy" width="900" height="675"></a>
 <div class="publication-body">
-<div class="publication-kicker"><span data-lang="en">Our Op-Ed</span><span data-lang="es">Nuestro artículo de opinión</span></div>
+<div class="publication-kicker"><span data-lang="en">Our Op-Ed</span><span data-lang="es" lang="es">Nuestro artículo de opinión</span></div>
 <div class="publication-name"><a href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore Beat</a></div>
-<span data-lang="en"><h4>"BGE cannot be allowed free rein to charge Baltimore residents with impunity when they have been underpaying the city for years and have record profits."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
-<span data-lang="es"><h4>"No se puede permitir que BGE cobre a los residentes de Baltimore con total impunidad cuando lleva años pagándole de menos a la ciudad y tiene ganancias récord."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
+<span data-lang="en"><h3 class="pub-h">"BGE cannot be allowed free rein to charge Baltimore residents with impunity when they have been underpaying the city for years and have record profits."</h3> <br /><p>Baltimore Small Business Coalition</p></span>
+<span data-lang="es" lang="es"><h3 class="pub-h">"No se puede permitir que BGE cobre a los residentes de Baltimore con total impunidad cuando lleva años pagándole de menos a la ciudad y tiene ganancias récord."</h3> <br /><p>Baltimore Small Business Coalition</p></span>
 </div>
 </div>
 </div>
@@ -1125,10 +1128,10 @@ span[data-lang="es"] { display: none; }
 </div>
 
 <div class="petition-form" id="petition-form-section">
-<h2><span data-lang="en">Send Your Letter</span><span data-lang="es">Envía tu Carta</span></h2>
-<p class="form-proof" id="form-proof" hidden><strong id="form-proof-n"></strong> <span data-lang="en">neighbors have already sent theirs. It takes about a minute.</span><span data-lang="es">vecinos ya enviaron la suya. Toma como un minuto.</span></p>
-<p class="form-sub"><span data-lang="en">Sending a letter tells your Baltimore City Council member that real constituents, across every district, are demanding change. Your letter goes straight to your own councilmember. The more letters they get, the harder this is to ignore.</span><span data-lang="es">Enviar una carta le dice a tu concejal de Baltimore que ciudadanos reales, en todos los distritos, exigen un cambio. Tu carta llega directamente a tu propio concejal. Cuantas más cartas reciban, más difícil será ignorarlo.</span></p>
-<p class="form-note-es" data-lang="es">El formulario de la carta está en inglés. Solo necesitas llenar tu nombre, correo electrónico y dirección.</p>
+<h2><span data-lang="en">Send Your Letter</span><span data-lang="es" lang="es">Envía tu Carta</span></h2>
+<p class="form-proof" id="form-proof" hidden><strong id="form-proof-n"></strong> <span data-lang="en">neighbors have already sent theirs. It takes about a minute.</span><span data-lang="es" lang="es">vecinos ya enviaron la suya. Toma como un minuto.</span></p>
+<p class="form-sub"><span data-lang="en">Sending a letter tells your Baltimore City Council member that real constituents, across every district, are demanding change. Your letter goes straight to your own councilmember. The more letters they get, the harder this is to ignore.</span><span data-lang="es" lang="es">Enviar una carta le dice a tu concejal de Baltimore que ciudadanos reales, en todos los distritos, exigen un cambio. Tu carta llega directamente a tu propio concejal. Cuantas más cartas reciban, más difícil será ignorarlo.</span></p>
+<p class="form-note-es" data-lang="es" lang="es">El formulario de la carta está en inglés. Solo necesitas llenar tu nombre, correo electrónico y dirección.</p>
 
 <!-- ACTION NETWORK LETTER. Only one Action Network embed can load per page,
 so this one form is moved into the side drawer when the floating button is used. -->
@@ -1137,15 +1140,15 @@ so this one form is moved into the side drawer when the floating button is used.
 <link href='https://actionnetwork.org/css/style-embed-v3.css' rel='stylesheet' type='text/css' />
 <script src='https://actionnetwork.org/widgets/v5/letter/protect-bmore-small-biz?format=js&source=widget'></script>
 <div id='can-letter-area-protect-bmore-small-biz' style='width: 100%'><!-- this div is the target for our HTML insertion --></div>
-<p class="an-fallback"><span data-lang="en">Form not loading or no send button? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send your letter on Action Network</a>.</span><span data-lang="es">¿El formulario no carga? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Envía tu carta en Action Network</a>.</span></p>
+<p class="an-fallback"><span data-lang="en">Form not loading or no send button? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send your letter on Action Network</a>.</span><span data-lang="es" lang="es">¿El formulario no carga? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Envía tu carta en Action Network</a>.</span></p>
 </div>
 </div>
 
 <div class="success-msg" id="success-msg">
-<h3><span data-lang="en">Thank You, Baltimore.</span><span data-lang="es">Gracias, Baltimore.</span></h3>
-<p><span data-lang="en">Your letter is on its way to your councilmember. Every letter brings us closer to real change for small businesses across this city. Help spread the word.</span><span data-lang="es">Tu carta va en camino a tu concejal. Cada carta nos acerca más a un cambio real para los pequeños negocios de esta ciudad. Ayuda a correr la voz.</span></p>
+<h3><span data-lang="en">Thank You, Baltimore.</span><span data-lang="es" lang="es">Gracias, Baltimore.</span></h3>
+<p><span data-lang="en">Your letter is on its way to your councilmember. Every letter brings us closer to real change for small businesses across this city. Help spread the word.</span><span data-lang="es" lang="es">Tu carta va en camino a tu concejal. Cada carta nos acerca más a un cambio real para los pequeños negocios de esta ciudad. Ayuda a correr la voz.</span></p>
 <div style="margin:20px 0;">
-<a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>Want to do more? Join the Coalition</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>¿Quieres hacer más? Únete a la Coalición</span></a>
+<a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>Want to do more? Join the Coalition</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg>¿Quieres hacer más? Únete a la Coalición</span></a>
 </div>
 <div class="share-btns">
 <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights.%20I%20just%20wrote%20my%20councilmember%20%E2%80%94%20join%20me.%20https%3A%2F%2Fwww.bmoresmallbusinessrights.com%2Fcampaign" target="_blank">X / Twitter</a>
@@ -1158,25 +1161,25 @@ so this one form is moved into the side drawer when the floating button is used.
 </div>
 
 <div class="do-more" id="do-more">
-<h2><span data-lang="en">Want to do more?</span><span data-lang="es">¿Quieres hacer más?</span></h2>
+<h2><span data-lang="en">Want to do more?</span><span data-lang="es" lang="es">¿Quieres hacer más?</span></h2>
 <a class="dm-owner" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;">
 <span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg></span>
-<span class="dm-owner-text"><strong><span data-lang="en">Own a business? Add it to the coalition</span><span data-lang="es">¿Tienes un negocio? Súmalo a la coalición</span></strong>
-<span class="dm-text"><span data-lang="en">Join 125+ Baltimore businesses backing the Bill of Rights. Fill out a two-minute form and we’ll add your logo to this page.</span><span data-lang="es">Únete a más de 125 negocios de Baltimore que apoyan el Bill of Rights. Llena un formulario de dos minutos y pondremos tu logo en esta página.</span></span></span>
-<em><span data-lang="en">Add my business &rarr;</span><span data-lang="es">Añadir mi negocio &rarr;</span></em>
+<span class="dm-owner-text"><strong><span data-lang="en">Own a business? Add it to the coalition</span><span data-lang="es" lang="es">¿Tienes un negocio? Súmalo a la coalición</span></strong>
+<span class="dm-text"><span data-lang="en">Join 125+ Baltimore businesses backing the Bill of Rights. Fill out a two-minute form and we’ll add your logo to this page.</span><span data-lang="es" lang="es">Únete a más de 125 negocios de Baltimore que apoyan el Bill of Rights. Llena un formulario de dos minutos y pondremos tu logo en esta página.</span></span></span>
+<em><span data-lang="en">Add my business &rarr;</span><span data-lang="es" lang="es">Añadir mi negocio &rarr;</span></em>
 </a>
 <div class="dm-pair">
 <a class="dm-card dm-sec" href="#" onclick="openInvolveDrawer(); return false;">
 <span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg></span>
-<strong><span data-lang="en">Volunteer with us</span><span data-lang="es">Sé voluntario</span></strong>
-<span class="dm-text"><span data-lang="en">Help with outreach, research, and design, and pack City Hall when the bills hit the floor.</span><span data-lang="es">Ayuda con alcance, investigación y diseño, y llena la alcaldía cuando lleguen los proyectos de ley.</span></span>
-<em><span data-lang="en">Get involved &rarr;</span><span data-lang="es">Participar &rarr;</span></em>
+<strong><span data-lang="en">Volunteer with us</span><span data-lang="es" lang="es">Sé voluntario</span></strong>
+<span class="dm-text"><span data-lang="en">Help with outreach, research, and design, and pack City Hall when the bills hit the floor.</span><span data-lang="es" lang="es">Ayuda con alcance, investigación y diseño, y llena la alcaldía cuando lleguen los proyectos de ley.</span></span>
+<em><span data-lang="en">Get involved &rarr;</span><span data-lang="es" lang="es">Participar &rarr;</span></em>
 </a>
 <a class="dm-card dm-sec fund" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">
 <span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
-<strong><span data-lang="en">Keep this campaign running</span><span data-lang="es">Mantén viva esta campaña</span></strong>
-<span class="dm-text"><span data-lang="en">We're all volunteers. Every dollar goes to flyers, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Todos somos voluntarios. Cada dólar se usa en volantes, impresión y en llevar a los dueños a la alcaldía.</span></span>
-<em><span data-lang="en">Chip in on GoFundMe &rarr;</span><span data-lang="es">Contribuye en GoFundMe &rarr;</span></em>
+<strong><span data-lang="en">Keep this campaign running</span><span data-lang="es" lang="es">Mantén viva esta campaña</span></strong>
+<span class="dm-text"><span data-lang="en">We're all volunteers. Every dollar goes to flyers, printing, and getting owners in the room at City Hall.</span><span data-lang="es" lang="es">Todos somos voluntarios. Cada dólar se usa en volantes, impresión y en llevar a los dueños a la alcaldía.</span></span>
+<em><span data-lang="en">Chip in on GoFundMe &rarr;</span><span data-lang="es" lang="es">Contribuye en GoFundMe &rarr;</span></em>
 </a>
 </div>
 </div>
@@ -1184,14 +1187,15 @@ so this one form is moved into the side drawer when the floating button is used.
 <!-- ENERGY COSTS WIDGET -->
 </div>
 
+</main>
 
 <footer class="cute-footer">
 <div class="ft-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <img class="ft-houses" src="assets/coalition-banner.png" alt="" loading="lazy">
-<p class="ft-tag"><span data-lang="en">Made by Baltimore neighbors, for the small businesses that make this city home.</span><span data-lang="es">Hecho por vecinos de Baltimore, para los pequeños negocios que hacen de esta ciudad un hogar.</span></p>
+<p class="ft-tag"><span data-lang="en">Made by Baltimore neighbors, for the small businesses that make this city home.</span><span data-lang="es" lang="es">Hecho por vecinos de Baltimore, para los pequeños negocios que hacen de esta ciudad un hogar.</span></p>
 <nav class="ft-links">
-<a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Email us</span><span data-lang="es">Escríbenos</span></a>
-<a href="/resources"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para negocios</span></a>
+<a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Email us</span><span data-lang="es" lang="es">Escríbenos</span></a>
+<a href="/resources"><span data-lang="en">Small business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a>
 <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>@bmoresmallbizrights</a>
 </nav>
 <p class="ft-name">Baltimore Small Business Coalition</p>
@@ -1304,14 +1308,24 @@ var slot = document.getElementById(slotId);
 if (embed && slot && embed.parentNode !== slot) slot.appendChild(embed);
 }
 
+var lastFocus = null;
+function showDialog(id) { lastFocus = document.activeElement; var d = document.getElementById(id); d.removeAttribute('inert'); setTimeout(function () { var f = d.querySelector('button, a[href], iframe, input'); if (f) f.focus(); }, 50); }
+function hideDialog(id) { var d = document.getElementById(id); d.setAttribute('inert', ''); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+document.addEventListener('keydown', function (e) {
+if (e.key !== 'Escape') return;
+if (document.getElementById('sign-drawer').classList.contains('open')) closeDrawer();
+else if (document.getElementById('biz-drawer').classList.contains('open')) closeBizDrawer();
+else if (document.getElementById('involve-drawer').classList.contains('open')) closeInvolveDrawer();
+else if (document.getElementById('gfm-overlay').classList.contains('open')) closeGfm(e, true);
+});
 function openDrawer() {
 moveEmbedTo('drawer-an-slot');
-document.getElementById('sign-drawer').classList.add('open');
+document.getElementById('sign-drawer').classList.add('open'); showDialog('sign-drawer');
 document.getElementById('drawer-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
 }
 function closeDrawer() {
-document.getElementById('sign-drawer').classList.remove('open');
+document.getElementById('sign-drawer').classList.remove('open'); hideDialog('sign-drawer');
 document.getElementById('drawer-overlay').classList.remove('open');
 document.body.style.overflow = '';
 setTimeout(function () { moveEmbedTo('an-home'); }, 360);
@@ -1333,23 +1347,23 @@ item.classList.toggle('open');
 function openBizDrawer() {
 var f = document.getElementById('biz-iframe');
 if (!f.src) f.src = f.getAttribute('data-src');
-document.getElementById('biz-drawer').classList.add('open');
+document.getElementById('biz-drawer').classList.add('open'); showDialog('biz-drawer');
 document.getElementById('biz-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
 }
 function closeBizDrawer() {
-document.getElementById('biz-drawer').classList.remove('open');
+document.getElementById('biz-drawer').classList.remove('open'); hideDialog('biz-drawer');
 document.getElementById('biz-overlay').classList.remove('open');
 document.body.style.overflow = '';
 }
 
 function openInvolveDrawer() {
-document.getElementById('involve-drawer').classList.add('open');
+document.getElementById('involve-drawer').classList.add('open'); showDialog('involve-drawer');
 document.getElementById('involve-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
 }
 function closeInvolveDrawer() {
-document.getElementById('involve-drawer').classList.remove('open');
+document.getElementById('involve-drawer').classList.remove('open'); hideDialog('involve-drawer');
 document.getElementById('involve-overlay').classList.remove('open');
 document.body.style.overflow = '';
 }
@@ -1368,10 +1382,9 @@ document.body.classList.remove('es');
 document.getElementById('btn-en').classList.add('active');
 document.getElementById('btn-es').classList.remove('active');
 }
-var widget = document.getElementById('bge-widget');
-var widgetUrl = new URL(widget.src);
-widgetUrl.searchParams.set('lang', lang);
-widget.src = widgetUrl.toString();
+document.documentElement.lang = lang;
+document.getElementById('btn-en').setAttribute('aria-pressed', lang !== 'es');
+document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
 }
 (function () {
 var saved = null;
@@ -1382,47 +1395,47 @@ if (saved === 'es') setLang('es');
 
 
 <!-- INVOLVE DRAWER -->
-<div class="drawer-overlay" id="involve-overlay" onclick="closeInvolveDrawer()"></div>
-<div class="involve-drawer" id="involve-drawer">
+<div class="drawer-overlay" aria-hidden="true" id="involve-overlay" onclick="closeInvolveDrawer()"></div>
+<div class="involve-drawer" id="involve-drawer" role="dialog" aria-modal="true" aria-label="Get Involved" inert>
 <div class="involve-drawer-header">
 <h3><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Get Involved</h3>
-<button class="involve-drawer-close" onclick="closeInvolveDrawer()">✕</button>
+<button class="involve-drawer-close" aria-label="Close" onclick="closeInvolveDrawer()">✕</button>
 </div>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform?embedded=true" loading="lazy">Loading…</iframe>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform?embedded=true" loading="lazy" title="Get Involved form">Loading…</iframe>
 </div>
 
 <!-- ADD MY BUSINESS DRAWER (Google Form) -->
-<div class="drawer-overlay" id="biz-overlay" onclick="closeBizDrawer()"></div>
-<div class="involve-drawer" id="biz-drawer">
+<div class="drawer-overlay" aria-hidden="true" id="biz-overlay" onclick="closeBizDrawer()"></div>
+<div class="involve-drawer" id="biz-drawer" role="dialog" aria-modal="true" aria-label="Add My Business" inert>
 <div class="involve-drawer-header">
-<h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
-<button class="involve-drawer-close" onclick="closeBizDrawer()">✕</button>
+<h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
+<button class="involve-drawer-close" aria-label="Close" onclick="closeBizDrawer()">✕</button>
 </div>
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:12px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
+<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:12px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
 <iframe id="biz-iframe" data-src="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform?embedded=true" title="Add My Business form">Loading…</iframe>
 </div>
 
 <!-- SIGN FAB -->
 <div class="action-bar tucked" id="action-bar">
-<button class="action-bar-btn primary" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Enviar Carta</span></button>
-<button class="action-bar-btn secondary" onclick="openBizDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade tu Negocio</span></button>
+<button class="action-bar-btn primary" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Enviar Carta</span></button>
+<button class="action-bar-btn secondary" onclick="openBizDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade tu Negocio</span></button>
 </div>
 
 <!-- SIGN DRAWER -->
-<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="sign-drawer" id="sign-drawer">
-<button class="drawer-close" onclick="closeDrawer()">✕</button>
-<h3><span data-lang="en">Write Your Councilmember</span><span data-lang="es">Escríbele a tu Concejal</span></h3>
-<p class="form-sub-small"><span data-lang="en">Your letter goes straight to your own Baltimore City Council member.</span><span data-lang="es">Tu carta llega directamente a tu concejal de Baltimore. El formulario está en inglés.</span></p>
+<div class="drawer-overlay" aria-hidden="true" id="drawer-overlay" onclick="closeDrawer()"></div>
+<div class="sign-drawer" id="sign-drawer" role="dialog" aria-modal="true" aria-label="Write Your Councilmember" inert>
+<button class="drawer-close" aria-label="Close" onclick="closeDrawer()">✕</button>
+<h3><span data-lang="en">Write Your Councilmember</span><span data-lang="es" lang="es">Escríbele a tu Concejal</span></h3>
+<p class="form-sub-small"><span data-lang="en">Your letter goes straight to your own Baltimore City Council member.</span><span data-lang="es" lang="es">Tu carta llega directamente a tu concejal de Baltimore. El formulario está en inglés.</span></p>
 <div id="drawer-an-slot"></div>
 </div>
 <div class="gfm-overlay" id="gfm-overlay" onclick="closeGfm(event)">
-<div class="gfm-modal">
+<div class="gfm-modal" role="dialog" aria-modal="true" aria-label="Keep This Campaign Running">
 <button class="gfm-close" onclick="closeGfm(event, true)" aria-label="Close">✕</button>
-<h3><span data-lang="en">Keep This Campaign Running</span><span data-lang="es">Mantén Viva Esta Campaña</span></h3>
-<p><span data-lang="en">We're a volunteer coalition of Baltimore small business owners and neighbors. Every dollar goes to organizing, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Somos una coalición voluntaria de dueños de pequeños negocios y vecinos de Baltimore. Cada dólar se destina a organizar, imprimir y llevar a los dueños a la alcaldía.</span></p>
-<a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" class="gfm-btn"><span data-lang="en">Chip In on GoFundMe</span><span data-lang="es">Contribuir en GoFundMe</span></a>
-<button class="gfm-skip" onclick="closeGfm(event, true)"><span data-lang="en">Maybe later, take me to the letter</span><span data-lang="es">Quizás después, llévame a la carta</span></button>
+<h3><span data-lang="en">Keep This Campaign Running</span><span data-lang="es" lang="es">Mantén Viva Esta Campaña</span></h3>
+<p><span data-lang="en">We're a volunteer coalition of Baltimore small business owners and neighbors. Every dollar goes to organizing, printing, and getting owners in the room at City Hall.</span><span data-lang="es" lang="es">Somos una coalición voluntaria de dueños de pequeños negocios y vecinos de Baltimore. Cada dólar se destina a organizar, imprimir y llevar a los dueños a la alcaldía.</span></p>
+<a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" class="gfm-btn"><span data-lang="en">Chip In on GoFundMe</span><span data-lang="es" lang="es">Contribuir en GoFundMe</span></a>
+<button class="gfm-skip" onclick="closeGfm(event, true)"><span data-lang="en">Maybe later, take me to the letter</span><span data-lang="es" lang="es">Quizás después, llévame a la carta</span></button>
 </div>
 </div>
 

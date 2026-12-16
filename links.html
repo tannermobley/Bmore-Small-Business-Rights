@@ -184,12 +184,14 @@ text-align:center;
 .plate{transition:none;}
 .plate:hover,.plate:active{transform:none;}
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 
 <div class="sheet">
 
+<main>
 <header>
 <div class="head-amber">
 <h1 class="cond">Tired of empty storefronts?</h1>
@@ -200,7 +202,7 @@ text-align:center;
 </div>
 </header>
 
-<nav class="stack">
+<nav class="stack" aria-label="Links">
 
 <!-- Potluck link: remove after Wed 12/16 -->
 <a class="plate a" href="https://actionnetwork.org/events/bmore-small-biz-potluck" target="_blank" rel="noopener">
@@ -276,6 +278,7 @@ text-align:center;
 </a>
 
 </nav>
+</main>
 
 <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
 
