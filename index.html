@@ -55,6 +55,20 @@ main { flex: 1; }
 .welcome .desc a:hover { color: #B83D2D; }
 .welcome .desc { text-wrap: balance; font-size: 16px; color: #3D3D3D; max-width: 700px; margin: 18px auto 0; line-height: 1.7; }
 
+.probs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 24px auto 0; max-width: 780px; text-align: left; border-top: 3px solid #1C1C1C; border-bottom: 3px solid #1C1C1C; }
+.prob { padding: 18px 22px 20px; }
+.prob + .prob { border-left: 3px solid #1C1C1C; }
+.prob .tag { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: .12em; background: #1C1C1C; color: #FAB829; padding: 4px 9px 3px; }
+.prob p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #1C1C1C; }
+.prob strong { font-weight: 700; white-space: nowrap; }
+.welcome .we { max-width: 640px; margin: 20px auto 0; font-size: 17px; line-height: 1.5; font-weight: 600; color: #1C1C1C; text-wrap: balance; }
+@media (max-width: 640px) {
+.probs { grid-template-columns: 1fr; margin-top: 18px; }
+.prob { padding: 14px 2px 16px; }
+.prob + .prob { border-left: 0; border-top: 2px solid #1C1C1C; }
+.prob p { font-size: 15px; }
+.welcome .we { font-size: 15.5px; margin-top: 16px; text-align: left; }
+}
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; text-align: left; }
 .choice { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; background: #FFFFFF; color: #1C1C1C; text-decoration: none; border: 2px solid #1C1C1C; border-left-width: 12px; box-shadow: 6px 6px 0 #1C1C1C; transition: transform .1s ease, box-shadow .1s ease; }
 .choice.supporters { border-left-color: #D94F3D; }
@@ -123,11 +137,13 @@ footer.cf a.cf-chip { font-weight: 700; }
 
 <section class="welcome">
 <h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es" lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
-<div class="desc">
-<p><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. <strong>All of it is legal.</strong></span><span data-lang="es" lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. <strong>Todo es legal.</strong></span></p>
-<p><span data-lang="en"><strong>The city adds to it,</strong> with slow permits, red tape nobody explains, and almost no help when a landlord crosses the line.</span><span data-lang="es" lang="es"><strong>La ciudad lo empeora,</strong> con permisos lentos, trámites que nadie explica y casi ninguna ayuda cuando un arrendador se pasa de la raya.</span></p>
-<p><span data-lang="en">We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and building the help owners need in the meantime.</span><span data-lang="es" lang="es">Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y mientras tanto creando la ayuda que los dueños necesitan.</span></p>
+<div class="probs">
+<div class="prob"><span class="tag"><span data-lang="en">Landlords</span><span data-lang="es" lang="es">Arrendadores</span></span>
+<p><span data-lang="en">Landlords in Baltimore can refuse to renew a lease without cause, spike rent with no notice, or change the locks with a business’s equipment inside. <strong>All of it is legal.</strong></span><span data-lang="es" lang="es">En Baltimore, los arrendadores pueden negarse a renovar un contrato sin causa, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. <strong>Todo es legal.</strong></span></p></div>
+<div class="prob"><span class="tag"><span data-lang="en">City Hall</span><span data-lang="es" lang="es">La alcaldía</span></span>
+<p><span data-lang="en"><strong>The city adds to it,</strong> with slow permits, red tape nobody explains, and almost no help when a landlord crosses the line.</span><span data-lang="es" lang="es"><strong>La ciudad lo empeora,</strong> con permisos lentos, trámites que nadie explica y casi ninguna ayuda cuando un arrendador se pasa de la raya.</span></p></div>
 </div>
+<p class="we"><span data-lang="en">We’re 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights, and building the help owners need in the meantime.</span><span data-lang="es" lang="es">Somos más de 125 negocios locales y vecinos pidiendo al Concejo Municipal que apruebe un Small Business Bill of Rights, y mientras tanto creando la ayuda que los dueños necesitan.</span></p>
 
 <div class="choices">
 <a class="choice supporters" href="/campaign">
