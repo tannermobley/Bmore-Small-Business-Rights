@@ -594,7 +594,11 @@ flex-direction: column;
 .dm-owner strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 28px; line-height: 1.02; margin-bottom: 6px; }
 .dm-owner em { font-style: normal; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 20px; background: #D94F3D; color: #FFFFFF; padding: 10px 16px; border: 2px solid #1C1C1C; white-space: nowrap; }
 .dm-owner .dm-icon .ico { width: 44px; height: 44px; }
-.dm-small { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 22px; }
+.dm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.dm-sec { border-top-width: 6px !important; padding: 16px 18px 14px !important; }
+.dm-sec.fund { border-top-color: #FAB829 !important; }
+.dm-sec strong { font-size: 21px !important; }
+@media (max-width: 720px) { .dm-pair { grid-template-columns: 1fr; } }
 .dm-small a { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 19px; color: #1C1C1C; text-decoration: none; border-bottom: 2px solid #D94F3D; }
 @media (max-width: 720px) { .dm-owner { grid-template-columns: 1fr; gap: 12px; } .dm-owner em { justify-self: start; } }
 footer .footer-logo { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #1C1C1C; }
@@ -1058,16 +1062,26 @@ so this one form is moved into the side drawer when the floating button is used.
 </div>
 
 <div class="do-more" id="do-more">
-<h2><span data-lang="en">Own a Baltimore small business?</span><span data-lang="es">¿Tienes un pequeño negocio en Baltimore?</span></h2>
+<h2><span data-lang="en">Want to do more?</span><span data-lang="es">¿Quieres hacer más?</span></h2>
 <a class="dm-owner" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;">
 <span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg></span>
-<span class="dm-owner-text"><strong><span data-lang="en">Add your business to the coalition</span><span data-lang="es">Suma tu negocio a la coalición</span></strong>
+<span class="dm-owner-text"><strong><span data-lang="en">Own a business? Add it to the coalition</span><span data-lang="es">¿Tienes un negocio? Súmalo a la coalición</span></strong>
 <span class="dm-text"><span data-lang="en">Join 125+ Baltimore businesses backing the Bill of Rights. Fill out a two-minute form and we’ll add your logo to this page.</span><span data-lang="es">Únete a más de 125 negocios de Baltimore que apoyan el Bill of Rights. Llena un formulario de dos minutos y pondremos tu logo en esta página.</span></span></span>
 <em><span data-lang="en">Add my business &rarr;</span><span data-lang="es">Añadir mi negocio &rarr;</span></em>
 </a>
-<div class="dm-small">
-<a href="#" onclick="openInvolveDrawer(); return false;"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg><span data-lang="en">Volunteer with us</span><span data-lang="es">Sé voluntario</span></a>
-<a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span data-lang="en">Chip in on GoFundMe</span><span data-lang="es">Contribuye en GoFundMe</span></a>
+<div class="dm-pair">
+<a class="dm-card dm-sec" href="#" onclick="openInvolveDrawer(); return false;">
+<span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-houses"/></svg></span>
+<strong><span data-lang="en">Volunteer with us</span><span data-lang="es">Sé voluntario</span></strong>
+<span class="dm-text"><span data-lang="en">Help with outreach, research, and design, and pack City Hall when the bills hit the floor.</span><span data-lang="es">Ayuda con alcance, investigación y diseño, y llena la alcaldía cuando lleguen los proyectos de ley.</span></span>
+<em><span data-lang="en">Get involved &rarr;</span><span data-lang="es">Participar &rarr;</span></em>
+</a>
+<a class="dm-card dm-sec fund" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">
+<span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+<strong><span data-lang="en">Keep this campaign running</span><span data-lang="es">Mantén viva esta campaña</span></strong>
+<span class="dm-text"><span data-lang="en">We're all volunteers. Every dollar goes to flyers, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Todos somos voluntarios. Cada dólar se usa en volantes, impresión y en llevar a los dueños a la alcaldía.</span></span>
+<em><span data-lang="en">Chip in on GoFundMe &rarr;</span><span data-lang="es">Contribuye en GoFundMe &rarr;</span></em>
+</a>
 </div>
 </div>
 
