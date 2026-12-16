@@ -652,6 +652,10 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 .team summary::after { content: '+'; font-size: 26px; line-height: 1; }
 .team[open] summary::after { content: '\2212'; }
 .team-sub { font-size: 15px; color: #2B2B2B; margin: 12px 0 14px; }
+.team-about { margin: 18px 0 18px; max-width: 760px; }
+.team-about h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; margin: 0 0 6px; color: #1C1C1C; }
+.team-about p { margin: 0; font-size: 16px; line-height: 1.6; color: #1C1C1C; }
+.team-about a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: #D94F3D; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .team-card { margin: 0; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; }
 .team-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-bottom: 2px solid #1C1C1C; }
@@ -939,8 +943,7 @@ span[data-lang="es"] { display: none; }
 </div>
 
 <div class="supporters">
-<h2><span data-lang="en">What is BSBC?</span><span data-lang="es" lang="es">¿Qué es BSBC?</span></h2>
-<p class="supporters-sub"><span data-lang="en">The Baltimore Small Business Coalition is a volunteer group of small business owners and neighbors. We’re pushing City Hall for small business rights, and we keep a <a href="/resources">free guide</a> to resources for small business owners.</span><span data-lang="es" lang="es">La Baltimore Small Business Coalition es un grupo de voluntarios: dueños de pequeños negocios y vecinos. Estamos presionando a la alcaldía por los derechos de los pequeños negocios, y tenemos una <a href="/resources">guía gratis</a> de recursos para dueños de pequeños negocios.</span></p>
+<h2><span data-lang="en">Who We Are</span><span data-lang="es" lang="es">Quiénes Somos</span></h2>
 <p class="logo-count"><span data-lang="en">125+ Baltimore small businesses have signed on</span><span data-lang="es" lang="es">Más de 125 pequeños negocios de Baltimore se han sumado</span></p>
 <div class="logo-wall" id="logo-wall">
 <div class="logo-tile"><img src="assets/businesses/blue%20moon.png" alt="Blue Moon Cafe" loading="lazy"></div>
@@ -1059,7 +1062,10 @@ span[data-lang="es"] { display: none; }
 <button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 125+ businesses';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 125 negocios';"><span data-lang="en" class="m-en">See all 125+ businesses</span><span data-lang="es" lang="es" class="m-es">Ver los más de 125 negocios</span></button>
 <details class="team">
 <summary><span data-lang="en">Meet our leadership team</span><span data-lang="es" lang="es">Conoce a nuestro equipo de liderazgo</span></summary>
-<p class="team-sub"><span data-lang="en">An all-volunteer team of Baltimore business owners and neighbors.</span><span data-lang="es" lang="es">Un equipo de voluntarios: dueños de negocios y vecinos de Baltimore.</span></p>
+<div class="team-about">
+<h3><span data-lang="en">What is BSBC?</span><span data-lang="es" lang="es">¿Qué es BSBC?</span></h3>
+<p><span data-lang="en">The Baltimore Small Business Coalition is a volunteer group of small business owners and neighbors. We’re pushing City Hall for small business rights, and we keep a <a href="/resources">free guide</a> to resources for small business owners.</span><span data-lang="es" lang="es">La Baltimore Small Business Coalition es un grupo de voluntarios: dueños de pequeños negocios y vecinos. Estamos presionando a la alcaldía por los derechos de los pequeños negocios, y tenemos una <a href="/resources">guía gratis</a> de recursos para dueños de pequeños negocios.</span></p>
+</div>
 <div class="team-grid">
 <figure class="team-card"><img src="assets/team/tanner.jpg" alt="Tanner Mobley" loading="lazy" width="400" height="400"><figcaption><strong>Tanner Mobley</strong><span><span data-lang="en">Lead Organizer</span><span data-lang="es" lang="es">Organizador Principal</span></span></figcaption></figure>
 <figure class="team-card"><img src="assets/team/diante.jpg" alt="Dianté Edwards" loading="lazy" width="400" height="400"><figcaption><strong>Dianté Edwards</strong><span><span data-lang="en">Organizing Chair</span><span data-lang="es" lang="es">Presidente de Organización</span></span></figcaption></figure>
