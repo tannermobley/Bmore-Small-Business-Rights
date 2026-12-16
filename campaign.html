@@ -507,13 +507,13 @@ flex-direction: column;
 }
 
 /* ── News cards swipe sideways on phones so they don't bury the page ── */
+.news-swipe { display: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: #5d6b73; margin: -4px 0 10px; }
 @media (max-width: 760px) {
 .publication-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px 12px; padding: 4px 20px 14px; -webkit-overflow-scrolling: touch; }
 .publication-card { flex: 0 0 82%; scroll-snap-align: start; }
 .publication-card h4 { font-size: 14px; }
 .news-swipe { display: block; }
 }
-.news-swipe { display: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: #5d6b73; margin: -4px 0 10px; }
 
 /* ── Who we are, now near the top ── */
 .supporters { margin-bottom: 40px; padding-bottom: 40px; }
