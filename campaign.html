@@ -560,14 +560,15 @@ flex-direction: column;
 .storefront-photos { margin-top: 8px; }
 /* ── Member logo wall ── */
 .logo-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
-.logo-tile { background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; aspect-ratio: 3 / 2; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
-.logo-tile.filled { padding: 4px; }
-.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.logo-tile { --pad: 10px; position: relative; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; aspect-ratio: 3 / 2; overflow: hidden; }
+.logo-tile.filled { --pad: 4px; }
+/* Absolute sizing so Safari can't let tall logos spill past the tile */
+.logo-tile img { position: absolute; top: var(--pad); left: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); object-fit: contain; display: block; }
 .logo-wall:not(.open) .logo-tile:nth-child(n+25) { display: none; }
 .logo-more { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; background: #1C1C1C; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #D94F3D; padding: 10px 22px; cursor: pointer; margin-bottom: 20px; }
 .logo-more:hover { background: #D94F3D; }
 @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
-@media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { padding: 6px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
+@media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { --pad: 6px; } .logo-tile.filled { --pad: 3px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
 
 /* ── News: one row, arrow through it ── */
 .news-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
