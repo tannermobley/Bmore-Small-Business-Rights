@@ -547,6 +547,14 @@ flex-direction: column;
 @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
 @media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { padding: 6px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
 /* ── Owner story ── */
+.story.story-alt { background: #FAB829; }
+.story.story-alt .story-inner { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.story.story-alt .story-photo { order: 2; border-color: #1C1C1C; box-shadow: -6px 6px 0 #1C1C1C; }
+.story.story-alt blockquote, .story.story-alt .story-name, .story.story-alt p { color: #1C1C1C; }
+.story.story-alt .story-kicker { color: #B83D2D; }
+.story.story-alt .story-name span { color: #3D3D3D; }
+@media (max-width: 720px) { .story.story-alt .story-inner { grid-template-columns: 1fr; } .story.story-alt .story-photo { order: 0; } }
+
 .story { background: #1C1C1C; border-bottom: 3px solid #1C1C1C; padding: 48px 40px; }
 .story-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; align-items: center; }
 .story-photo { width: 100%; height: auto; display: block; border: 3px solid #FFFFFF; box-shadow: 6px 6px 0 #D94F3D; }
@@ -691,6 +699,17 @@ span[data-lang="es"] { display: none; }
 <div class="story-sign"><img class="story-logo" src="assets/stories/chopped-broadway-logo.png" alt="Chopped Broadway Bodega logo" width="600" height="228" loading="lazy">
 <div class="story-name">Ernestine Chambers<span><span data-lang="en">Owner, Chopped Broadway Bodega (2024–2026)</span><span data-lang="es">Dueña, Chopped Broadway Bodega (2024–2026)</span></span></div>
 </div>
+</div>
+</div>
+</section>
+<section class="story story-alt">
+<div class="story-inner">
+<img class="story-photo" src="assets/stories/marvin-rodriguez.jpg" alt="Marvin Rodriguez and the Aru Aru team at their food stand" width="1100" height="653" loading="lazy">
+<div class="story-text">
+<div class="story-kicker"><span data-lang="en">Another member's story</span><span data-lang="es">La historia de otro integrante</span></div>
+<blockquote><span data-lang="en">“If you wanna be a city that says we wanna bring in small businesses, help build a new city... if we're dealing with issues like this, it makes it very difficult.”</span><span data-lang="es">“Si quieres ser una ciudad que dice que quiere atraer pequeños negocios y ayudar a construir una nueva ciudad... si estamos lidiando con problemas como este, se hace muy difícil.”</span></blockquote>
+<p><span data-lang="en">Marvin grew up working in his family's Baltimore County restaurant. When he set out to open Aru Aru on Eastern Avenue, permits, inspections, and contractors stacked up delay after delay. A change to the city's permit portal alone cost him almost three months. “A building like this size, this could've been done in three, four months tops.”</span><span data-lang="es">Marvin creció trabajando en el restaurante de su familia en el condado de Baltimore. Cuando quiso abrir Aru Aru en Eastern Avenue, los permisos, las inspecciones y los contratistas sumaron retraso tras retraso. Solo un cambio en el portal de permisos de la ciudad le costó casi tres meses. “Un edificio de este tamaño se pudo haber hecho en tres, cuatro meses como mucho.”</span></p>
+<div class="story-name">Marvin Rodriguez<span><span data-lang="en">Owner, Aru Aru Modern Latin Street Food</span><span data-lang="es">Dueño, Aru Aru Modern Latin Street Food</span></span></div>
 </div>
 </div>
 </section>
