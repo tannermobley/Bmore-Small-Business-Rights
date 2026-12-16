@@ -42,31 +42,38 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   button { font: inherit; }
 
-  /* SITE NAV (same bar as the homepage) */
+  /* SITE NAV BAR (same on every page) */
 .lang { display: flex; flex-shrink: 0; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; background: #FFFFFF; }
 .lang button { background: none; border: none; line-height: 20px; padding: 6px 14px; font-family: var(--cond); font-weight: 700; font-size: 15px; letter-spacing: .1em; color: #666; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: #D94F3D; color: #FFFFFF; }
 .site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
-.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
-.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; min-width: 0; }
+.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.site-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #1C1C1C; min-width: 0; }
 .site-brand img { width: 36px; height: 36px; object-fit: contain; display: block; flex-shrink: 0; }
-.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1.05; }
-.site-links { display: flex; gap: 10px; }
-/* Tabs: raised with a shadow = you can click it. Black and pressed flat = the page you're on. */
-.site-links a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 6px 18px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: transform .1s ease, box-shadow .1s ease, background .1s ease; }
-.site-links a:hover { background: #FAB829; color: #1C1C1C; transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1C1C1C; }
-.site-links a:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #1C1C1C; }
-.site-links a[aria-current="page"], .site-links a[aria-current="page"]:hover { background: #1C1C1C; color: #FAB829; transform: translate(3px,3px); box-shadow: none; cursor: default; }
+.site-brand span { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .03em; line-height: 1.05; }
+.site-brand:hover { color: #1C1C1C; }
+.site-brand:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (max-width: 760px) {
-.site-bar-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand lang" "links links"; gap: 10px 10px; padding: 9px 14px 13px; }
-.site-brand { grid-area: brand; margin-right: 0; }
-.site-brand img { width: 30px; height: 30px; }
-.site-brand span { font-size: 15px; }
-.site-links { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 4px; }
-.site-links a { font-size: 17px; padding: 6px 8px; min-height: 44px; }
-.lang { grid-area: lang; }
+.site-bar-inner { padding: 9px 12px; }
+.site-brand img { width: 32px; height: 32px; }
+.site-brand span { font-size: 16px; }
 .lang button { padding: 5px 10px; font-size: 14px; }
 }
+
+  /* Join the coalition (for business owners) */
+  .join { margin-top: 40px; background: var(--ink); color: #E9E6E0; padding: 24px 22px 26px; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--red); }
+  .join h2 { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 2rem; line-height: 1; color: var(--yellow); margin: 0 0 10px; }
+  .join > p { margin: 0 0 18px; font-size: 0.98rem; line-height: 1.6; }
+  .join-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .join-item { display: flex; flex-direction: column; gap: 6px; background: #FFFFFF; color: var(--ink); text-decoration: none; padding: 14px 14px 12px; border: 2px solid #FFFFFF; border-left: 8px solid var(--yellow); }
+  .join-item:nth-child(2) { border-left-color: var(--red); }
+  .join-item:nth-child(3) { border-left-color: #E8895A; }
+  .join-item:nth-child(4) { border-left-color: var(--sky); }
+  .join-item strong { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.25rem; line-height: 1.05; }
+  .join-item span { font-size: 0.88rem; line-height: 1.45; color: #3D3D3D; }
+  .join-item em { font-style: normal; margin-top: auto; padding-top: 4px; font-family: var(--cond); font-weight: 700; text-transform: uppercase; color: var(--red); }
+  .join-item:hover { background: var(--yellow); color: var(--ink); }
+  .join-item:hover span { color: var(--ink); }
 
   /* Header */
   header { background: var(--sky); padding: 34px 24px 34px; border-bottom: 3px solid var(--ink); }
@@ -95,6 +102,9 @@
   header h1 .hl { color: var(--red); }
   .hero p { margin: 0; font-size: 1.05rem; line-height: 1.5; max-width: 36em; }
   .hero p.kicker { font-weight: 600; font-size: 1.15rem; line-height: 1.35; margin-bottom: 10px; }
+  .hero p.join-pointer { margin-top: 12px; font-weight: 600; }
+  .hero p.join-pointer a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  #join { scroll-margin-top: 70px; }
   .hero p.last-checked { margin-top: 14px; font-size: 0.85rem; color: #5b6b74; }
 
   main { max-width: 900px; margin: 0 auto; padding: 24px 24px 48px; }
@@ -122,7 +132,7 @@
   .bar-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
   .bar-buttons button { background: var(--white); border: 2px solid var(--ink); padding: 5px 14px; font-family: var(--cond); font-weight: 800; text-transform: uppercase; cursor: pointer; }
   .bar-buttons button:hover { background: var(--yellow); }
-  .picked { background: var(--ink); color: var(--white); padding: 14px 18px 18px; margin: 0 0 16px; scroll-margin-top: 120px; }
+  .picked { background: var(--ink); color: var(--white); padding: 14px 18px 18px; margin: 0 0 16px; scroll-margin-top: 70px; }
   .back-btn { background: none; border: 0; color: var(--yellow); font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1rem; padding: 0; cursor: pointer; }
   .back-btn:hover { text-decoration: underline; }
   .back-dark { color: var(--red); font-size: 1.1rem; }
@@ -130,7 +140,7 @@
   .picked-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.1; margin: 2px 0 0; color: var(--yellow); outline: none; }
   .group-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.75rem; line-height: 1.1; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--red); }
   #categories > .group-title:first-child { margin-top: 8px; }
-  #situations-title { scroll-margin-top: 120px; }
+  #situations-title { scroll-margin-top: 70px; }
   .also { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.2rem; margin: 26px 0 10px; color: #444; }
   .audience-note { background: var(--sky); padding: 10px 14px; margin-bottom: 14px; display: none; }
   .empty { padding: 20px; border: 2px dashed var(--ink); text-align: center; display: none; }
@@ -211,11 +221,7 @@
 
 <nav class="site-bar" aria-label="Site">
   <div class="site-bar-inner">
-    <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt="B'More Small Business Coalition logo"><span>B'More Small Business Coalition</span></a>
-    <div class="site-links">
-      <a href="/" data-same="" data-t="navHome">Bill of Rights</a>
-      <a href="/resources" data-same="" aria-current="page" data-t="navResources">Business Help</a>
-    </div>
+    <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
     <div class="lang" role="group" aria-label="Language / Idioma">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" aria-pressed="false">ES</button>
@@ -228,6 +234,7 @@
     <h1 data-t="title">Baltimore Small Business Resources</h1>
     <p class="kicker" data-t="kicker">Resources compiled by and for small business owners.</p>
     <p data-t="intro">Running a small business in Baltimore is hard enough without hunting for help. Pick a topic below, or search, and we'll show you where to start.</p>
+    <p class="join-pointer"><a href="#join" data-same="" data-t="joinPointer">Own a Baltimore small business? Join the coalition &darr;</a></p>
     <p class="last-checked" data-t="updated">Last updated December 14, 2026</p>
   </div>
 </header>
@@ -268,6 +275,17 @@
 
   <div id="categories"></div>
 
+  <section class="join" id="join">
+    <h2 data-t="joinTitle">Join the coalition</h2>
+    <p data-t="joinIntro">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Baltimore Small Business Bill of Rights.</p>
+    <div class="join-grid">
+      <a class="join-item" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform"><strong data-t="joinAddT">Add your business</strong><span data-t="joinAddD">Fill out this quick form and we'll reach out to get your logo on our site.</span><em data-t="joinAddGo">Open the form &rarr;</em></a>
+      <a class="join-item" href="/campaign" data-same=""><strong data-t="joinWhyT">See what we're fighting for</strong><span data-t="joinWhyD">Notice before rent hikes and lease changes, protection from landlord harassment, basic repair standards, help with city red tape, and accountability for empty storefronts.</span><em data-t="joinWhyGo">Read the Bill of Rights &rarr;</em></a>
+      <a class="join-item" href="/campaign#petition-form-section" data-same=""><strong data-t="joinLetterT">Send your letter</strong><span data-t="joinLetterD">Your letter goes straight to your own Baltimore City Council member.</span><em data-t="joinLetterGo">Write your councilmember &rarr;</em></a>
+      <a class="join-item" href="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform"><strong data-t="joinInvT">Get involved</strong><span data-t="joinInvD">Sign up to volunteer with the coalition.</span><em data-t="joinInvGo">Sign up &rarr;</em></a>
+    </div>
+  </section>
+
   <section class="extra" id="phones">
     <h2 data-t="phonesTitle">Key phone numbers</h2>
     <table class="phone-table"><tbody id="phone-rows"></tbody></table>
@@ -287,7 +305,7 @@
   <p style="margin:22px 0 14px" data-t="reportText">Spot a wrong phone number, a broken link, or a resource that has closed? Tell us and we'll fix it.</p>
   <a class="report-btn" id="report" href="mailto:bmoresmallbizrights@gmail.com" data-t="reportBtn">Report an error</a>
   <p class="group-links" id="group-links"></p>
-  <p style="margin:22px 0 0"><a class="back-site" data-same="" href="/" data-t="backSite">&larr; Back to the campaign</a></p>
+  <p style="margin:22px 0 0"><a class="back-site" data-same="" href="/" data-t="backSite">&larr; Back to home</a></p>
   <div class="footer-brand"><img src="assets/BSBC-favicon.png" alt=""><span>An initiative of the B'More Small Business Coalition</span></div>
 </footer>
 
@@ -312,6 +330,13 @@ var REPORT_EMAIL = "bmoresmallbizrights@gmail.com";
 
 var T = {
   en: {
+    joinPointer: "Own a Baltimore small business? Join the coalition \u2193",
+    joinTitle: "Join the coalition",
+    joinIntro: "We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Baltimore Small Business Bill of Rights.",
+    joinAddT: "Add your business", joinAddD: "Fill out this quick form and we'll reach out to get your logo on our site.", joinAddGo: "Open the form \u2192",
+    joinWhyT: "See what we're fighting for", joinWhyD: "Notice before rent hikes and lease changes, protection from landlord harassment, basic repair standards, help with city red tape, and accountability for empty storefronts.", joinWhyGo: "Read the Bill of Rights \u2192",
+    joinLetterT: "Send your letter", joinLetterD: "Your letter goes straight to your own Baltimore City Council member.", joinLetterGo: "Write your councilmember \u2192",
+    joinInvT: "Get involved", joinInvD: "Sign up to volunteer with the coalition.", joinInvGo: "Sign up \u2192",
     title: "Baltimore Small Business Resources",
     kicker: "Resources compiled by and for small business owners.",
     pageTitle: "Baltimore Small Business Grants, Loans and Free Help",
@@ -336,8 +361,7 @@ var T = {
       return w + ". Pick a topic, search, or open a section below.";
     },
     empty: "Nothing matches that. Try another word, or tap Show all resources.",
-    navHome: "Bill of Rights", navResources: "Business Help",
-    audienceNone: function (g) { return "We don't have resources here for that filter yet, but all of these are open to you"; },
+        audienceNone: function (g) { return "We don't have resources here for that filter yet, but all of these are open to you"; },
     madeForTitle: function (g) { return g; },
     pickedGroups: "Matching the filters you picked",
     copyLink: "Copy link to this list", copied: "Link copied", copyFail: "Copy this link:",
@@ -374,6 +398,13 @@ var T = {
     endedOn: function (d) { return "Ended " + d; }
   },
   es: {
+    joinPointer: "¿Tienes un pequeño negocio en Baltimore? Únete a la coalición \u2193",
+    joinTitle: "Únete a la coalición",
+    joinIntro: "Somos dueños de pequeños negocios y vecinos de Baltimore luchando por los negocios que le dan su carácter a esta ciudad. Pedimos al Concejo Municipal que apruebe un Small Business Bill of Rights para Baltimore.",
+    joinAddT: "Añade tu negocio", joinAddD: "Llena este breve formulario y nos comunicaremos para incluir tu logo en nuestro sitio.", joinAddGo: "Abrir el formulario \u2192",
+    joinWhyT: "Por qué estamos luchando", joinWhyD: "Aviso antes de aumentos de renta y cambios al contrato, protección contra el acoso de arrendadores, normas básicas de reparación, ayuda con los trámites de la ciudad y responsabilidad por los locales vacíos.", joinWhyGo: "Leer el Bill of Rights \u2192",
+    joinLetterT: "Envía tu carta", joinLetterD: "Tu carta llega directamente a tu concejal de Baltimore.", joinLetterGo: "Escríbele a tu concejal \u2192",
+    joinInvT: "Participa", joinInvD: "Inscríbete como voluntario de la coalición.", joinInvGo: "Inscríbete \u2192",
     title: "Recursos para pequeños negocios en Baltimore",
     kicker: "Recursos reunidos por y para dueños de pequeños negocios.",
     pageTitle: "Subvenciones, préstamos y ayuda gratis para pequeños negocios en Baltimore",
@@ -398,8 +429,7 @@ var T = {
       return w + ". Elija un tema, busque o abra una sección abajo.";
     },
     empty: "No encontramos nada. Pruebe otra palabra o toque Mostrar todos los recursos.",
-    navHome: "Bill of Rights", navResources: "Ayuda para negocios",
-    audienceNone: function (g) { return "Todavía no tenemos recursos aquí para ese filtro, pero todo esto está abierto para usted"; },
+        audienceNone: function (g) { return "Todavía no tenemos recursos aquí para ese filtro, pero todo esto está abierto para usted"; },
     madeForTitle: function (g) { return g; },
     pickedGroups: "Según los filtros que eligió",
     copyLink: "Copiar el enlace a esta lista", copied: "Enlace copiado", copyFail: "Copie este enlace:",
@@ -1223,8 +1253,8 @@ var HOW = {
 
 var CHANGELOG = [
   { d: { en: "December 15, 2026", es: "15 de diciembre de 2026" },
-    t: { en: "Moved this page onto bmoresmallbusinessrights.com, with the same menu and colors as the rest of the site.",
-         es: "Pasamos esta página a bmoresmallbusinessrights.com, con el mismo menú y los mismos colores que el resto del sitio." } },
+    t: { en: "Moved this page onto bmoresmallbusinessrights.com, in the same colors as the rest of the site, and added a Join the coalition section.",
+         es: "Pasamos esta página a bmoresmallbusinessrights.com, con los mismos colores que el resto del sitio, y agregamos una sección para unirse a la coalición." } },
   { d: { en: "December 14, 2026", es: "14 de diciembre de 2026" },
     t: { en: "Checked every link, phone number, and name. Added more Baltimore business groups (SCORE, the Women's Business Center at Morgan State, Southwest Partnership, the Maryland Black Chamber, the Greater Baltimore Committee), a break-ins section, a business skills section with marketing classes, an accessibility section, permit help, a storefront search, disaster help, utility bill savings, tucked closed programs behind a button, landlord trouble tips with free legal help, LGBTQ resources (including Everywhere Is Queer), veteran and co-op resources, national grants, KAGRO of Maryland, and more lenders and funds (MSBDFA, Ascendus, Enterprise Development Group, Neil Muldrow Fund, Catalyst Baltimore, Innovation Works), five resources with help in Spanish, Baltimore Main Streets, state microgrants, deadline badges, lease questions, filters, and a Spanish version. Removed the BASE Network, which has closed.",
          es: "Revisamos cada enlace, teléfono y nombre. Agregamos más grupos de negocios de Baltimore (SCORE, el Centro de Negocios para Mujeres de Morgan State, Southwest Partnership, la Maryland Black Chamber, el Greater Baltimore Committee), una sección sobre robos, una sección de habilidades de negocio con clases de mercadeo, una sección de accesibilidad, ayuda con permisos, búsqueda de locales, ayuda en desastres, ahorro en facturas de servicios, guardamos los programas cerrados detrás de un botón, consejos para problemas con el arrendador con ayuda legal gratuita, recursos LGBTQ (incluido Everywhere Is Queer), para veteranos y cooperativas, subvenciones nacionales, KAGRO of Maryland y más prestamistas y fondos (MSBDFA, Ascendus, Enterprise Development Group, Fondo Neil Muldrow, Catalyst Baltimore, Innovation Works), cinco recursos con ayuda en español, Baltimore Main Streets, microsubvenciones estatales, etiquetas de plazos, preguntas sobre contratos, filtros y la versión en español. Quitamos la red BASE, que cerró." } },

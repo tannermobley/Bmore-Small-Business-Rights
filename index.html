@@ -2,1279 +2,140 @@
 <html lang="en" style="color-scheme: light only;">
 <head>
 <meta charset="UTF-8">
-<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light">
-<meta property="og:title" content="Add Your Name: Small Business Bill of Rights — Baltimore">
-<meta property="og:description" content="Baltimore businesses can be pushed out by landlords with zero legal protection. It's time for City Council to fight back.">
-<meta property="og:url" content="https://www.bmoresmallbusinessrights.com">
+<meta name="color-scheme" content="light only">
+<title>Baltimore Small Business Coalition</title>
+<meta name="description" content="Baltimore small business owners and neighbors fighting for the businesses that give this city its character. Back the Small Business Bill of Rights, or find grants, loans, and free help for your business.">
+<link rel="canonical" href="https://www.bmoresmallbusinessrights.com/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bmoresmallbusinessrights.com/">
+<meta property="og:title" content="Baltimore Small Business Coalition">
+<meta property="og:description" content="Baltimore small business owners and neighbors fighting for the businesses that give this city its character.">
 <meta property="og:image" content="https://www.bmoresmallbusinessrights.com/share-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Baltimore Small Business Coalition">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Add Your Name: Small Business Bill of Rights — Baltimore">
-<meta name="twitter:description" content="Baltimore businesses can be pushed out by landlords with zero legal protection. It's time for City Council to actually fight for the working class.">
 <meta name="twitter:image" content="https://www.bmoresmallbusinessrights.com/share-card.png">
-<title>Small Business Bill of Rights — Baltimore</title>
 <link rel="icon" type="image/png" href="assets/BSBC-favicon.png">
-<link rel="shortcut icon" type="image/png" href="assets/BSBC-favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Baltimore Small Business Coalition","alternateName":"B'More Small Business Coalition","url":"https://www.bmoresmallbusinessrights.com/","logo":"https://www.bmoresmallbusinessrights.com/assets/BSBC-favicon.png","email":"bmoresmallbizrights@gmail.com","sameAs":["https://instagram.com/bmoresmallbizrights"]}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
---sky: #C8E6F5;
---sky-dark: #A8D4EC;
---red: #D94F3D;
---red-dark: #B83D2D;
---amber: #E8A838;
---amber-hi: #FAB829;
---coral: #E8895A;
---ink: #1C1C1C;
---ink-soft: #3D3D3D;
---ink-muted: #666;
---white: #FFFFFF;
---border: #C8DDE8;
-}
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { background: #C8E6F5 !important; color: #1C1C1C !important; -webkit-text-size-adjust: 100%; color-scheme: light only; }
-body { font-family: 'Lexend', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; overflow-x: clip; }
+html, body { background: #C8E6F5; color: #1C1C1C; color-scheme: light only; -webkit-text-size-adjust: 100%; }
+body { font-family: 'Lexend', sans-serif; font-weight: 300; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
 
-/* every display face in the site */
-.hero h1, .fund-button, .counter-text strong, .stat-number, .section-label,
-.problems h2, .demands h2, .news h2, .precedent h2, .photo-section h2, .supporters h2,
-.problem-number, .problem-text strong, .city-name, .accordion-title,
-.data-strip-label, .data-big, .petition-form h2, .success-msg h3,
-.sign-btn, .sign-btn-small, .action-bar-btn, .lang-btn,
-.sign-drawer h3, .involve-drawer-header h3, .drawer-success h4,
-.photo-caption, .logo-placeholder-text, .live-badge, .petition-form label,
-.sidebar-form label, .sign-drawer label {
-font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase;
-}
-
-/* HERO */
-.hero { background: #C8E6F5; padding: 0; position: relative; }
-.hero-inner { max-width: 1100px; margin: 0 auto; display: block; min-height: auto; }
-.hero-left { padding: 40px 40px 72px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; text-align: center; max-width: 100%; }
-.hero h1 { font-size: clamp(38px, 6.5vw, 86px); line-height: .92; color: #1C1C1C; letter-spacing: .005em; }
-.hero h1 span { color: #D94F3D; }
-.hero-sub { font-size: 15px; font-weight: 300; color: #3D3D3D; max-width: 620px; line-height: 1.75; text-align: center; }
-.hero-sub a { color: #D94F3D; text-decoration: underline; font-weight: 400; }
-.hero-sub a:hover { color: #B83D2D; }
-.fund-button { background: #FAB829; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; color: #1C1C1C; padding: 16px 32px; text-align: center; text-decoration: none; display: inline-block; font-size: 24px; letter-spacing: .02em; margin: 4px 2px; cursor: pointer; transition: transform .1s ease, box-shadow .1s ease; }
-.fund-button:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; }
-.fund-button:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 #1C1C1C; }
-
-/* COUNTER BAR */
-.counter-bar { background: #A8D4EC; border-top: 3px solid #1C1C1C; border-bottom: 3px solid #1C1C1C; padding: 18px 40px; }
-.counter-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-.counter-text { font-size: 14px; color: #1C1C1C; font-weight: 400; }
-.counter-text strong { font-size: 34px; color: #D94F3D; letter-spacing: .01em; }
-.progress-wrap { flex: 1; min-width: 160px; max-width: 320px; height: 14px; background: #FFFFFF; overflow: hidden; border: 2px solid #1C1C1C; }
-.progress-fill { height: 100%; background: #E8A838; width: 0%; transition: width 1.2s ease; }
-.live-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #1C1C1C; letter-spacing: .12em; }
-.live-dot { width: 8px; height: 8px; background: #22c55e; animation: pulse 2s infinite; }
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-/* STATS BAR */
-.stats-bar { background: #D94F3D; padding: 40px 30px; border-bottom: 3px solid #1C1C1C; }
-.stats-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 30px; }
-.stat { color: #FFFFFF; }
-.stat-number { font-size: 68px; line-height: .9; color: #FFFFFF; margin-bottom: 8px; letter-spacing: .005em; }
-.stat-sentence { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.92); line-height: 1.5; }
-.stat-sentence a { color: rgba(255,255,255,0.92) !important; }
-
-/* CONTENT */
-.content { max-width: 1100px; margin: 0 auto; padding: 56px 40px; color: #1C1C1C; }
-.town-hall-rsvp img {width: 70%; height: 70%; min-height: auto; border-radius: 5%; display: flex;
-flex-direction: row; align-items: center; padding-bottom: 52px}
-.section-label { font-size: 12px; letter-spacing: .22em; color: #5d6b73; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.section-label::before { content: ''; display: block; width: 28px; height: 3px; background: #D94F3D; flex-shrink: 0; }
-.intro-text { font-size: 18px; font-weight: 300; line-height: 1.8; color: #1C1C1C; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.intro-text strong { font-weight: 500; }
-
-/* PHOTOS. I don't know why Claude added this. There are photos in the repo
-.photo-section { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.photo-section h2 { font-size: 36px; letter-spacing: .01em; margin-bottom: 10px; color: #1C1C1C; }
-.photo-grid-main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.photo-item { position: relative; overflow: hidden; background: #ddd; border: 2px solid #1C1C1C; }
-.photo-item img { width: 100%; object-fit: cover; display: block; }
-.photo-item.large img { height: 320px; }
-.photo-item.medium img { height: 154px; }
-.photo-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); padding: 28px 14px 12px; color: #FFFFFF; font-size: 14px; letter-spacing: .06em; line-height: 1.3; }
-.photo-caption span { display: block; font-family: 'Lexend', sans-serif; font-weight: 300; text-transform: none; font-size: 11px; opacity: .85; margin-top: 3px; letter-spacing: .02em; } */
-
-/* DATA STRIP */
-.data-strip { background: #1C1C1C; padding: 36px 40px; margin-bottom: 48px; }
-.data-strip-label { font-size: 13px; letter-spacing: .22em; color: #E8A838; margin-bottom: 22px; }
-.data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; }
-.data-big { font-size: 64px; line-height: .9; color: #FFFFFF; }
-.data-big span { color: #E8A838; }
-.data-desc { font-size: 13px; font-weight: 300; color: #C8C4BC; line-height: 1.55; margin-top: 8px; }
-
-/* ── IN THE NEWS ── */
-.news { margin-bottom: 52px; padding-bottom: 52px; border-bottom: 2px solid #C8DDE8; }
-.news h2 { font-size: 40px; letter-spacing: .01em; margin-bottom: 10px; color: #1C1C1C; }
-.publication-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.publication-card { background: #FFFFFF; border-top: 4px solid #E8A838; border-radius: 0 0 12px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; display: flex; flex-direction: column; }
-.publication-photo { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #C8DDE8; }
-.publication-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
-.publication-card:hover .publication-photo img { transform: scale(1.04); }
-.publication-body { padding: 20px 20px 24px; }
-.publication-kicker { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; background: #D94F3D; color: #FFFFFF; padding: 2px 8px; margin-bottom: 8px; }
-@media (prefers-reduced-motion: reduce) { .publication-photo img { transition: none; } .publication-card:hover .publication-photo img { transform: none; } }
-.publication-name { font-size: 26px; letter-spacing: .015em; margin-bottom: 10px; color: #1C1C1C; line-height: 1; }
-.publication-card p { font-size: 13px; color: #3D3D3D; line-height: 1.6; }
-.publication-logo img {height: 50px; }
-
-/* PROBLEMS */
-.problems { margin-bottom: 48px; }
-.problems h2, .demands h2, .precedent h2 { font-size: 40px; letter-spacing: .01em; line-height: .98; margin-bottom: 24px; color: #1C1C1C; }
-.problem-item { display: flex; gap: 18px; margin-bottom: 14px; padding: 22px 24px; background: #FFFFFF; border: 2px solid #1C1C1C; border-left-width: 12px; border-left-color: #D94F3D; box-shadow: 5px 5px 0 #1C1C1C; }
-.problem-item:nth-child(2) { border-left-color: #D94F3D; }
-.problem-item:nth-child(3) { border-left-color: #E8A838; }
-.problem-item:nth-child(4) { border-left-color: #E8895A; }
-.problem-item:nth-child(5) { border-left-color: #1C1C1C; }
-.problem-item:last-child { margin-bottom: 0; }
-.problem-number { font-size: 34px; line-height: 1; color: #1C1C1C; min-width: 34px; display: flex; align-items: flex-start; justify-content: center; flex-shrink: 0; }
-.problem-text strong { display: block; font-size: 23px; line-height: 1.05; margin-bottom: 8px; color: #1C1C1C; letter-spacing: .01em; }
-.problem-text p { font-size: 14.5px; font-weight: 300; color: #3D3D3D; line-height: 1.7; }
-
-/* CALLOUT */
-.callout { background: #1C1C1C; color: #FFFFFF; padding: 48px 44px; margin: 0 0 48px; position: relative; text-align: center; overflow: hidden; }
-.callout p { font-size: 21px; font-weight: 300; line-height: 1.65; font-style: italic; color: #FFFFFF; position: relative; z-index: 1; }
-.callout p strong { font-style: normal; font-weight: 500; color: #E8A838; }
-
-/* DEMANDS */
-.demands { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.demands-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (max-width: 900px) { .demands-grid { grid-template-columns: 1fr; } }
-.demand-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; padding: 20px 24px; background: #FFFFFF; border: 2px solid #1C1C1C; border-left-width: 12px; border-left-color: #D94F3D; box-shadow: 5px 5px 0 #1C1C1C; }
-
-/* ACCORDION */
-.accordion-item {
-background: #FFFFFF;
-border: 2px solid #1C1C1C;
-border-left-width: 12px;
-border-left-color: #D94F3D;
-box-shadow: 5px 5px 0 #1C1C1C;
-margin-bottom: 12px;
-overflow: hidden;
-transition: box-shadow .1s ease;
-}
-.accordion-item:nth-child(2) { border-left-color: #E8A838; }
-.accordion-item:nth-child(3) { border-left-color: #E8895A; }
-.accordion-item:nth-child(4) { border-left-color: #1C1C1C; }
-.accordion-item:nth-child(5) { border-left-color: #D94F3D; }
-.accordion-header {
-display: flex;
-align-items: flex-start;
-gap: 14px;
-padding: 18px 22px;
-cursor: pointer;
-width: 100%;
-background: none;
-border: none;
-text-align: left;
-}
-.accordion-header:hover { background: #FAFAFA; }
-.accordion-icon { font-size: 20px; min-width: 26px; padding-top: 2px; flex-shrink: 0; }
-.accordion-header-text { flex: 1; }
-.accordion-title { font-size: 21px; line-height: 1.05; letter-spacing: .015em; color: #1C1C1C; display: block; margin-bottom: 6px; }
-.accordion-teaser { font-family: 'Lexend', sans-serif; font-weight: 300; font-size: 13px; color: #5c5c5c; line-height: 1.5; display: block; }
-.accordion-chevron {
-font-size: 12px;
-color: #D94F3D;
-flex-shrink: 0;
-margin-top: 6px;
-transition: transform 0.25s ease;
-}
-.accordion-item.open .accordion-chevron { transform: rotate(180deg); }
-.accordion-body {
-display: none;
-padding: 0 22px 20px 62px;
-font-size: 14px;
-font-weight: 300;
-color: #3D3D3D;
-line-height: 1.7;
-border-top: 2px solid #1C1C1C;
-}
-.accordion-item.open .accordion-body { display: block; }
-.accordion-body p { margin-top: 14px; }
-.accordion-body strong { font-weight: 500; }
-.accordion-body ul { margin-top: 10px; padding-left: 20px; line-height: 1.85; }
-.demand-icon { font-size: 22px; min-width: 28px; padding-top: 1px; }
-.demand-text > strong { display: block; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 19px; margin-bottom: 5px; color: #1C1C1C; }
-.demand-text p strong { display: inline; font-size: inherit; }
-.demand-text p { font-size: 14px; font-weight: 300; color: #3D3D3D; line-height: 1.65; }
-
-/* PRECEDENT */
-.precedent { margin-top: 48px; padding-top: 48px; border-top: 3px solid #1C1C1C; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.city-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.city-card { background: #FFFFFF; padding: 22px 20px; border: 2px solid #1C1C1C; border-top-width: 12px; border-top-color: #E8A838; box-shadow: 5px 5px 0 #1C1C1C; }
-.city-card:nth-child(2) { border-top-color: #D94F3D; }
-.city-card:nth-child(3) { border-top-color: #E8895A; }
-.city-name { font-size: 26px; letter-spacing: .015em; margin-bottom: 10px; color: #1C1C1C; line-height: 1; }
-.city-card p { font-size: 13px; font-weight: 300; color: #3D3D3D; line-height: 1.6; }
-.mamdani-note { background: #E8A838; padding: 22px 24px; font-size: 14px; font-weight: 300; line-height: 1.65; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; }
-.mamdani-note strong { font-weight: 500; }
-
-/* SUPPORTERS */
-.supporters { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.supporters h2 { font-size: 40px; letter-spacing: .01em; margin-bottom: 10px; color: #1C1C1C; }
-.energy-costs { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 3px solid #1C1C1C; }
-.energy-costs h2 { font-size: 40px; letter-spacing: .01em; margin-bottom: 24px; color: #1C1C1C; }
-.energy-costs iframe { display: block; width: 100%; height: 1850px; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; }
-.supporters-sub { font-size: 15px; font-weight: 300; color: #3D3D3D; margin-bottom: 26px; line-height: 1.7; }
-.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.logo-slot { background: #FFFFFF; border: 2px solid #1C1C1C; height: 90px; display: flex; align-items: center; justify-content: center; }
-.logo-slot.filled { border: 2px solid #1C1C1C; padding: 10px; }
-.logo-slot img { max-width: 100%; max-height: 68px; object-fit: contain; display: block; }
-.logo-carousel { overflow: hidden; position: relative; margin-bottom: 20px; }
-.logo-carousel::before, .logo-carousel::after { content:''; position:absolute; top:0; bottom:0; width:50px; z-index:2; pointer-events:none; }
-.logo-carousel::before { left:0; background: linear-gradient(90deg, #C8E6F5, transparent); }
-.logo-carousel::after { right:0; background: linear-gradient(270deg, #C8E6F5, transparent); }
-.logo-track { display: flex; gap: 16px; width: max-content; animation: logoScroll 90s linear infinite; padding: 4px 0 6px; }
-.logo-carousel:hover .logo-track { animation-play-state: paused; }
-@keyframes logoScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.logo-track .logo-slot { flex: 0 0 170px; height: 90px; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; padding: 12px; display: flex; align-items: center; justify-content: center; }
-.logo-track .logo-slot img { max-width: 100%; max-height: 62px; object-fit: contain; display: block; }
-@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-carousel { overflow-x: auto; } }
-.logo-placeholder-text { font-size: 12px; color: #b0bec5; letter-spacing: .12em; text-align: center; padding: 8px; }
-.add-logo-note { background: #1C1C1C; padding: 22px 24px; font-size: 13px; font-weight: 300; color: #C8C4BC; line-height: 1.65; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #D94F3D; }
-.add-logo-note strong { display: block; color: #E8A838; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 26px; letter-spacing: .015em; line-height: 1; margin-bottom: 8px; }
-
-/* PETITION FORM */
-.petition-form { background: #1C1C1C; color: #FFFFFF; padding: 52px 40px; margin: 0 -40px; }
-.petition-form h2 { font-size: 52px; letter-spacing: .01em; line-height: .95; margin-bottom: 10px; color: #FFFFFF; }
-.form-sub { font-size: 15px; font-weight: 300; color: #C8C4BC; margin-bottom: 32px; line-height: 1.65; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.form-group { display: flex; flex-direction: column; gap: 7px; }
-.form-group.full { grid-column: 1 / -1; }
-.petition-form label { font-size: 13px; letter-spacing: .16em; color: #C8C4BC; }
-.petition-form input[type="text"], .petition-form input[type="email"], .petition-form textarea { background: #2a2a2a; border: 2px solid #555; color: #FFFFFF; padding: 13px 16px; font-family: 'Lexend', sans-serif; font-weight: 300; font-size: 15px; outline: none; transition: border-color 0.2s; width: 100%; -webkit-appearance: none; }
-.petition-form input:focus, .petition-form textarea:focus { border-color: #E8A838; }
-.petition-form input::placeholder, .petition-form textarea::placeholder { color: #777; }
-.petition-form textarea { resize: vertical; min-height: 90px; }
-.field-note { font-size: 12px; font-weight: 300; color: #999; margin-top: 5px; line-height: 1.55; }
-.checkbox-row { display: flex; align-items: flex-start; gap: 12px; margin: 20px 0 26px; }
-.checkbox-row input[type="checkbox"] { width: 18px; min-width: 18px; height: 18px; accent-color: #E8A838; margin-top: 3px; }
-.checkbox-row label { font-family: 'Lexend', sans-serif; font-weight: 300; font-size: 13px; letter-spacing: 0; text-transform: none; color: #C8C4BC; line-height: 1.6; }
-.sign-btn { background: #D94F3D; color: #FFFFFF; border: 2px solid #FFFFFF; box-shadow: 5px 5px 0 #FFFFFF; padding: 18px 40px; font-size: 30px; letter-spacing: .03em; cursor: pointer; transition: transform .1s ease, box-shadow .1s ease; display: block; width: 100%; }
-.sign-btn:hover { background: #B83D2D; transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #FFFFFF; }
-.sign-btn:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 #FFFFFF; }
-.sign-btn:disabled { background: #555; cursor: not-allowed; transform: none; }
-.error-msg { color: #FF8A80; font-size: 13px; margin-top: 10px; display: none; }
-.success-msg { display: none; text-align: center; padding: 44px 20px; }
-.success-msg .check { font-size: 56px; margin-bottom: 16px; }
-.success-msg h3 { font-size: 52px; line-height: .95; color: #E8A838; margin-bottom: 16px; }
-.success-msg p { font-size: 15px; font-weight: 300; color: #C8C4BC; line-height: 1.7; max-width: 440px; margin: 0 auto; }
-.share-btns { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
-.share-btn { padding: 10px 22px; font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 400; cursor: pointer; border: 2px solid #FFFFFF; text-decoration: none; display: inline-block; }
-.share-btn.twitter { background: #1DA1F2; color: white; }
-.share-btn.facebook { background: #1877F2; color: white; }
-.share-btn.bluesky { background: #0085ff; color: white; }
-.share-btn.reddit { background: #FF4500; color: white; }
-.share-btn.copy { background: #555; color: white; }
-
-
-/* ACTION NETWORK LETTER EMBED (overrides AN's default styles to match the site) */
-.form-note-es { font-size: 13px; font-weight: 300; color: #E8A838; margin: -18px 0 24px; }
-#an-embed #can_embed_form { background: #FFFFFF !important; color: #1C1C1C !important; border: 2px solid #1C1C1C !important; border-radius: 0 !important; box-shadow: 6px 6px 0 #E8A838 !important; font-family: 'Lexend', sans-serif !important; max-width: 100% !important; }
-#an-embed #can_embed_form h2, #an-embed #can_embed_form h3, #an-embed #can_embed_form h4 { font-family: 'Barlow Condensed', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; color: #1C1C1C !important; letter-spacing: .01em; }
-#an-embed #can_embed_form p, #an-embed #can_embed_form li, #an-embed #can_embed_form label { font-family: 'Lexend', sans-serif !important; color: #3D3D3D !important; }
-#an-embed #can_embed_form input[type="text"], #an-embed #can_embed_form input[type="email"], #an-embed #can_embed_form input[type="tel"], #an-embed #can_embed_form select, #an-embed #can_embed_form textarea { border: 2px solid #1C1C1C !important; border-radius: 0 !important; background: #FFFFFF !important; color: #1C1C1C !important; font-family: 'Lexend', sans-serif !important; font-size: 15px !important; }
-#an-embed #can_embed_form input:focus, #an-embed #can_embed_form textarea:focus { border-color: #D94F3D !important; outline: none; }
-#an-embed #can_embed_form [type="submit"], #an-embed #can_embed_form button:not([type="button"]), #an-embed #can_embed_form .button, #an-embed #can_embed_form .submit-button { display: block !important; visibility: visible !important; opacity: 1 !important; position: static !important; width: 100% !important; height: auto !important; min-height: 52px; margin: 18px 0 6px !important; padding: 12px 20px !important; background: #D94F3D !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; border: 2px solid #1C1C1C !important; border-radius: 0 !important; box-shadow: 5px 5px 0 #1C1C1C !important; font-family: 'Barlow Condensed', sans-serif !important; font-weight: 700 !important; text-transform: uppercase; font-size: 26px !important; line-height: 1.1 !important; letter-spacing: .03em; cursor: pointer; -webkit-appearance: none; appearance: none; }
-#an-embed #can_embed_form [type="submit"]:hover, #an-embed #can_embed_form .button:hover { background: #B83D2D !important; }
-#an-embed #can_embed_form #form_col1, #an-embed #can_embed_form #form_col2, #an-embed #can_embed_form .can_left, #an-embed #can_embed_form .can_right, #an-embed #can_embed_form [class*="can_float"] { float: none !important; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
-#an-embed #can_embed_form input[type="text"], #an-embed #can_embed_form input[type="email"], #an-embed #can_embed_form select { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
-#an-embed .an-hide { display: none !important; }
-.an-fallback { display: block; margin-top: 16px; text-align: center; font-size: 13px; font-weight: 300; color: #C8C4BC; }
-.an-fallback a { color: #E8A838; text-decoration: underline; font-weight: 400; }
-.sign-drawer .an-fallback { color: #666; }
-.sign-drawer .an-fallback a { color: #D94F3D; }
-#an-embed #can_embed_form a { color: #D94F3D !important; }
-.sign-drawer #an-embed #can_embed_form { box-shadow: none !important; border: none !important; padding-left: 0 !important; padding-right: 0 !important; }
-
-/* FOOTER */
-footer { background: #A8D4EC; border-top: 3px solid #1C1C1C; padding: 26px 40px; text-align: center; font-size: 12px; color: #666; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
-.footer-logo { display: flex; align-items: center; gap: 10px; }
-.footer-logo img { width: 32px; height: 32px; object-fit: contain; }
-
-/* MOBILE */
-@media (max-width: 760px) {
-.hero-inner { grid-template-columns: 1fr; }
-.hero-left { padding: 32px 20px 76px; align-items: flex-start; text-align: left; }
-.hero-sub { text-align: left; }
-.hero h1 { font-size: clamp(36px, 11vw, 56px); }
-.content { padding: 44px 20px; }
-.petition-form { padding: 44px 20px; margin: 0 -20px; }
-.petition-form h2 { font-size: 40px; }
-.success-msg h3 { font-size: 40px; }
-.form-row { grid-template-columns: 1fr; }
-.photo-grid-main { grid-template-columns: 1fr; }
-.stats-inner { gap: 22px; }
-.counter-bar { padding: 16px 20px; }
-.data-strip { padding: 28px 20px; }
-.problems h2, .demands h2, .precedent h2, .supporters h2, .energy-costs h2 { font-size: 32px; }
-.energy-costs iframe { height: 2900px; }
-footer { padding: 20px 20px; }
-}
-
-/* INVOLVE DRAWER */
-.involve-drawer {
-position: fixed;
-top: 0;
-right: -100vw;
-width: 520px;
-max-width: 100vw;
-height: 100%;
-background: #FFFFFF;
-z-index: 1001;
-transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-border-left: 3px solid #1C1C1C;
-display: flex;
-flex-direction: column;
-}
-.involve-drawer.open { right: 0; }
-.involve-drawer-header {
-background: #1C1C1C;
-padding: 20px 24px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-shrink: 0;
-}
-.involve-drawer-header h3 { font-size: 26px; color: #FFFFFF; margin: 0; letter-spacing: .02em; }
-.involve-drawer-close {
-background: none;
-border: none;
-font-size: 22px;
-cursor: pointer;
-color: #FFFFFF;
-padding: 4px 8px;
-line-height: 1;
-}
-.involve-drawer iframe { flex: 1; width: 100%; border: none; }
-
-/* ACTION BAR */
-.action-bar {
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-display: flex;
-z-index: 900;
-border-top: 3px solid #1C1C1C;
-}
-.action-bar-btn {
-flex: 1;
-padding: 14px 8px;
-font-size: 20px;
-letter-spacing: .04em;
-cursor: pointer;
-border: none;
-text-align: center;
-text-decoration: none;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 6px;
-white-space: nowrap;
-transition: opacity 0.2s;
-}
-.action-bar-btn:hover { opacity: 0.9; }
-.action-bar-btn.primary { background: #D94F3D; color: #FFFFFF; }
-.action-bar-btn.secondary { background: #1C1C1C; color: #FFFFFF; }
-
-@media (min-width: 761px) {
-.action-bar {
-left: auto;
-right: 32px;
-bottom: 32px;
-width: auto;
-flex-direction: column;
-gap: 10px;
-background: transparent;
-border-top: none;
-}
-.action-bar-btn {
-padding: 15px 28px;
-font-size: 20px;
-border: 2px solid #1C1C1C;
-box-shadow: 5px 5px 0 #1C1C1C;
-flex: none;
-}
-.action-bar-btn:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; opacity: 1; }
-}
-
-.drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; }
-.drawer-overlay.open { display: block; }
-
-.sign-drawer {
-position: fixed;
-top: 0;
-right: -440px;
-width: 420px;
-max-width: 100vw;
-height: 100%;
-background: #FFFFFF;
-z-index: 1001;
-padding: 40px 32px;
-overflow-y: auto;
-transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-border-left: 3px solid #1C1C1C;
-display: flex;
-flex-direction: column;
-}
-.sign-drawer.open { right: 0; }
-.drawer-close { position: absolute; top: 14px; right: 14px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 8px; line-height: 1; }
-.drawer-close:hover { color: #1C1C1C; }
-.sign-drawer h3 { font-size: 36px; color: #1C1C1C; margin-bottom: 6px; margin-top: 8px; line-height: .98; }
-.sign-drawer .form-sub-small { font-size: 13px; font-weight: 300; color: #666; margin-bottom: 20px; line-height: 1.55; }
-.sign-drawer label, .sidebar-form label { font-size: 12px; letter-spacing: .16em; color: #666; display: block; margin-bottom: 5px; margin-top: 12px; }
-.sign-drawer label:first-of-type, .sidebar-form label:first-of-type { margin-top: 0; }
-.sign-drawer input[type="text"], .sign-drawer input[type="email"],
-.sidebar-form input[type="text"], .sidebar-form input[type="email"] { background: #C8E6F5; border: 2px solid #1C1C1C; color: #1C1C1C; padding: 10px 14px; font-family: 'Lexend', sans-serif; font-weight: 300; font-size: 14px; outline: none; transition: border-color 0.2s; width: 100%; -webkit-appearance: none; }
-.sign-drawer input:focus, .sidebar-form input:focus { border-color: #D94F3D; }
-.sign-drawer input::placeholder, .sidebar-form input::placeholder { color: #8fa6b0; }
-.sign-drawer .field-note-small, .sidebar-form .field-note-small { font-size: 11px; font-weight: 300; color: #666; margin-top: 4px; line-height: 1.45; }
-.sign-drawer .error-msg-small, .sidebar-form .error-msg-small { color: #D94F3D; font-size: 12px; margin-top: 6px; display: none; }
-.sign-btn-small { background: #D94F3D; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; padding: 14px; font-size: 26px; letter-spacing: .04em; cursor: pointer; width: 100%; transition: transform .1s ease, box-shadow .1s ease; margin-top: 18px; display: block; }
-.sign-btn-small:hover { background: #B83D2D; transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #1C1C1C; }
-.sign-btn-small:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 #1C1C1C; }
-.sign-btn-small:disabled { background: #bbb; cursor: not-allowed; transform: none; }
-
-.sidebar-form h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 28px; color: #1C1C1C; margin-bottom: 2px; }
-.sidebar-form .form-sub-small { font-size: 12px; font-weight: 300; color: #666; margin-bottom: 12px; line-height: 1.45; }
-.sidebar-success, .drawer-success { display: none; text-align: center; padding: 36px 0; }
-.sidebar-success .check, .drawer-success .check { font-size: 46px; margin-bottom: 12px; }
-.sidebar-success h4, .drawer-success h4 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 34px; color: #D94F3D; margin-bottom: 8px; line-height: 1; }
-.sidebar-success p, .drawer-success p { font-size: 13px; font-weight: 300; color: #666; line-height: 1.55; }
-.sidebar-share, .drawer-share { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; justify-content: center; }
-.sidebar-share a, .sidebar-share button, .drawer-share a, .drawer-share button { padding: 8px 14px; font-family: 'Lexend', sans-serif; font-size: 12px; font-weight: 400; cursor: pointer; border: 2px solid #1C1C1C; text-decoration: none; display: inline-block; }
-.sidebar-share .tw, .drawer-share .tw { background: #1DA1F2; color: white; }
-.sidebar-share .fb, .drawer-share .fb { background: #1877F2; color: white; }
-.sidebar-share .cp, .drawer-share .cp { background: #555; color: white; }
-
-@media (max-width: 760px) { .sign-drawer { width: 100vw; } }
-
-/* SITE NAV BAR (shared with resources.html) */
+/* SITE NAV BAR (same on every page) */
 .site-bar { position: sticky; top: 0; z-index: 950; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
-.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
-.site-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: #1C1C1C; margin-right: auto; min-width: 0; }
+.site-bar-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.site-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: #1C1C1C; min-width: 0; }
 .site-brand img { width: 36px; height: 36px; object-fit: contain; display: block; flex-shrink: 0; }
-.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; line-height: 1.05; }
-.site-links { display: flex; gap: 10px; }
-/* Tabs: raised with a shadow = you can click it. Black and pressed flat = the page you're on. */
-.site-links a { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: 6px 18px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .04em; line-height: 1.1; text-decoration: none; white-space: nowrap; transition: transform .1s ease, box-shadow .1s ease, background .1s ease; }
-.site-links a:hover { background: #FAB829; color: #1C1C1C; transform: translate(-1px,-1px); box-shadow: 5px 5px 0 #1C1C1C; }
-.site-links a:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 #1C1C1C; }
-.site-links a[aria-current="page"], .site-links a[aria-current="page"]:hover { background: #1C1C1C; color: #FAB829; transform: translate(3px,3px); box-shadow: none; cursor: default; }
+.site-brand span { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; letter-spacing: .03em; line-height: 1.05; }
+.lang-toggle { display: flex; flex-shrink: 0; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; }
+.lang-btn { background: none; border: none; line-height: 20px; padding: 6px 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .1em; color: #666; cursor: pointer; }
+.lang-btn.active { background: #D94F3D; color: #FFFFFF; }
 @media (max-width: 760px) {
-.site-bar-inner { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand lang" "links links"; gap: 10px 10px; padding: 9px 14px 13px; }
-.site-brand { grid-area: brand; margin-right: 0; }
-.site-brand img { width: 30px; height: 30px; }
-.site-brand span { font-size: 15px; }
-.site-links { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-right: 4px; }
-.site-links a { font-size: 17px; padding: 6px 8px; min-height: 44px; }
-.lang-toggle { grid-area: lang; }
-.lang-btn { padding: 5px 10px !important; font-size: 14px !important; }
+.site-bar-inner { padding: 9px 12px; }
+.site-brand img { width: 32px; height: 32px; }
+.site-brand span { font-size: 16px; }
+.lang-btn { padding: 5px 10px; font-size: 14px; }
 }
 
-/* LANGUAGE TOGGLE (sits inside the site bar) */
-.lang-toggle {
-position: static;
-background: #FFFFFF;
-border: 2px solid #1C1C1C;
-box-shadow: 3px 3px 0 #1C1C1C;
-display: flex;
-overflow: hidden;
-flex-shrink: 0;
+/* WELCOME */
+main { flex: 1; }
+.banner { background: #C8E6F5; padding-top: 18px; line-height: 0; }
+.banner img { width: 100%; max-height: 150px; object-fit: contain; display: block; }
+.welcome { max-width: 760px; margin: 0 auto; padding: 20px 24px 56px; text-align: center; }
+.welcome h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(42px, 7vw, 62px); line-height: .92; letter-spacing: .005em; color: #1C1C1C; }
+.welcome h1 span { color: #D94F3D; display: block; }
+.welcome .desc { font-size: 17px; color: #3D3D3D; max-width: 560px; margin: 18px auto 0; line-height: 1.7; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; text-align: left; }
+.choice { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; background: #FFFFFF; color: #1C1C1C; text-decoration: none; border: 2px solid #1C1C1C; border-left-width: 12px; box-shadow: 6px 6px 0 #1C1C1C; transition: transform .1s ease, box-shadow .1s ease; }
+.choice.supporters { border-left-color: #D94F3D; }
+.choice.business { border-left-color: #FAB829; }
+.choice:hover { transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #1C1C1C; }
+.choice:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 #1C1C1C; }
+.choice .who { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: .16em; color: #5d6b73; }
+.choice strong { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 32px; line-height: .98; letter-spacing: .01em; }
+.choice .what { font-size: 14.5px; color: #3D3D3D; line-height: 1.55; }
+.choice .go { margin-top: auto; padding-top: 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: .04em; color: #D94F3D; }
+@media (max-width: 640px) {
+.banner { padding-top: 10px; }
+.banner img { max-height: 104px; }
+.welcome { padding: 14px 18px 40px; text-align: left; }
+.welcome h1 { font-size: 40px; }
+.choice { padding: 16px 16px 14px; gap: 5px; }
+.choice .what { font-size: 13.5px; }
+.choice .go { padding-top: 4px; font-size: 18px; }
+.welcome .desc { margin-left: 0; font-size: 16px; }
+.choices { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+.choice strong { font-size: 25px; }
 }
-.lang-btn {
-line-height: 20px;
-padding: 6px 14px;
-font-size: 15px;
-letter-spacing: .1em;
-cursor: pointer;
-border: none;
-background: none;
-color: #666;
-transition: all 0.2s;
-}
-.lang-btn.active { background: #D94F3D; color: #FFFFFF; }
+
+footer { background: #A8D4EC; border-top: 3px solid #1C1C1C; padding: 22px 20px; text-align: center; font-size: 13px; color: #444; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+footer a { color: #D94F3D; font-weight: 600; text-decoration: none; }
+
 [data-lang="es"] { display: none; }
 body.es [data-lang="en"] { display: none; }
-body.es [data-lang="es"] { display: block; }
-body.es span[data-lang="es"] { display: inline; }
-body.es span[data-lang="en"] { display: none; }
-span[data-lang="es"] { display: none; }
+body.es [data-lang="es"] { display: inline; }
 </style>
 </head>
 <body>
-<!-- SITE NAV BAR -->
+
 <nav class="site-bar" aria-label="Site">
 <div class="site-bar-inner">
-<a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt="B'More Small Business Coalition logo"><span>B'More Small Business Coalition</span></a>
-<div class="site-links">
-<a href="/" aria-current="page"><span data-lang="en">Bill of Rights</span><span data-lang="es">Bill of Rights</span></a>
-<a href="/resources"><span data-lang="en">Business Help</span><span data-lang="es">Ayuda para negocios</span></a>
-</div>
-<div class="lang-toggle">
+<a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
+<div class="lang-toggle" role="group" aria-label="Language / Idioma">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
 <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
 </div>
 </div>
 </nav>
 
-<!-- TOP BANNER -->
-<div style="width:100%; overflow:hidden; line-height:0; background:#C8E6F5; padding-top:18px;">
-<img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration" style="width:100%; display:block; object-fit:contain; max-height:200px;">
-</div>
+<main>
+<div class="banner"><img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration"></div>
 
-<!-- HERO -->
-<section class="hero">
-<div class="hero-inner">
-<div class="hero-left">
-<h1><span style="font-size:0.5em; display:block; color:#1C1C1C; letter-spacing:0.05em; margin-bottom:4px;"><span data-lang="en">IT'S TIME FOR A BALTIMORE</span><span data-lang="es">Es el Momento para un Baltimore</span></span><span><span data-lang="en">SMALL BUSINESS <span style="white-space:nowrap;">BILL OF RIGHTS</span></span><span data-lang="es">Small Business <span style="white-space:nowrap;">Bill of Rights</span></span></span></h1>
-<p class="hero-sub"><span data-lang="en">Our neighborhood spots, the ones that put the charm in Charm City, are at constant risk of closing their doors because of unchecked predatory landlords. They <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">refuse lease renewals without cause,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">spike rents overnight with no notice,</a> <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank">force them to pay for building repairs in buildings they don’t even own,</a> or <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">even change the locks</a> with business property still inside. This leads to closures and hundreds of vacant spaces, often for years. Nobody expects running a small business to be easy, but a rigged system makes it 10x harder. It’s time for us to say enough is enough.</span><span data-lang="es">Los establecimientos de nuestro barrio —esos que le dan su encanto a Charm City— corren el riesgo constante de cerrar sus puertas debido a propietarios abusivos que actúan sin control. Ellos <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank">se niegan a renovar los contratos de alquiler sin causa justificada,</a> <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank">disparan los precios de la renta de la noche a la mañana y sin previo aviso,</a><a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank"> obligan a los inquilinos a pagar reparaciones de inmuebles que ni siquiera les pertenecen,</a> o <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank">cambian las cerraduras</a> mientras el mobiliario y las mercancías del negocio siguen dentro. Todo esto deriva en cierres y en la existencia de cientos de locales vacíos, a menudo durante años. Es hora de que digamos basta ya.</span></p>
-<span><p class="hero-sub"><span data-lang="en"><a href="https://gofundme.com/f/defend-baltimore-small-businesses-now/cl/o?attribution_id=sl:3973e350-e1f2-4c53-95d9-b8d3462b8bc9&lang=en_US&ts=1783637454&utm_campaign=man_sharesheet_dash&utm_content=amp20_t1&utm_medium=customer&utm_source=copy_link" target="_blank" rel="noopener"> <button class="fund-button">Support us on GoFundMe</button></a></span><span data-lang="es"><a href="https://www.gofundme.com/f/defend-baltimore-small-businesses-now/cl/o?attribution_id=sl:3973e350-e1f2-4c53-95d9-b8d3462b8bc9&lang=en_US&ts=1783637454&utm_campaign=man_sharesheet_dash&utm_content=amp20_t1&utm_medium=customer&utm_source=copy_link"> <button class="fund-button">Apóyanos en GoFundMe</button></a></span></p></span>
-<div style="display:flex; align-items:center; gap:10px; margin-top:4px; justify-content:center;">
-<img src="assets/coalition-banner.png" alt="B'More Small Business Coalition logo" style="width:28px; height:28px; object-fit:contain; border-radius:6px;">
-<span style="font-family:'Archivo Black', sans-serif; font-size:10px; color:#666; letter-spacing:0.18em; text-transform:uppercase;"><span data-lang="en">An initiative of the B'More Small Business Coalition</span><span data-lang="es">Una iniciativa de la B'More Small Business Coalition</span></span>
-</div>
-</div>
+<section class="welcome">
+<h1>Baltimore <span>Small Business Coalition</span></h1>
+<p class="desc"><span data-lang="en">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character.</span><span data-lang="es">Somos dueños de pequeños negocios y vecinos de Baltimore luchando por los negocios que le dan su carácter a esta ciudad.</span></p>
 
+<div class="choices">
+<a class="choice supporters" href="/campaign">
+<span class="who"><span data-lang="en">For supporters</span><span data-lang="es">Para simpatizantes</span></span>
+<strong><span data-lang="en">Back the Small Business Bill of Rights</span><span data-lang="es">Apoya el Small Business Bill of Rights</span></strong>
+<span class="what"><span data-lang="en">See what we're fighting for and send a letter to your City Council member.</span><span data-lang="es">Mira por qué estamos luchando y envía una carta a tu concejal.</span></span>
+<span class="go"><span data-lang="en">Take action &rarr;</span><span data-lang="es">Actúa &rarr;</span></span>
+</a>
+<a class="choice business" href="/resources">
+<span class="who"><span data-lang="en">For small businesses</span><span data-lang="es">Para pequeños negocios</span></span>
+<strong><span data-lang="en">Get help for your business</span><span data-lang="es">Consigue ayuda para tu negocio</span></strong>
+<span class="what"><span data-lang="en">Grants, loans, free coaching, lease and landlord help, and how to join the coalition.</span><span data-lang="es">Subvenciones, préstamos, asesoría gratis, ayuda con tu contrato o arrendador, y cómo unirte a la coalición.</span></span>
+<span class="go"><span data-lang="en">Find resources &rarr;</span><span data-lang="es">Ver recursos &rarr;</span></span>
+</a>
 </div>
 </section>
-
-<!-- COUNTER -->
-<div class="counter-bar">
-<div class="counter-inner">
-<div class="counter-text">
-<strong id="sig-count">—</strong> <span data-lang="en">Baltimoreans have taken action</span><span data-lang="es">Baltimorenses han tomado acción</span>
-&nbsp;&nbsp;<span class="live-badge"><span class="live-dot"></span> Live</span>
-</div>
-<div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
-<div class="counter-text"><span data-lang="en">Goal: <strong>750</strong></span><span data-lang="es">Meta: <strong>750</strong></span></div>
-</div>
-</div>
-
-<!-- STATS -->
-<div class="stats-bar">
-<div class="stats-inner">
-<div class="stat">
-<div class="stat-number">$0</div>
-<div class="stat-sentence"><span data-lang="en">That's how much legal protection Baltimore commercial tenants currently have.</span><span data-lang="es">Así de poca protección legal tienen actualmente los inquilinos comerciales de Baltimore.</span></div>
-</div>
-<div class="stat">
-<div class="stat-number">12%</div>
-<div class="stat-sentence"><a href="https://www.mdchamber.org/2025/09/10/maryland-business-creation-and-survival-challenge/" target="_blank" style="color:rgba(255,255,255,0.88); text-decoration:underline;"><span data-lang="en">The survival rate of small businesses in Maryland, lower than our surrounding states.</span><span data-lang="es">La tasa de supervivencia de las pequeñas empresas en Maryland es más baja que la de los estados vecinos.</span></a></div>
-</div>
-<div class="stat">
-<div class="stat-number">3×</div>
-<div class="stat-sentence"><a href="https://reclaimdemocracy.org/local-business-multiplier-effect/" target="_blank" style="color:rgba(255,255,255,0.88); text-decoration:underline;"><span data-lang="en">Every dollar spent at a local Baltimore business generates 3× more economic impact than a chain store.</span><span data-lang="es">Cada dólar gastado en una pequeña empresa local de Baltimore genera 3 veces más impacto económico que en una cadena.</span></a></div>
-</div>
-
-</div>
-</div>
-
-<div class="content">
-<div style="display:flex; align-items:center; gap:12px; margin-bottom:28px; padding:16px 20px; background:#FFFFFF; border-left:12px solid #E8A838; border:2px solid #1C1C1C; border-left-width:12px; box-shadow:5px 5px 0 #1C1C1C;">
-<div style="font-size:28px;"></div>
-<div style="font-size:16px; color:#3D3D3D; line-height:1.5;"><strong style="color:#1C1C1C;"><span data-lang="en">Every $100 spent locally keeps $48 in Baltimore.</span><span data-lang="es">Cada $100 gastado localmente mantiene $48 en Baltimore.</span></strong> <span data-lang="en">Spend it at a chain? Less than $14 stays here.</span><span data-lang="es">¿Gastarlo en una cadena? Menos de $14 se queda aquí.</span></div>
-</div>
-
-<p class="intro-text">
-<span data-lang="en">Baltimore's small businesses don't just create jobs — <strong>every $100 spent at a local Baltimore business keeps $48 circulating in our local economy.</strong> Independent businesses are the tax base, the community anchors, and the soul of neighborhoods across this city. And right now, they have <strong>almost no legal protection</strong> against a landlord who wants to push them out or charge them unfairly. This absence of basic legal protections for commercial tenants is one reason for the scores of vacant storefronts, and one Baltimore City Council can actually fix.</span>
-<span data-lang="es">Las pequeñas empresas de Baltimore no solo crean empleos: <strong>por cada 100 dólares que se gastan en una empresa local de la ciudad, 48 dólares permanecen circulando en nuestra economía local.</strong> Los negocios independientes constituyen la base impositiva, los pilares de la comunidad y el alma de los barrios de toda la ciudad. Sin embargo, en la actualidad <strong>carecen prácticamente de protección legal</strong> frente a los propietarios que pretenden expulsarlos o cobrarles tarifas injustas. Esta falta de garantías legales básicas para los arrendatarios comerciales es una de las causas de la gran cantidad de locales vacíos, un problema que el Concejo Municipal de Baltimore tiene la capacidad de solucionar.</span>
-</p>
-
-<div class="news">
-<h2><span data-lang="en">In the News</span><span data-lang="es">En las noticias</span></h2>
-
-<div class="publication-cards">
-<div class="publication-card">
-<a class="publication-photo" href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/beat.jpg" alt="" loading="lazy" width="900" height="675"></a>
-<div class="publication-body">
-<div class="publication-kicker"><span data-lang="en">Our Op-Ed</span><span data-lang="es">Nuestro artículo de opinión</span></div>
-<div class="publication-name"><a href="https://baltimorebeat.com/op-ed-bge-rate-hike-pits-small-businesses-and-baltimore-residents-against-a-massive-monopoly/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore Beat</a></div>
-<span data-lang="en"><h4>"BGE cannot be allowed free rein to charge Baltimore residents with impunity when they have been underpaying the city for years and have record profits."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
-<span data-lang="es"><h4>"No se puede permitir que BGE cobre a los residentes de Baltimore con total impunidad cuando lleva años pagándole de menos a la ciudad y tiene ganancias récord."</h4> <br /><p>Baltimore Small Business Coalition</p></span>
-</div>
-</div>
-<div class="publication-card">
-<a class="publication-photo" href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/technically.jpg" alt="" loading="lazy" width="900" height="675"></a>
-<div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span><span data-lang="es"><a href="https://technical.ly/civics/baltimore-small-business-coalition-commercial-tenant-rights/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">Technical.ly</a></span></div>
-<span data-lang="en"><h4>With more town halls on the horizon, the coalition plans to build out its base with volunteers to conduct research, lead marketing and pack City Hall once its proposed legislation hits the floor.</h4> <br /><p>Maria Eberhart</p></span>
-<span data-lang="es"><h4>Con más asambleas públicas en el horizonte, la coalición planea crecer su base con voluntarios que realicen investigación, lideren marketing y abarroten el Palacio Municipal una vez que su legislación propuesta llegue al pleno.</h4> <br /><p>Maria Eberhart</p></span>
-</div>
-</div>
-<div class="publication-card">
-<a class="publication-photo" href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wjz.jpg" alt="" loading="lazy" width="726" height="381"></a>
-<div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span><span data-lang="es"><a href="https://www.cbsnews.com/baltimore/news/small-business-coalition-in-baltimore/" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WJZ (CBS)</a></span></div>
-<span data-lang="en"><h4>"If you wanna be a city that says we wanna bring in small businesses, help build a new city -- if we're dealing with issues like this, it makes it very difficult," Rodriguez said.</h4> <br /><p>Dennis Valera</p></span>
-<span data-lang="es"><h4>“Si quieres ser una ciudad que dice que quiere atraer pequeñas empresas, ayude a construir una nueva ciudad — si estamos lidiando con problemas como este, lo hace muy difícil', dijo Rodríguez.</h4> <br /><p>Dennis Valera</p></span>
-</div>
-</div>
-<div class="publication-card">
-<a class="publication-photo" href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" tabindex="-1" aria-hidden="true"><img src="assets/news/wmar.jpg" alt="" loading="lazy" width="900" height="472" style="object-position: 50% 20%;"></a>
-<div class="publication-body">
-<div class="publication-name"><span data-lang="en"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank" style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span><span data-lang="es"><a href="https://www.wmar2news.com/news/region/baltimore-city/baltimore-small-businesses-join-forces-to-combat-vacant-storefronts-and-push-for-protection" target="_blank"style="color:#3D3D3D; text-decoration:underline;">WMAR (ABC)</a></span></div>
-<span data-lang="en"><h4>"It takes forever to find a space, you finally find one and then starts the bureaucracy," Mobley said. "You finally get open after dealing with all the red tape, and hopefully you have a good landlord because the city of Baltimore has practically no protections in place for commercial tenants."</h4> <br /><p>Taylor Epps</p></span>
-<span data-lang="es"><h4>"Se necesita una eternidad para encontrar un espacio, finalmente se encuentra uno y luego comienza la burocracia", dijo Mobley. "Finalmente se abre después de lidiar con toda la burocracia, y espero que tenga un buen propietario porque la ciudad de Baltimore prácticamente no tiene protecciones para los inquilinos comerciales".</h4> <br /><p>Taylor Epps</p></span>
-</div>
-</div>
-</div>
-
-<div class="problems">
-<h2><span data-lang="en">4 ISSUES WE CAN FIX</span><span data-lang="es">Las Reglas Están en Nuestra Contra</span></h2>
-
-<div class="problem-item">
-<div class="problem-number">1</div>
-<div class="problem-text">
-<strong><span data-lang="en">Almost anything a bad landlord does here is legal</span><span data-lang="es">Casi todo lo que hace un mal arrendador aquí es legal</span></strong>
-<p><span data-lang="en">Landlords <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">refuse lease renewals without cause</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">spike rents overnight</a>, and even <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">change the locks</a> with your property still inside. <span class="hl">All of it is legal here.</span> A lease can stick you with a <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">$15,000 repair bill for a building you don't own</a>. You pour tens of thousands into a space, and <span class="hl">it can be taken from you on a whim.</span></span><span data-lang="es">Los arrendadores <a href="https://www.baltimoresun.com/2026/01/15/dont-know-tavern-to-close-after-problems/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">se niegan a renovar el contrato sin dar razones</a>, <a href="https://www.thebanner.com/culture/food-drink/golden-west-cafe-hampden-move-QJPEDBK57VEHFPCRUTGK6OILVM/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">suben la renta de un día para otro</a>, y hasta <a href="https://www.baltimoresun.com/2026/01/12/chihuahua-brothers-tacos/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cambian las cerraduras</a> con tus cosas todavía adentro. <span class="hl">Todo eso es legal aquí.</span> Un contrato te puede dejar una <a href="https://www.baymgmtgroup.com/blog/gross-lease-vs-net-lease-vs-triple-net-lease/#triple" target="_blank" style="color:#3D3D3D; text-decoration:underline;">cuenta de $15,000 por reparar un edificio que no es tuyo</a>. Metes decenas de miles de dólares en un local y <span class="hl">te lo pueden quitar por capricho.</span></span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">2</div>
-<div class="problem-text">
-<strong><span data-lang="en">Nothing stops an owner from sitting on an empty storefront</span><span data-lang="es">Nada impide que un dueño deje un local vacío por años</span></strong>
-<p><span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. <span class="hl">A storefront that's simply empty doesn't qualify.</span> An owner can keep one dark for years, without so much as a for-lease sign, and pay the ordinary rate. <span class="hl">Every dark window pulls foot traffic off the block</span> and makes it harder for the shop next door.</span><span data-lang="es">El impuesto de Baltimore a propiedades vacías solo alcanza a los edificios que la ciudad ya citó por deterioro. <span class="hl">Un local que simplemente está vacío no califica.</span> Un dueño lo puede tener cerrado por años, sin poner ni un letrero de "se renta", y sigue pagando la tasa normal. <span class="hl">Cada local apagado le quita gente a la cuadra</span> y le hace la vida más difícil al negocio de al lado.</span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">3</div>
-<div class="problem-text">
-<strong><span data-lang="en">The city makes you fight your way in</span><span data-lang="es">La ciudad te hace pelear solo para poder abrir</span></strong>
-<p><span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. <span class="hl">The process can stretch past six months, and rent comes due every one of them.</span> There are offices you can call, but none of them can move your permit. <span class="hl">You get counseling, not a decision.</span></span><span data-lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por oficinas que no se comunican entre sí. <span class="hl">El proceso se puede alargar más de seis meses, y la renta se paga cada uno de esos meses.</span> Sí hay oficinas a las que puedes llamar, pero ninguna puede destrabar tu permiso. <span class="hl">Te dan orientación, no una respuesta.</span></span></p>
-</div>
-</div>
-
-<div class="problem-item">
-<div class="problem-number">4</div>
-<div class="problem-text">
-<strong><span data-lang="en">The money exists. It just doesn't reach us.</span><span data-lang="es">El dinero existe. Simplemente no nos llega.</span></strong>
-<p><span data-lang="en"><span class="hl">Nearly $2 million in state funding goes unspent in Baltimore every year</span>, by the state's own account, and local grant programs go under-applied. The programs exist. <span class="hl">The capacity to reach and distribute to owners doesn't.</span></span><span data-lang="es"><span class="hl">Casi $2 millones en fondos estatales se quedan sin gastar en Baltimore cada año</span>, según el propio estado, y a los programas de subvenciones locales se postula muy poca gente. Los programas existen. <span class="hl">Lo que falta es la capacidad de llegar a los dueños y hacerles llegar el dinero.</span></span></p>
-</div>
-</div>
-</div>
-
-<div class="demands">
-<div style="background:#1C1C1C; margin:0 -40px 28px; padding:28px 40px;">
-<div style="font-family:'Archivo Black', sans-serif; font-size:40px; letter-spacing:0.02em; color:white; line-height:1;"><span data-lang="en">WHAT WE'RE FIGHTING FOR</span><span data-lang="es">Por Qué Estamos Luchando</span></div>
-</div>
-
-<div class="accordion-demands">
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">📋</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">1. SCALING NOTICE &amp; EVICTION PROTECTIONS</span><span data-lang="es">I.AVISO DE ESCALA Y PROTECCIONES CONTRA EL DESALOJO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A flat 90-day notice for any rent increase, lease termination or eviction. Landlords must give tenants official city materials on the eviction process and their rights. Tenants have the first right to purchase the property when it goes for sale.</span><span data-lang="es">Un aviso fijo de 90 días para cualquier aumento de renta, terminación de contrato o desalojo. Los propietarios deben entregar a los inquilinos materiales oficiales de la ciudad sobre el proceso de desalojo y sus derechos. Los inquilinos tienen el primer derecho a comprar la propiedad cuando se ponga en venta.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Landlords have unchecked authority to dramatically increase rent or terminate/not renew leases without notice. This leaves businesses unable to plan ahead or budget, often leading to closures. We want 90-day warning before any rent increase, lease termination, or eviction.</span><span data-lang="es">Los propietarios tienen autoridad ilimitada para aumentar drásticamente la renta o terminar/no renovar contratos sin aviso. Esto deja a los negocios sin capacidad de planificar ni presupuestar, y a menudo lleva al cierre. Queremos un aviso de 90 días antes de cualquier aumento de renta, terminación de contrato o desalojo.</span></strong></p>
-<p><span data-lang="en">No small business should be forced out by an overnight jump in overhead or an unpredictable displacement. We are mirroring this off current Baltimore residential lease protections. What we're asking for:</span><span data-lang="es">Ningún pequeño negocio debería ser expulsado por un salto repentino en sus gastos ni por un desplazamiento impredecible. Estamos reflejando esto en las protecciones residenciales vigentes de Baltimore. Lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A flat 90-day notice for any rent increase, lease termination or eviction</strong> so businesses have real time to plan. Mirrored off current Maryland Rent Increase Notification Law.</span><span data-lang="es"><strong>Un aviso fijo de 90 días para cualquier aumento de renta, terminación de contrato o desalojo</strong> para que los negocios tengan tiempo real de planificar. Basado en la actual Ley de Notificación de Aumento de Renta de Maryland.</span></li>
-<li><span data-lang="en"><strong>Landlords must give tenants official city materials</strong> on the eviction process, their rights, and how to avoid eviction.</span><span data-lang="es"><strong>Los propietarios deben entregar a los inquilinos materiales oficiales de la ciudad</strong> sobre el proceso de desalojo, sus derechos y cómo evitarlo.</span></li>
-<li><span data-lang="en"><strong>Extend Baltimore's residential right-of-first-refusal:</strong> landlords must offer the current tenant a chance to purchase the property and include a fair price and reasonable terms.</span><span data-lang="es"><strong>Extender el derecho de primera opción residencial de Baltimore:</strong> los propietarios deben ofrecer al inquilino actual la oportunidad de comprar la propiedad, con un precio justo y términos razonables.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🛡️</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">2. ANTI-HARASSMENT &amp; LEASE PROTECTIONS</span><span data-lang="es">II. PROTECCIONES CONTRA EL ACOSO Y EN EL CONTRATO DE ARRENDAMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">Scaling fines for harassment. Includes creating unreasonable lease terms, filing nonsense court proceedings, and messing with tenant's utilities (yes, this happens!)</span><span data-lang="es">Multas escalonadas por acoso. Incluye imponer términos de contrato abusivos, presentar demandas sin sentido y manipular los servicios básicos del inquilino (¡sí, esto pasa!)</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Bad-faith landlord tactics are legal in Baltimore. We want scaling penalties up to $50,000.</span><span data-lang="es">Las tácticas de mala fe de los propietarios son legales en Baltimore. Queremos penalidades escalonadas de hasta $50,000.</span></strong></p>
-<p><span data-lang="en">In <a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">New York</a>, this law was proposed and passed in response to landlords shutting off commercial units' heat in winter or burying them in court proceedings in order to make them give up and leave. Both actions are completely legal in Baltimore. We're calling for civil penalties up to $50,000 for such tactics designed to push tenants out. Here's what we're asking for:</span><span data-lang="es">En <a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Nueva York</a>, esta ley se propuso y aprobó en respuesta a propietarios que cortaban la calefacción de locales comerciales en invierno o los enterraban en procedimientos judiciales para obligarlos a rendirse e irse. Ambas acciones son completamente legales en Baltimore. Exigimos penalidades civiles de hasta $50,000 por tácticas diseñadas para expulsar inquilinos. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>Outlaw tactics meant to force a business to leave or waive their rights</strong> under a lease or applicable law.</span><span data-lang="es"><strong>Prohibir las tácticas destinadas a forzar la salida de un negocio o hacerle renunciar a sus derechos</strong> bajo el contrato o la ley aplicable.</span></li>
-<li><span data-lang="en"><strong>Scaling fines by offense:</strong> $10,000 for a first violation, up to $50,000 for repeated.</span><span data-lang="es"><strong>Multas escalonadas por infracción:</strong> $10,000 por la primera violación, hasta $50,000 por reincidencia.</span></li>
-<li><span data-lang="en"><strong>Limits on what landlords can charge upfront</strong> for security deposits, personal guarantees, and letters of credit.</span><span data-lang="es"><strong>Límites a lo que los propietarios pueden cobrar por adelantado</strong> en depósitos de seguridad, garantías personales y cartas de crédito.</span></li>
-<li><span data-lang="en"><strong>Protections shouldn't depend on finding a lawyer.</strong> Small businesses can file a free complaint and have the city investigate and fine violators directly, or take landlords to court themselves, where winning tenants get damages and their legal fees paid by the landlord.</span><span data-lang="es"><strong>Las protecciones no deberían depender de conseguir un abogado.</strong> Los pequeños negocios pueden presentar una queja gratuita y hacer que la ciudad investigue y multe directamente a los infractores, o llevar al propietario a la corte, donde los inquilinos que ganan reciben daños y el propietario paga sus honorarios legales.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🔧</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">3. BASIC MAINTENANCE STANDARDS</span><span data-lang="es">III. NORMAS BÁSICAS DE MANTENIMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A nonwaivable landlord obligation to maintain the property's structure with reasonable requirements to repair in a timely manner.</span><span data-lang="es">Una obligación irrenunciable del propietario de mantener la estructura del inmueble, con requisitos razonables de reparación oportuna.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Landlords can pass all building repair bills to tenants. We want nonwaivable core repair standards and emergency reimbursement rights.</span><span data-lang="es">Los propietarios pueden traspasar todas las facturas de reparación a los inquilinos. Queremos estándares básicos de reparación irrenunciables y derechos de reembolso de emergencia.</span></strong></p>
-<p><span data-lang="en">In Victoria, Australia, a comprehensive repair-duty law was established so small businesses don't inherit a landlord's crumbling infrastructure. In Baltimore, a landlord can legally write a commercial lease that sticks a small business with a $15,000 AC repair bill or a burst water main that shuts them down for weeks with zero financial floor. We're calling for a nonwaivable framework to protect local retail and service storefronts from devastating capital expenses. Here's what we're asking for:</span><span data-lang="es">En Victoria, Australia, se estableció una ley integral de deber de reparación para que los pequeños negocios no hereden la infraestructura deteriorada del propietario. En Baltimore, un propietario puede redactar legalmente un contrato comercial que le imponga a un pequeño negocio una factura de $15,000 por reparación de aire acondicionado o una tubería rota que lo cierre por semanas, sin ningún piso financiero. Exigimos un marco irrenunciable que proteja a los locales minoristas y de servicios de gastos de capital devastadores. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A nonwaivable landlord obligation to maintain the property's structure</strong> (roof and walls), core utilities, and HVAC systems. Landlords are presumed responsible for these systems unless they can document damage caused by tenant misuse or neglect. Any lease clause shifting these costs to the tenant is void and unenforceable.</span><span data-lang="es"><strong>Una obligación irrenunciable del propietario de mantener la estructura del inmueble</strong> (techo y paredes), los servicios básicos y los sistemas de climatización. Se presume la responsabilidad del propietario sobre estos sistemas salvo que pueda documentar daños causados por mal uso o negligencia del inquilino. Cualquier cláusula del contrato que traslade estos costos al inquilino es nula e inaplicable.</span></li>
-<li><span data-lang="en"><strong>An emergency repair pathway allowing tenants to independently fix urgent, operational faults</strong> that threaten their business, with mandatory landlord reimbursement within 14 days.</span><span data-lang="es"><strong>Una vía de reparación de emergencia que permita a los inquilinos resolver por su cuenta fallas urgentes y operativas</strong> que amenacen su negocio, con reembolso obligatorio del propietario dentro de 14 días.</span></li>
-<li><span data-lang="en"><strong>A tenant duty to promptly report damage or malfunction in writing.</strong> Landlords aren't responsible for deterioration a tenant knew about and failed to report, and the presumption above applies only where the landlord had notice and opportunity to act.</span><span data-lang="es"><strong>Un deber del inquilino de reportar por escrito y sin demora cualquier daño o falla.</strong> Los propietarios no responden por deterioros que el inquilino conocía y no reportó, y la presunción anterior aplica solo donde el propietario tuvo aviso y oportunidad de actuar.</span></li>
-<li><span data-lang="en"><strong>Automatic rent suspension, proportional to how much of the space is unusable,</strong> when a storefront is rendered unusable by building damage the tenant didn't cause, alongside options to terminate the lease early or seek compensation for documented losses caused by landlord neglect.</span><span data-lang="es"><strong>Suspensión automática de renta, proporcional a la porción del espacio inutilizable,</strong> cuando un local queda inservible por daños que el inquilino no causó, junto con opciones de terminar el contrato anticipadamente o buscar compensación por pérdidas documentadas causadas por negligencia del propietario.</span></li>
-<li><span data-lang="en"><strong>Enforcement through free city-supported mediation</strong> for landlord-tenant disputes, with the courts as backstop.</span><span data-lang="es"><strong>Aplicación mediante mediación gratuita apoyada por la ciudad</strong> para disputas entre propietario e inquilino, con los tribunales como respaldo.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🧭</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">4. COMMERCIAL BUREAUCRACY ASSISTANCE, FAIR STANDARDS, &amp; LEASE ACCESSIBILITY</span><span data-lang="es">IV. ASISTENCIA EN TRÁMITES COMERCIALES, NORMAS EQUITATIVAS Y ACCESIBILIDAD A LOS CONTRATOS DE ARRENDAMIENTO</span></span>
-<span class="accordion-teaser"><span data-lang="en">A dedicated advocacy office, lease templates, and mandatory translation.</span><span data-lang="es">Una oficina de apoyo dedicada, contratos modelo y traducción obligatoria.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Small businesses have next to no help navigating city red tape. We want a dedicated advocacy office, lease templates, and mandatory translation.</span><span data-lang="es">Los pequeños negocios casi no tienen ayuda para navegar la burocracia municipal. Queremos una oficina de apoyo dedicada, contratos modelo y traducción obligatoria.</span></strong></p>
-<p><span data-lang="en">Starting a business in Baltimore means battling a maze of permits, Health, Fire, and Zoning, with zero guidance. We're calling for a centralized support system to help local entrepreneurs navigate city hall and understand their leases. Here's what we're asking for:</span><span data-lang="es">Abrir un negocio en Baltimore significa enfrentar un laberinto de permisos entre Salud, Bomberos y Zonificación, sin ninguna orientación. Exigimos un sistema centralizado de apoyo que ayude a los emprendedores locales a navegar la alcaldía y entender sus contratos. Esto es lo que pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A one-stop small business portal on the city website</strong> with lease templates, tenant rights guides, available grants, health department requirements, and permitting instructions.</span><span data-lang="es"><strong>Un portal único para pequeños negocios en el sitio web de la ciudad</strong> con contratos modelo, guías de derechos del inquilino, subvenciones disponibles, requisitos del departamento de salud e instrucciones de permisos.</span></li>
-<li><span data-lang="en"><strong>An official city commercial lease template in English,</strong> so every entrepreneur has a clear example of fair leasing terms.</span><span data-lang="es"><strong>Un contrato comercial modelo oficial de la ciudad en inglés,</strong> para que todo emprendedor tenga un ejemplo claro de términos de arrendamiento justos.</span></li>
-<li><span data-lang="en"><strong>Landlords must provide the lease in Spanish</strong> using the city's template, expanding to other languages once they reach 3% of the population, matching the statutory triggers found in the Maryland Language Access Law and Baltimore City Language Access Ordinance.</span><span data-lang="es"><strong>Los propietarios deben proporcionar el contrato en español</strong> usando la plantilla de la ciudad, ampliándose a otros idiomas una vez que alcancen el 3% de la población, conforme a los umbrales legales de la Ley de Acceso Lingüístico de Maryland y la Ordenanza de Acceso Lingüístico de Baltimore.</span></li>
-</ul>
-</div>
-</div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🏚️</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">5. VACANT STOREFRONT ACCOUNTABILITY</span><span data-lang="es">V. RESPONSABILIDAD SOBRE LOCALES COMERCIALES VACÍOS</span></span>
-<span class="accordion-teaser"><span data-lang="en">A tax on landlords with any long term empty storefronts, and a credit to ones with long term tenants.</span><span data-lang="es">Un impuesto a los propietarios con locales vacíos a largo plazo, y un crédito para quienes conservan inquilinos a largo plazo.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Keeping storefronts dark shouldn't be profitable. We want to penalize landlords who hoard space, not good faith landlords who can't find a tenant, and reward landlords who keep local businesses in place.</span><span data-lang="es">Mantener los locales vacíos no debería ser rentable. Queremos penalizar a los propietarios que acaparan espacio, no a los de buena fe que no encuentran inquilino, y premiar a quienes mantienen negocios locales en su lugar.</span></strong></p>
-<p><span data-lang="en"><a href="https://www.cbsnews.com/baltimore/news/baltimore-city-council-approves-tax-hike-vacant-homes/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore City just passed a vacancy tax</a> on abandoned residential properties. We're asking City Council to apply that same logic to commercial storefronts, drawing on models that have worked in San Francisco and Washington DC:</span><span data-lang="es"><a href="https://www.cbsnews.com/baltimore/news/baltimore-city-council-approves-tax-hike-vacant-homes/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Baltimore acaba de aprobar un impuesto de vacancia</a> sobre propiedades residenciales abandonadas. Pedimos al Concejo Municipal que aplique esa misma lógica a los locales comerciales, siguiendo modelos que han funcionado en San Francisco y Washington DC:</span></p>
-<ul>
-<li><span data-lang="en"><strong>A tax on storefronts empty for more than 6 months,</strong> increasing each year they stay that way. Landlords actively marketing their space for lease or sale in good faith get a temporary exemption: proof required (broker listing or commercial platform, records of showings and inquiry responses, renewed annually) and a two-year limit so it can't be gamed. Fake listings, refusal to show or negotiate, or lease terms designed to prevent any realistic transaction don't count as marketing.</span><span data-lang="es"><strong>Un impuesto a los locales vacíos por más de 6 meses,</strong> que aumenta cada año que sigan así. Los propietarios que comercialicen activamente su espacio de buena fe obtienen una exención temporal: se requiere prueba (publicación de corredor o plataforma comercial, registros de visitas y respuestas a consultas, renovada anualmente) y un límite de dos años para que no se abuse. Publicaciones falsas, negarse a mostrar o negociar, o términos diseñados para impedir cualquier transacción realista no cuentan como comercialización.</span></li>
-<li><span data-lang="en"><strong>Every storefront owner files vacancy status annually,</strong> with penalties for not filing, so the city knows what's actually vacant.</span><span data-lang="es"><strong>Cada propietario de local declara anualmente su estado de vacancia,</strong> con penalidades por no presentarla, para que la ciudad sepa qué está realmente vacío.</span></li>
-<li><span data-lang="en"><strong>The clock pauses for properties in probate, title litigation, or guardianship proceedings,</strong> verified by court records, and for documented renovation or redevelopment, verified by permits. Nobody gets taxed on a building they legally can't lease or sell, or one they're actively fixing up.</span><span data-lang="es"><strong>El reloj se detiene para propiedades en sucesión, litigio de título o procedimientos de tutela,</strong> verificados por registros judiciales, y para renovación o reurbanización documentada, verificada por permisos. Nadie paga impuestos por un edificio que legalmente no puede arrendar ni vender, o que está reparando activamente.</span></li>
-<li><span data-lang="en"><strong>Corridors with sustained high vacancy get an extended runway</strong> before the tax applies, designated annually using the annual filing data.</span><span data-lang="es"><strong>Los corredores con alta vacancia sostenida reciben un plazo extendido</strong> antes de que aplique el impuesto, designados anualmente con los datos de las declaraciones.</span></li>
-<li><span data-lang="en"><strong>A one-time hardship deferral of up to 18 months</strong> for owners facing serious illness, death in the family, or incapacity. Individuals only, not LLCs, with documentation. No combination of exemptions and deferrals extends beyond three years total.</span><span data-lang="es"><strong>Un aplazamiento único por dificultad de hasta 18 meses</strong> para propietarios que enfrenten enfermedad grave, fallecimiento familiar o incapacidad. Solo personas físicas, no LLC, con documentación. Ninguna combinación de exenciones y aplazamientos supera los tres años en total.</span></li>
-<li><span data-lang="en"><strong>A tax credit for landlords who keep the same tenant year after year,</strong> growing with each consecutive year up to a cap.</span><span data-lang="es"><strong>Un crédito fiscal para propietarios que conservan al mismo inquilino año tras año,</strong> creciente con cada año consecutivo hasta un tope.</span></li>
-<li><span data-lang="en"><strong>A Baltimore Small Business Assistance Fund,</strong> paid for by vacancy tax revenue, covering buildouts, equipment, and first-year costs. Corridors above the vacancy threshold get first priority: the tax collects from landlords hoarding space where demand is strong and invests it where vacancy is worst.</span><span data-lang="es"><strong>Un Fondo de Asistencia para Pequeños Negocios de Baltimore,</strong> financiado con los ingresos del impuesto de vacancia, que cubra remodelaciones, equipo y costos del primer año. Los corredores por encima del umbral de vacancia tienen prioridad: el impuesto se cobra a los propietarios que acaparan espacio donde la demanda es fuerte y se invierte donde la vacancia es peor.</span></li>
-<li><span data-lang="en"><strong>A public vacant storefront database,</strong> built by expanding the Baltimore Development Corporation's existing system, so residents and policymakers can see where vacancies are concentrated. Annual filings feed this database.</span><span data-lang="es"><strong>Una base de datos pública de locales vacíos,</strong> construida ampliando el sistema existente de la Baltimore Development Corporation, para que residentes y legisladores vean dónde se concentran las vacancias. Las declaraciones anuales alimentan esta base de datos.</span></li>
-</ul>
-</div>
-</div>
-
-</div>
-
-<div style="font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#666; margin:28px 0 16px; display:flex; align-items:center; gap:10px;"><span style="display:block; width:28px; height:2px; background:#D94F3D; flex-shrink:0;"></span><span data-lang="en">Maryland General Assembly</span><span data-lang="es">Asamblea General de Maryland</span></div>
-
-<div class="accordion-item" onclick="toggleAccordion(this)">
-<button class="accordion-header">
-<span class="accordion-icon">🏠</span>
-<span class="accordion-header-text">
-<span class="accordion-title"><span data-lang="en">6. ABSENTEE OWNER ACCOUNTABILITY</span><span data-lang="es">VI. RESPONSABILIDAD DEL PROPIETARIO AUSENTE</span></span>
-<span class="accordion-teaser"><span data-lang="en">Higher property tax rate for the out-of-state landlords not paying Maryland income tax.</span><span data-lang="es">Una tasa de impuesto a la propiedad más alta para propietarios de fuera del estado que no pagan impuesto sobre la renta de Maryland.</span></span>
-</span>
-<span class="accordion-chevron">▼</span>
-</button>
-<div class="accordion-body">
-<p><strong><span data-lang="en">Owners who leave commercial property vacant while living or operating outside Maryland should pay a higher vacancy rate, and Baltimoreans deserve to know who actually owns their Main Streets. We want the City Council to pass a resolution urging Baltimore's state delegation to act in Annapolis.</span><span data-lang="es">Los propietarios que dejan vacía una propiedad comercial mientras viven u operan fuera de Maryland deberían pagar una tasa de vacancia más alta, y los baltimorenses merecen saber quién es realmente dueño de sus calles principales. Queremos que el Concejo Municipal apruebe una resolución instando a la delegación estatal de Baltimore a actuar en Annapolis.</span></strong></p>
-<p><span data-lang="en">We welcome investment that activates properties. This targets those who unfairly profit from them. A landlord who keeps a storefront leased and maintained has nothing to worry about here, no matter where they live. This is for the ones sitting on empty buildings from three states away. We're asking for:</span><span data-lang="es">Damos la bienvenida a la inversión que activa propiedades. Esto apunta a quienes se benefician injustamente de ellas. Un propietario que mantiene su local arrendado y en buen estado no tiene nada que temer aquí, viva donde viva. Esto es para quienes acaparan edificios vacíos desde tres estados de distancia. Pedimos:</span></p>
-<ul>
-<li><span data-lang="en"><strong>An absentee surcharge on the vacancy tax above,</strong> so a vacant storefront held by an out-of-state owner pays more than one held by an owner down the block. Tying the higher rate to vacancy plus absentee ownership, rather than residency alone, is <a href="https://law.justia.com/codes/new-york/2006/new-york-city-administrative-code-new/adc011-238_11-238.html" target="_blank" style="color:#3D3D3D; text-decoration:underline;">the approach that has held up legally in other jurisdictions</a>.</span><span data-lang="es"><strong>Un recargo por ausentismo sobre el impuesto de vacancia anterior,</strong> para que un local vacío en manos de un dueño de fuera del estado pague más que uno de un dueño de la misma cuadra. Vincular la tasa más alta a la vacancia más la propiedad ausente, y no solo a la residencia, es <a href="https://law.justia.com/codes/new-york/2006/new-york-city-administrative-code-new/adc011-238_11-238.html" target="_blank" style="color:#3D3D3D; text-decoration:underline;">el enfoque que se ha sostenido legalmente en otras jurisdicciones</a>.</span></li>
-<li><span data-lang="en"><strong>Look-through rules so the surcharge applies to the real people</strong> behind an LLC or trust, identified through the annual vacancy filings, and can't be dodged by spending $100 on a Maryland shell company.</span><span data-lang="es"><strong>Reglas de transparencia para que el recargo aplique a las personas reales</strong> detrás de una LLC o fideicomiso, identificadas mediante las declaraciones anuales de vacancia, y no se evada gastando $100 en una empresa fantasma de Maryland.</span></li>
-<li><span data-lang="en"><strong>A dedicated share of surcharge revenue for audits and enforcement,</strong> with the remainder flowing to the Small Business Assistance Fund. Cities that skipped the enforcement step collected a fraction of what they projected.</span><span data-lang="es"><strong>Una parte dedicada de los ingresos del recargo para auditorías y fiscalización,</strong> con el resto destinado al Fondo de Asistencia para Pequeños Negocios. Las ciudades que se saltaron el paso de fiscalización recaudaron una fracción de lo proyectado.</span></li>
-</ul>
-<div style="margin-top:16px; padding:16px 20px; border:2px solid #D94F3D; font-size:13px; line-height:1.6;">
-<span data-lang="en"><strong style="color:#D94F3D;">Why this one goes through Annapolis:</strong> Maryland's constitution requires uniform property tax rates, and only the General Assembly can create new subclasses. That's why Baltimore's delegates fought from 2010 to 2023 just to win the authority to tax cited vacants at a higher rate, and why the city could act on Section V the moment that law passed in 2024. A surcharge based on who owns the building follows the same path. So we're asking the Council to formally call on Baltimore's state delegation to introduce it.</span><span data-lang="es"><strong style="color:#D94F3D;">Por qué esto pasa por Annapolis:</strong> la constitución de Maryland exige tasas uniformes de impuesto a la propiedad, y solo la Asamblea General puede crear nuevas subclases. Por eso los delegados de Baltimore lucharon de 2010 a 2023 solo para obtener la autoridad de gravar los vacantes citados a una tasa mayor, y por eso la ciudad pudo actuar sobre la Sección V en cuanto esa ley pasó en 2024. Un recargo basado en quién es dueño del edificio sigue el mismo camino. Por eso pedimos al Concejo que llame formalmente a la delegación estatal de Baltimore a presentarlo.</span></div>
-</div>
-</div>
-
-
-<div class="precedent">
-<h2><span data-lang="en">Let’s make Baltimore a leader in small business protections.</span><span data-lang="es">Hagamos de Baltimore un líder en la protección de las pequeñas empresas.</span></h2>
-
-<div class="city-cards">
-<div class="city-card">
-<div class="city-name">🗽 <span data-lang="en">New York City</span><span data-lang="es">Ciudad de Nueva York</span></div>
-<p><span data-lang="en"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Commercial Tenant Anti-Harassment Law</a> bans bad-faith tactics with civil penalties up to <strong>$50,000</strong>, plus free legal aid through the Dept. of Small Business Services.</span>
-<span data-lang="es"><a href="https://www.anhd.org/press-release/commercial-tenants-have-new-protection-against-landlord-harassment/" target="_blank" style="color:#3D3D3D; text-decoration:underline;">La ley contra el acoso a inquilinos comerciales </a> prohíbe las tácticas de mala fe, estableciendo sanciones civiles de hasta <strong>50.000 dólares</strong>, además de ofrecer asistencia legal gratuita a través del Departamento de Servicios para Pequeñas Empresas (Department of Small Business Services).</span></p>
-</div>
-<div class="city-card">
-<div class="city-name">🌉 San Francisco</div>
-<p><span data-lang="en"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Enacted an annual tax on owners of commercial spaces that have been vacant for more than six months of a tax year.</a></span>
-<span data-lang="es"><a href="https://www.spur.org/voter-guide/2020-03/sf-prop-d-vacancy-tax" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Se estableció un impuesto anual para los propietarios de espacios comerciales que hayan permanecido desocupados durante más de seis meses de un año fiscal.</a></span></p>
-</div>
-<div class="city-card">
-<div class="city-name">🌳 Oakland, CA</div>
-<p><span data-lang="en"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">Voters passed a vacant property tax in 2018 by a <strong>70% majority</strong></a> — up to $6,000 a year per parcel, including vacant ground-floor storefronts. It now raises roughly <strong>$6 million a year</strong>.</span>
-<span data-lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a> — de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Actualmente, este impuesto recauda aproximadamente <strong>6 millones de dólares al año</strong>.</span></p>
-</div>
-</div>
-<div class="mamdani-note">
-<span data-lang="en"><strong>Cities are finding new ways to make absentee property owners pay their fair share.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">New York City Mayor Zohran Mamdani just enacted a pied-à-terre tax on luxury second homes owned by non-residents — backed by <strong>93% of New Yorkers</strong> and projected to raise <strong>$500 million a year</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">San Francisco's vacant storefront tax has already collected $5 million</a> — and vacancy rates are dropping. The principle is the same one we're applying here: if you profit from a city without living in it or investing in its community, you owe more back. Baltimore can apply that same logic to absentee commercial landlords letting our storefronts rot.</span>
-<span data-lang="es"><strong>Las ciudades están encontrando nuevas formas de asegurar que los propietarios ausentes paguen lo que les corresponde.</strong> <a href="https://www.nyc.gov/mayors-office/news/2026/04/mayor-mamdani--governor-hochul-announce-state-s-first-pied-a-ter" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El alcalde de la ciudad de Nueva York, Zohran Mamdani, acaba de implementar un impuesto a las segundas residencias de lujo propiedad de no residentes; una medida respaldada por el <strong>93 % de los neoyorquinos</strong> y con la que se prevé recaudar <strong>500 millones de dólares al año</strong>.</a> <a href="https://abc7news.com/amp/post/remember-vacant-storefront-tax-san-francisco-heres-how-going/16588700/" target="_blank" style="color:#1C1C1C; text-decoration:underline;">El impuesto de San Francisco a los locales comerciales vacíos ya ha recaudado 5 millones de dólares.</a> — y las tasas de desocupación están disminuyendo. El principio es el mismo que aplicamos aquí: si obtienes beneficios de una ciudad sin vivir en ella ni invertir en su comunidad, debes retribuir más. Baltimore puede aplicar esa misma lógica a los propietarios comerciales ausentes que dejan que nuestros negocios se deterioren.</span>
-</div>
-</div>
-
-<!-- ENERGY COSTS WIDGET -->
-<div class="energy-costs">
-<h2><span data-lang="en">What BGE Bills Businesses for Electricity</span><span data-lang="es">Lo que BGE cobra a los negocios por la electricidad</span></h2>
-<iframe id="bge-widget" src="https://bge-report.districtdata.co/?embed=true" title="BGE Electricity Revenue vs Consumption" loading="lazy"></iframe>
-</div>
-
-<div class="supporters">
-<h2><span data-lang="en">Who We Are</span><span data-lang="es">Negocios que Apoyan Esta Causa</span></h2>
-<p class="supporters-sub"><span data-lang="en">We're Baltimore small business owners and neighbors fighting for the businesses that give this city its character. We're advocating for City Council to pass a Baltimore Small Business Bill of Rights.
-We’re asking you to join us - or at least learn more.
-</span><span data-lang="es">Estos pequeños negocios de Baltimore respaldan la Small Business Bill of Rights. ¿Está tu negocio incluido? Contáctanos para añadir tu logo aquí.</span></p>
-<div class="logo-carousel">
-<div class="logo-track">
-<div class="logo-slot"><img src="assets/businesses/mobtown.png" alt="Mobtown Vintage & Thrift"></div>
-<div class="logo-slot"><img src="assets/businesses/wight%20tea.png" alt="Wight Tea Co"></div>
-<div class="logo-slot"><img src="assets/businesses/wishbone.png" alt="Wishbone"></div>
-<div class="logo-slot"><img src="assets/businesses/BLWC.png" alt="Best Level Wellness Center"></div>
-<div class="logo-slot"><img src="assets/businesses/affogatto.png" alt="Affogatto Cafe + Cats"></div>
-<div class="logo-slot"><img src="assets/businesses/CWB.png" alt="Community Wealth Builders"></div>
-<div class="logo-slot"><img src="assets/businesses/Chopped%20Broadway.png" alt="Chopped Broadway"></div>
-<div class="logo-slot"><img src="assets/businesses/The%20Artist%20Exchange.png" alt="The Artist Exchange"></div>
-<div class="logo-slot"><img src="assets/businesses/Tom%20Cats.png" alt="Tom Cats"></div>
-<div class="logo-slot"><img src="assets/businesses/Sacre%20Sucre.png" alt="Sacré Sucré"></div>
-<div class="logo-slot"><img src="assets/businesses/nevermore.png" alt="The Nevermore Haunt"></div>
-<div class="logo-slot"><img src="assets/businesses/meet%20haus.png" alt="Meet Haus"></div>
-<div class="logo-slot"><img src="assets/businesses/giacomo.png" alt="Giacomo"></div>
-<div class="logo-slot"><img src="assets/businesses/sweet%20king.png" alt="Sweet King"></div>
-<div class="logo-slot"><img src="assets/businesses/thrive.png" alt="The Thrive Sanctuary"></div>
-<div class="logo-slot"><img src="assets/businesses/city%20rat.png" alt="City Rat Records"></div>
-<div class="logo-slot"><img src="assets/businesses/kelly%20casey.png" alt="Kelly Casey Co"></div>
-<div class="logo-slot"><img src="assets/businesses/opportunity.png" alt="Opportunity"></div>
-<div class="logo-slot"><img src="assets/businesses/canton%20games.png" alt="Canton Games"></div>
-<div class="logo-slot"><img src="assets/businesses/everything%20nice.png" alt="Everything Nice"></div>
-<div class="logo-slot"><img src="assets/businesses/Stoop%20Shop.png" alt="Stoop Shop"></div>
-<div class="logo-slot"><img src="assets/businesses/dandelions.png" alt="Dandelions Flower Stand"></div>
-<div class="logo-slot"><img src="assets/businesses/soul%20smoked.png" alt="Soul Smoked"></div>
-<div class="logo-slot"><img src="assets/businesses/neat%20freak.png" alt="Neat Freak"></div>
-<div class="logo-slot"><img src="assets/businesses/mount%20royal%20soaps.png" alt="Mount Royal Soaps"></div>
-<div class="logo-slot"><img src="assets/businesses/charm%20city%20books.png" alt="Charm City Books"></div>
-<div class="logo-slot"><img src="assets/businesses/love%20story.png" alt="Love Story Mobile Winery"></div>
-<div class="logo-slot"><img src="assets/businesses/le%20mondo.png" alt="Le Mondo"></div>
-<div class="logo-slot"><img src="assets/businesses/harp%20vision.png" alt="Harp Vision"></div>
-<div class="logo-slot"><img src="assets/businesses/beyond%20video.png" alt="Beyond Video"></div>
-<div class="logo-slot"><img src="assets/businesses/greedy%20reads.png" alt="Greedy Reads"></div>
-<div class="logo-slot"><img src="assets/businesses/lez%20black%20gurls.png" alt="Lez Black Gurls"></div>
-<div class="logo-slot"><img src="assets/businesses/dreamers.png" alt="Dreamers & Make-Believers"></div>
-<div class="logo-slot"><img src="assets/businesses/babys%20on%20fire%20workers%20united.png" alt="Baby's On Fire Workers United"></div>
-<div class="logo-slot"><img src="assets/businesses/Baltimore%20coffee%20collective.png" alt="Baltimore Coffee Collective"></div>
-<div class="logo-slot"><img src="assets/businesses/crosshook.png" alt="Crosshook Creative"></div>
-<div class="logo-slot"><img src="assets/businesses/oleum.png" alt="Oleum"></div>
-<div class="logo-slot"><img src="assets/businesses/mishmish.png" alt="Mishmish"></div>
-<div class="logo-slot"><img src="assets/businesses/rowhome%20vintage.png" alt="Rowhome Vintage"></div>
-<div class="logo-slot"><img src="assets/businesses/pillion%20tea.png" alt="Pillion Tea"></div>
-<div class="logo-slot"><img src="assets/businesses/no%20land%20beyond.png" alt="No Land Beyond"></div>
-<div class="logo-slot"><img src="assets/businesses/the%20glamour%20barn.png" alt="The Glamour Barn"></div>
-<div class="logo-slot"><img src="assets/businesses/dear%20globe.png" alt="Dear Globe Coffee Roasters"></div>
-<div class="logo-slot"><img src="assets/businesses/high%20grounds%20cafe.png" alt="High Grounds Cafe!"></div>
-<div class="logo-slot"><img src="assets/businesses/crafted.png" alt="Crafted Hair Studio"></div>
-<div class="logo-slot"><img src="assets/businesses/fringe.png" alt="Fringe Baltimore"></div>
-<div class="logo-slot"><img src="assets/businesses/atomic.png" alt="Atomic Books"></div>
-<div class="logo-slot"><img src="assets/businesses/boe.png" alt="brows over everything"></div>
-<div class="logo-slot"><img src="assets/businesses/charmington.png" alt="Charmington Holistics"></div>
-<div class="logo-slot"><img src="assets/businesses/transformative.png" alt="Baltimore Transformative Learning Collective"></div>
-<div class="logo-slot"><img src="assets/businesses/challenge.png" alt="Challenge 2 Change"></div>
-<div class="logo-slot"><img src="assets/businesses/mmc.png" alt="MMC Event Space"></div>
-<div class="logo-slot"><img src="assets/businesses/impacthub.png" alt="Impact Hub Baltimore"></div>
-<div class="logo-slot"><img src="assets/businesses/stitch.png" alt="Local Stitch"></div>
-<div class="logo-slot"><img src="assets/businesses/sam.png" alt="New Vintage By Sam"></div>
-<div class="logo-slot"><img src="assets/businesses/district-data.png" alt="District Data"></div>
-
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mobtown.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/wight%20tea.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/wishbone.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/BLWC.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/affogatto.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/CWB.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Chopped%20Broadway.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/The%20Artist%20Exchange.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Tom%20Cats.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Sacre%20Sucre.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/nevermore.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/meet%20haus.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/giacomo.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sweet%20king.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/thrive.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/city%20rat.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/kelly%20casey.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/opportunity.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/canton%20games.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/everything%20nice.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Stoop%20Shop.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dandelions.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/soul%20smoked.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/neat%20freak.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mount%20royal%20soaps.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/charm%20city%20books.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/love%20story.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/le%20mondo.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/harp%20vision.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/beyond%20video.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/greedy%20reads.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/lez%20black%20gurls.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dreamers.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/babys%20on%20fire%20workers%20united.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/Baltimore%20coffee%20collective.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/crosshook.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/oleum.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mishmish.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/rowhome%20vintage.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/pillion%20tea.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/no%20land%20beyond.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/the%20glamour%20barn.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/dear%20globe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/high%20grounds%20cafe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/crafted.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/fringe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/atomic.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/boe.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/charmington.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/transformative.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/challenge.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/mmc.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/impacthub.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/stitch.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/sam.png" alt=""></div>
-<div class="logo-slot" aria-hidden="true"><img src="assets/businesses/district-data.png" alt=""></div>
-</div>
-</div>
-<div class="add-logo-note">
-<strong><span data-lang="en">Own a Baltimore small business?</span><span data-lang="es">¿Tienes un pequeño negocio en Baltimore?</span></strong> <span data-lang="en">Fill out this quick form and we'll reach out to get your logo on this page.</span><span data-lang="es">Llena este breve formulario y nos comunicaremos para incluir tu logo en esta página.</span>
-<div style="margin-top:16px;">
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;" style="display:block; background:#D94F3D; color:#FFFFFF; border:2px solid #FFFFFF; padding:14px 24px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:22px; letter-spacing:0.06em; text-align:center; text-decoration:none;"><span data-lang="en">Add My Business</span><span data-lang="es">Añade Mi Negocio</span></a>
-</div>
-</div>
-</div>
-
-<div class="petition-form" id="petition-form-section">
-<h2><span data-lang="en">Send Your Letter</span><span data-lang="es">Envía tu Carta</span></h2>
-<p class="form-sub"><span data-lang="en">Sending a letter tells your Baltimore City Council member that real constituents, across every district, are demanding change. Your letter goes straight to your own councilmember. The more letters they get, the harder this is to ignore.</span><span data-lang="es">Enviar una carta le dice a tu concejal de Baltimore que ciudadanos reales, en todos los distritos, exigen un cambio. Tu carta llega directamente a tu propio concejal. Cuantas más cartas reciban, más difícil será ignorarlo.</span></p>
-<p class="form-note-es" data-lang="es">El formulario de la carta está en inglés. Solo necesitas llenar tu nombre, correo electrónico y dirección.</p>
-
-<!-- ACTION NETWORK LETTER. Only one Action Network embed can load per page,
-so this one form is moved into the side drawer when the floating button is used. -->
-<div id="an-home">
-<div id="an-embed">
-<link href='https://actionnetwork.org/css/style-embed-v3.css' rel='stylesheet' type='text/css' />
-<script src='https://actionnetwork.org/widgets/v5/letter/protect-bmore-small-biz?format=js&source=widget'></script>
-<div id='can-letter-area-protect-bmore-small-biz' style='width: 100%'><!-- this div is the target for our HTML insertion --></div>
-<p class="an-fallback"><span data-lang="en">Form not loading or no send button? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send your letter on Action Network</a>.</span><span data-lang="es">¿El formulario no carga? <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Envía tu carta en Action Network</a>.</span></p>
-</div>
-</div>
-
-<div class="success-msg" id="success-msg">
-<h3><span data-lang="en">Thank You, Baltimore.</span><span data-lang="es">Gracias, Baltimore.</span></h3>
-<p><span data-lang="en">Your letter is on its way to your councilmember. Every letter brings us closer to real change for small businesses across this city. Help spread the word.</span><span data-lang="es">Tu carta va en camino a tu concejal. Cada carta nos acerca más a un cambio real para los pequeños negocios de esta ciudad. Ayuda a correr la voz.</span></p>
-<div style="margin:20px 0;">
-<a href="#" onclick="openInvolveDrawer(); return false;" style="display:inline-block; background:#FAB829; color:#1C1C1C; border:2px solid #FFFFFF; padding:14px 32px; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:20px; letter-spacing:0.06em; text-decoration:none;"><span data-lang="en">🤝 Want to do more? Join the Coalition</span><span data-lang="es">🤝 ¿Quieres hacer más? Únete a la Coalición</span></a>
-</div>
-<div class="share-btns">
-<a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights.%20I%20just%20wrote%20my%20councilmember%20%E2%80%94%20join%20me.%20https%3A%2F%2Fwww.bmoresmallbusinessrights.com" target="_blank">X / Twitter</a>
-<a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.bmoresmallbusinessrights.com" target="_blank">Facebook</a>
-<a class="share-btn bluesky" href="https://bsky.app/intent/compose?text=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights.%20I%20just%20wrote%20my%20councilmember%20%E2%80%94%20join%20me.%20https%3A%2F%2Fwww.bmoresmallbusinessrights.com" target="_blank">Bluesky</a>
-<a class="share-btn reddit" href="https://reddit.com/submit?url=https%3A%2F%2Fwww.bmoresmallbusinessrights.com&title=Baltimore%20needs%20a%20Small%20Business%20Bill%20of%20Rights" target="_blank">Reddit</a>
-<button class="share-btn copy" onclick="copyLink()">Copy Link</button>
-</div>
-</div>
-</div>
-
-</div>
-
-
+</main>
 
 <footer>
-<div class="footer-logo">
-<img src="assets/BSBC-favicon.png" alt="logo">
-<span style="font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500; color:#666; letter-spacing:0.02em;">An initiative of the B'More Small Business Coalition</span>
-</div>
-<span style="color:#C8DDE8;">|</span>
-<a href="/resources" style="color:#1C1C1C; font-weight:600;"><span data-lang="en">Small business resources</span><span data-lang="es">Recursos para pequeños negocios</span></a>
-<span style="color:#C8DDE8;">|</span>
-<a href="https://instagram.com/bmoresmallbizrights" target="_blank" style="color:#D94F3D; font-weight:600; text-decoration:none;">📷: @bmoresmallbizrights</a>
+<span><span data-lang="en">An initiative of the B'More Small Business Coalition</span><span data-lang="es">Una iniciativa de la B'More Small Business Coalition</span></span>
+<span style="color:#7fa9bf;">|</span>
+<a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener">@bmoresmallbizrights</a>
 </footer>
 
 <script>
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-sitgFUVn7AEjZSfjAuqkynbj4SQt5uvbbOAMK7D8rGQAhAwjyMKgqd3jvJgC3_Sh/exec';
-const GOAL = 750;
-const AN_WIDGET_ID = 'can-letter-area-protect-bmore-small-biz';
-
-async function fetchCount() {
-try {
-const res = await fetch(SCRIPT_URL);
-const data = await res.json();
-animateCount(Math.max(0, data.count || 0));
-} catch (err) { /* leave the last number on screen */ }
-}
-
-function animateCount(target) {
-const el = document.getElementById('sig-count');
-const fill = document.getElementById('progress-fill');
-const startTime = performance.now();
-function update(now) {
-const progress = Math.min((now - startTime) / 1400, 1);
-const eased = 1 - Math.pow(1 - progress, 3);
-const current = Math.floor(eased * target);
-el.textContent = current.toLocaleString();
-fill.style.width = Math.min((current / GOAL) * 100, 100) + '%';
-if (progress < 1) requestAnimationFrame(update);
-}
-requestAnimationFrame(update);
-}
-
-/* ── ACTION NETWORK LETTER → COUNTER ──
-No API access, so when someone sends the letter through this site,
-we log one row to the Google Sheet. The Apps Script returns 639 + those rows. */
-var letterLogged = false;
-function onLetterSent() {
-if (letterLogged) return;
-letterLogged = true;
-try {
-fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-body: JSON.stringify({ type: 'an_letter', page: location.href }) });
-} catch (err) {}
-// bump the number right away so the person sees their letter count
-var el = document.getElementById('sig-count');
-var n = parseInt((el.textContent || '0').replace(/,/g, ''), 10);
-if (!isNaN(n)) animateCount(n + 1);
-document.getElementById('success-msg').style.display = 'block';
-setTimeout(fetchCount, 4000);
-}
-
-// Action Network fires these jQuery events on a successful submit.
-// Its widget loads jQuery itself, so wait for it before listening.
-(function waitForJQuery(tries) {
-if (window.jQuery) {
-jQuery(document).on('can_embed_submitted ' + AN_WIDGET_ID + '_submitted', onLetterSent);
-} else if (tries < 200) {
-setTimeout(function () { waitForJQuery(tries + 1); }, 250);
-}
-})(0);
-
-// Backup: if the event is missed, watch for Action Network's thank-you screen.
-window.addEventListener('load', function () {
-var target = document.getElementById(AN_WIDGET_ID);
-if (!target || !window.MutationObserver) return;
-new MutationObserver(function () {
-if (target.querySelector('#can_thank_you, .can_thank_you')) onLetterSent();
-}).observe(target, { childList: true, subtree: true });
-});
-
-/* ── TIDY THE ACTION NETWORK FORM ──
-AN lays its form out in two columns and repeats the title. Our drawer and
-section are narrow and already have a heading, so stack it and drop the repeats. */
-function tidyActionNetworkForm() {
-var root = document.getElementById(AN_WIDGET_ID);
-if (!root) return;
-root.querySelectorAll('div, fieldset, ul, li').forEach(function (el) {
-var cs = getComputedStyle(el);
-if (cs.float !== 'none') { el.style.setProperty('float', 'none', 'important'); el.style.setProperty('width', '100%', 'important'); }
-if (cs.display === 'table-cell') { el.style.setProperty('display', 'block', 'important'); el.style.setProperty('width', '100%', 'important'); }
-});
-root.querySelectorAll('h1, h2, h3, h4').forEach(function (h) {
-var t = h.textContent.trim().toLowerCase();
-if (t === 'take action' || t.indexOf('tell baltimore city council') === 0) h.classList.add('an-hide');
-});
-}
-(function waitForTidy(tries) {
-if (window.jQuery) jQuery(document).on('can_embed_loaded', function () { setTimeout(tidyActionNetworkForm, 50); });
-else if (tries < 200) setTimeout(function () { waitForTidy(tries + 1); }, 250);
-})(0);
-window.addEventListener('load', function () {
-var root = document.getElementById(AN_WIDGET_ID);
-if (!root || !window.MutationObserver) return;
-var pending = false;
-new MutationObserver(function () {
-if (pending) return; pending = true;
-setTimeout(function () { pending = false; tidyActionNetworkForm(); }, 100);
-}).observe(root, { childList: true, subtree: true });
-tidyActionNetworkForm();
-});
-
-/* ── MOVE THE ONE LETTER FORM BETWEEN THE PAGE AND THE DRAWER ── */
-function moveEmbedTo(slotId) {
-var embed = document.getElementById('an-embed');
-var slot = document.getElementById(slotId);
-if (embed && slot && embed.parentNode !== slot) slot.appendChild(embed);
-}
-
-function openDrawer() {
-moveEmbedTo('drawer-an-slot');
-document.getElementById('sign-drawer').classList.add('open');
-document.getElementById('drawer-overlay').classList.add('open');
-document.body.style.overflow = 'hidden';
-}
-function closeDrawer() {
-document.getElementById('sign-drawer').classList.remove('open');
-document.getElementById('drawer-overlay').classList.remove('open');
-document.body.style.overflow = '';
-setTimeout(function () { moveEmbedTo('an-home'); }, 360);
-}
-
-function copyLink() {
-navigator.clipboard.writeText(window.location.href).then(() => {
-document.querySelectorAll('.share-btn.copy, .drawer-share .cp').forEach(function (btn) {
-btn.textContent = 'Copied!';
-setTimeout(() => btn.textContent = 'Copy Link', 2000);
-});
-});
-}
-
-function toggleAccordion(item) {
-item.classList.toggle('open');
-}
-
-function openBizDrawer() {
-var f = document.getElementById('biz-iframe');
-if (!f.src) f.src = f.getAttribute('data-src');
-document.getElementById('biz-drawer').classList.add('open');
-document.getElementById('biz-overlay').classList.add('open');
-document.body.style.overflow = 'hidden';
-}
-function closeBizDrawer() {
-document.getElementById('biz-drawer').classList.remove('open');
-document.getElementById('biz-overlay').classList.remove('open');
-document.body.style.overflow = '';
-}
-
-function openInvolveDrawer() {
-document.getElementById('involve-drawer').classList.add('open');
-document.getElementById('involve-overlay').classList.add('open');
-document.body.style.overflow = 'hidden';
-}
-function closeInvolveDrawer() {
-document.getElementById('involve-drawer').classList.remove('open');
-document.getElementById('involve-overlay').classList.remove('open');
-document.body.style.overflow = '';
-}
-
-window.addEventListener('load', fetchCount);
-setInterval(fetchCount, 60000);
-
 function setLang(lang) {
 try { localStorage.setItem('bsbc-lang', lang); } catch (err) {}
-if (lang === 'es') {
-document.body.classList.add('es');
-document.getElementById('btn-es').classList.add('active');
-document.getElementById('btn-en').classList.remove('active');
-} else {
-document.body.classList.remove('es');
-document.getElementById('btn-en').classList.add('active');
-document.getElementById('btn-es').classList.remove('active');
-}
-var widget = document.getElementById('bge-widget');
-var widgetUrl = new URL(widget.src);
-widgetUrl.searchParams.set('lang', lang);
-widget.src = widgetUrl.toString();
+document.body.classList.toggle('es', lang === 'es');
+document.documentElement.lang = lang;
+document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+document.getElementById('btn-en').classList.toggle('active', lang !== 'es');
 }
 (function () {
 var saved = null;
 try { saved = localStorage.getItem('bsbc-lang'); } catch (err) {}
-if (saved === 'es') setLang('es');
+if (saved === 'es' || (!saved && (navigator.language || '').toLowerCase().indexOf('es') === 0)) setLang('es');
 })();
-</script>
-
-
-<!-- INVOLVE DRAWER -->
-<div class="drawer-overlay" id="involve-overlay" onclick="closeInvolveDrawer()"></div>
-<div class="involve-drawer" id="involve-drawer">
-<div class="involve-drawer-header">
-<h3>🤝 Get Involved</h3>
-<button class="involve-drawer-close" onclick="closeInvolveDrawer()">✕</button>
-</div>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform?embedded=true" loading="lazy">Loading…</iframe>
-</div>
-
-<!-- ADD MY BUSINESS DRAWER (Google Form) -->
-<div class="drawer-overlay" id="biz-overlay" onclick="closeBizDrawer()"></div>
-<div class="involve-drawer" id="biz-drawer">
-<div class="involve-drawer-header">
-<h3><span data-lang="en">🏪 Add My Business</span><span data-lang="es">🏪 Añade Mi Negocio</span></h3>
-<button class="involve-drawer-close" onclick="closeBizDrawer()">✕</button>
-</div>
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:12px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
-<iframe id="biz-iframe" data-src="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform?embedded=true" title="Add My Business form">Loading…</iframe>
-</div>
-
-<!-- SIGN FAB -->
-<div class="action-bar">
-<button class="action-bar-btn primary" onclick="openDrawer()"><span data-lang="en">✊ Send a Letter</span><span data-lang="es">✊ Enviar Carta</span></button>
-<button class="action-bar-btn secondary" onclick="openInvolveDrawer()"><span data-lang="en">🤝 Get Involved</span><span data-lang="es">🤝 Participar</span></button>
-</div>
-
-<!-- SIGN DRAWER -->
-<div class="drawer-overlay" id="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="sign-drawer" id="sign-drawer">
-<button class="drawer-close" onclick="closeDrawer()">✕</button>
-<h3><span data-lang="en">Write Your Councilmember</span><span data-lang="es">Escríbele a tu Concejal</span></h3>
-<p class="form-sub-small"><span data-lang="en">Your letter goes straight to your own Baltimore City Council member.</span><span data-lang="es">Tu carta llega directamente a tu concejal de Baltimore. El formulario está en inglés.</span></p>
-<div id="drawer-an-slot"></div>
-</div>
-<div class="gfm-overlay" id="gfm-overlay" onclick="closeGfm(event)">
-<div class="gfm-modal">
-<button class="gfm-close" onclick="closeGfm(event, true)" aria-label="Close">✕</button>
-<h3><span data-lang="en">Keep This Campaign Running</span><span data-lang="es">Mantén Viva Esta Campaña</span></h3>
-<p><span data-lang="en">We're a volunteer coalition of Baltimore small business owners and neighbors. Every dollar goes to organizing, printing, and getting owners in the room at City Hall.</span><span data-lang="es">Somos una coalición voluntaria de dueños de pequeños negocios y vecinos de Baltimore. Cada dólar se destina a organizar, imprimir y llevar a los dueños a la alcaldía.</span></p>
-<a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" class="gfm-btn"><span data-lang="en">Chip In on GoFundMe</span><span data-lang="es">Contribuir en GoFundMe</span></a>
-<button class="gfm-skip" onclick="closeGfm(event, true)"><span data-lang="en">Maybe later, take me to the letter</span><span data-lang="es">Quizás después, llévame a la carta</span></button>
-</div>
-</div>
-
-<style>
-.gfm-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2000; align-items:center; justify-content:center; padding:20px; }
-.gfm-overlay.open { display:flex; }
-.gfm-modal { background:#FFFFFF; border:3px solid #1C1C1C; box-shadow:10px 10px 0 #D94F3D; max-width:420px; width:100%; padding:34px 30px 26px; position:relative; text-align:center; }
-.gfm-close { position:absolute; top:10px; right:12px; background:none; border:none; font-size:20px; color:#666; cursor:pointer; padding:6px; line-height:1; }
-.gfm-modal h3 { font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:38px; line-height:.95; color:#1C1C1C; margin-bottom:12px; }
-.gfm-modal p { font-family:'Lexend',sans-serif; font-weight:300; font-size:14px; color:#3D3D3D; line-height:1.6; margin-bottom:20px; }
-.gfm-btn { display:block; background:#FAB829; color:#1C1C1C; border:2px solid #1C1C1C; box-shadow:5px 5px 0 #1C1C1C; font-family:'Barlow Condensed',sans-serif; font-weight:700; text-transform:uppercase; font-size:24px; letter-spacing:.02em; padding:15px; text-decoration:none; transition:transform .1s ease, box-shadow .1s ease; }
-.gfm-btn:hover { background:#e8a820; transform:translate(-1px,-1px); box-shadow:6px 6px 0 #1C1C1C; }
-.gfm-skip { background:none; border:none; color:#666; font-family:'Lexend',sans-serif; font-weight:300; font-size:13px; text-decoration:underline; cursor:pointer; margin-top:16px; }
-</style>
-
-<script>
-var gfmArmed = false;
-function closeGfm(e, force) {
-if (!force && e.target.id !== 'gfm-overlay') return;
-document.getElementById('gfm-overlay').classList.remove('open');
-document.body.style.overflow = '';
-}
-function showGfm() {
-if (!gfmArmed) return;
-if (sessionStorage.getItem('gfmSeen')) return;
-sessionStorage.setItem('gfmSeen', '1');
-document.getElementById('gfm-overlay').classList.add('open');
-document.body.style.overflow = 'hidden';
-}
-document.addEventListener('mousemove', function() {
-setTimeout(function() { gfmArmed = true; }, 5000);
-}, { once: true });
-document.addEventListener('mouseout', function(e) {
-if (!e.relatedTarget && e.clientY <= 5) showGfm();
-});
 </script>
 </body>
 </html>
