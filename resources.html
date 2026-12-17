@@ -1404,9 +1404,11 @@ function matches(r) {
   if (state.situation && r.tags.indexOf(state.situation) === -1) return false;
   if (state.audiences.length && !state.ignoreAud && !state.audiences.some(function (a) { return r.tags.indexOf(a) !== -1; })) return false;
   if (state.q) {
-    var hay = norm([r.name.en, r.name.es, r.desc.en, r.desc.es, r.address || "", (r.emails || []).map(function (e) { return e.e; }).join(" ")].join(" "));
-    var words = norm(state.q).split(/\s+/).filter(Boolean);
-    if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return false;
+    var extra = [];
+    SITUATIONS.forEach(function (s) { if (r.tags.indexOf(s.id) !== -1) extra.push(s.short.en, s.short.es, s.en, s.es); });
+    CATEGORIES.forEach(function (c) { if (c.id === r.cat) extra.push(c.en, c.es); });
+    var hay = norm([r.name.en, r.name.es, r.desc.en, r.desc.es, r.address || "", (r.emails || []).map(function (e) { return e.e; }).join(" ")].concat(extra).join(" "));
+    if (!queryWords().every(function (w) { return wordIn(hay, w); })) return false;
   }
   return true;
 }
@@ -1414,11 +1416,25 @@ function matches(r) {
 function specialVisible(c) {
   if (state.situation && (c.tags || []).indexOf(state.situation) === -1) return false;
   if (state.q) {
-    var words = norm(state.q).split(/\s+/).filter(Boolean);
-    var hay = norm(SPECIAL[c.special].en + " " + SPECIAL[c.special].es + " " + (c.special === "lease" ? "lease landlord rent contrato arrendador renta" : "break-in theft robbery security robo seguridad"));
-    if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return false;
+    var words = queryWords();
+    var hay = norm(SPECIAL[c.special].en + " " + SPECIAL[c.special].es + " " + (c.special === "lease" ? "lease landlord rent problem trouble contrato arrendador renta problema" : "break-in theft robbery security robo seguridad"));
+    if (!words.every(function (w) { return wordIn(hay, w); })) return false;
   }
   return true;
+}
+
+// Search helpers: skip filler words, and match "problems" to "problem"
+var STOPWORDS = ["a","an","the","my","i","im","for","to","of","and","with","help","need","in","on","el","la","los","las","de","y","mi","con","en","un","una","para","necesito","ayuda"];
+function queryWords() {
+  var words = norm(state.q).replace(/[^a-z0-9ñ\s-]/g, " ").split(/\s+/).filter(Boolean);
+  var kept = words.filter(function (w) { return STOPWORDS.indexOf(w) === -1; });
+  return kept.length ? kept : words;
+}
+function wordIn(hay, w) {
+  if (hay.indexOf(w) !== -1) return true;
+  if (w.length > 4 && /es$/.test(w) && hay.indexOf(w.slice(0, -2)) !== -1) return true;
+  if (w.length > 3 && /s$/.test(w) && hay.indexOf(w.slice(0, -1)) !== -1) return true;
+  return false;
 }
 
 // Small sort and filter chips inside each topic
