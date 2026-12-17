@@ -1297,13 +1297,40 @@ fetchCount();
 /* ── ACTION NETWORK LETTER → COUNTER ──
 No API access, so when someone sends the letter through this site,
 we log one row to the Google Sheet. The Apps Script returns 639 + those rows. */
+/* Copy the sender's name, email and opt-in choice from the Action Network form
+as they hit send, so letter senders who want updates land on our email list.
+They only fill out the one form. */
+function snapshotLetterForm() {
+var area = document.getElementById(AN_WIDGET_ID);
+if (!area) return null;
+function val(sel) { var el = area.querySelector(sel); return el && el.value ? el.value.trim() : ''; }
+var email = val('input[type="email"]') || val('input[name*="email" i]');
+if (!email) return null;
+var optin = '';
+area.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+var box = cb.closest('li, p, div, label') || cb.parentNode;
+var text = ((box && box.textContent) || '') + ' ' + (cb.name || '') + ' ' + (cb.id || '');
+if (/opt.?in|email updates|subscri/i.test(text)) optin = cb.checked ? 'Yes' : 'No';
+});
+return { first: val('input[name*="first" i]'), last: val('input[name*="last" i]'), email: email, optin: optin };
+}
+['submit', 'click'].forEach(function (type) {
+document.addEventListener(type, function (e) {
+var area = document.getElementById(AN_WIDGET_ID);
+if (!area || !area.contains(e.target)) return;
+if (type === 'click' && !e.target.closest('input[type="submit"], button')) return;
+var snap = snapshotLetterForm();
+if (snap) window.__anPerson = snap;
+}, true);
+});
 var letterLogged = false;
 function onLetterSent() {
 if (letterLogged) return;
 letterLogged = true;
 try {
+var who = window.__anPerson || snapshotLetterForm() || {};
 fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' },
-body: JSON.stringify({ type: 'an_letter', page: location.href }) });
+body: JSON.stringify({ type: 'an_letter', page: location.href, first: who.first || '', last: who.last || '', email: who.email || '', optin: who.optin || '' }) });
 } catch (err) {}
 // bump the number right away so the person sees their letter count
 var el = document.getElementById('sig-count');
