@@ -27,10 +27,11 @@ body{font-family:'Lexend',sans-serif;font-weight:300;line-height:1.5;min-height:
 .site-brand img{width:36px;height:36px;object-fit:contain;display:block;}
 .site-brand span{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;letter-spacing:.03em;line-height:1.05;}
 main{flex:1;width:100%;max-width:660px;margin:0 auto;padding:26px 18px 48px;}
-.hero{text-align:center;margin-bottom:22px;}
+.hero-wrap{background:#fff;}
+.hero{text-align:center;max-width:660px;margin:0 auto;padding:26px 18px 24px;}
 .hero img{width:170px;height:auto;display:block;margin:0 auto 14px;}
-.hero h1{font-size:clamp(52px,13vw,76px);line-height:.88;color:var(--red);text-shadow:4px 4px 0 var(--ink);letter-spacing:.01em;}
-.hero h1 span{display:block;color:var(--ink);text-shadow:4px 4px 0 var(--amber);}
+.hero h1{font-size:clamp(52px,13vw,76px);line-height:.98;color:var(--red);text-shadow:4px 4px 0 var(--ink);letter-spacing:.01em;}
+.hero h1 span{display:block;color:var(--ink);text-shadow:4px 4px 0 var(--amber);margin-bottom:4px;}
 .hero p{font-size:17px;line-height:1.6;color:#2b2b2b;max-width:520px;margin:14px auto 0;font-weight:400;}
 form{display:flex;flex-direction:column;gap:22px;}
 .card{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--white);padding:18px 16px 4px;margin-top:14px;}
@@ -93,12 +94,16 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
   </div>
 </nav>
 
-<main>
-  <div class="hero">
+<header class="hero-wrap">
+<div class="hero">
     <img src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Join the</span>coalition</h1>
     <p>Sign on your business or group, volunteer with us, or both. It takes about two minutes.</p>
   </div>
+<div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<main>
 
   <form id="join" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
