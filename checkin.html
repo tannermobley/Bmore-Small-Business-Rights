@@ -99,7 +99,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <div class="hero">
     <img src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Log a</span>business visit</h1>
-    <p>For Neighborhood Captains. Fill this out after each business you talk to, even if they said no. It takes a minute and keeps the whole team from doubling up.</p>
+    <p>For Neighborhood Captains. Fill this out after each business you talk to, even if they said no. It takes 30 seconds.</p>
   </div>
 <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
@@ -108,50 +108,17 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
   <form id="checkin" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <section class="card">
-      <span class="label-box cond">The business</span>
       <div class="field"><label for="captain">Your name <span class="req">*</span></label><input id="captain" name="captain" type="text" autocomplete="name"></div>
       <div class="field"><label for="biz">Business name <span class="req">*</span></label><input id="biz" name="biz" type="text"></div>
-      <div class="field"><label for="neighborhood">Neighborhood <span class="req">*</span></label><input id="neighborhood" name="neighborhood" type="text"></div>
-      <div class="field"><label for="address">Address</label><span class="hint">Optional. The street is fine.</span><input id="address" name="address" type="text"></div>
-      <div class="field"><span class="q">What kind of business?</span>
+      <div class="field"><label for="neighborhood">Neighborhood</label><input id="neighborhood" name="neighborhood" type="text"></div>
+      <div class="field"><span class="q">How did it go? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="type" value="&quot;Sit Down - Food/Drink (restaurant, cafe, brewery, bar)&quot;">Restaurant, cafe, brewery or bar</label>
-          <label class="opt"><input type="radio" name="type" value="&quot;Retail - Food/Drink (bakery, bodega, butcher)&quot;">Bakery, bodega or butcher</label>
-          <label class="opt"><input type="radio" name="type" value="&quot;Retail/Goods (bookstore, records, gifts, clothing, vintage, plants, bike shops, pet supply)&quot;">Shop (books, gifts, clothing, vintage and so on)</label>
-          <label class="opt"><input type="radio" name="type" value="&quot;Personal Care/Wellness (salon, barber, tattoo, fitness, yoga)&quot;">Salon, barber, tattoo, fitness or yoga</label>
-          <label class="opt"><input type="radio" name="type" value="&quot;Arts/Entertainment (theaters, comedy clubs, music venues, galleries)&quot;">Arts, music or entertainment</label>
-          <label class="opt"><input type="radio" name="type" value="Nonprofit/Community">Nonprofit or community space</label>
-          <label class="opt"><input type="radio" name="type" value="Other">Something else</label>
+          <label class="opt"><input type="radio" name="level" value="1-Do not contact (oppose or asked to be left alone)">Not interested</label>
+          <label class="opt"><input type="radio" name="level" value="&quot;2-Interested (no commitment yet, okay with future contact)&quot;">Interested, not signed on yet</label>
+          <label class="opt"><input type="radio" name="level" value="4-Public Endorser (business name on endorser list)">Signed on</label>
+          <label class="opt"><input type="radio" name="level" value="5-Will testify / share story">Signed on and will share their story</label>
         </div></div>
-      <div class="field"><span class="q">Is it open?</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="status" value="Open ">Open</label>
-          <label class="opt"><input type="radio" name="status" value="At risk">Open, but at risk of closing</label>
-          <label class="opt"><input type="radio" name="status" value="Closed">Closed</label>
-        </div></div>
-    </section>
-    <section class="card">
-      <span class="label-box coral cond">The conversation</span>
-      <div class="field"><label for="poc">Who did you talk to?</label><span class="hint">Their name and role, like "Maria, owner".</span><input id="poc" name="poc" type="text"></div>
-      <div class="field"><label for="phone">Their phone</label><input id="phone" name="phone" type="tel"></div>
-      <div class="field"><label for="email">Their email</label><input id="email" name="email" type="email"></div>
-      <div class="field"><span class="q">How did you reach them?</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="method" value="In person">In person</label>
-          <label class="opt"><input type="radio" name="method" value="Phone">Phone</label>
-          <label class="opt"><input type="radio" name="method" value="Email or DM">Email or DM</label>
-          <label class="opt"><input type="radio" name="method" value="Left a flyer">Left a flyer, didn't talk to anyone</label>
-        </div></div>
-      <div class="field"><span class="q">How did it go? <span class="req">*</span></span><span class="hint">Pick the furthest they got.</span>
-        <div class="opts">
-          <label class="opt"><input type="radio" name="level" value="1-Do not contact (oppose or asked to be left alone)">Not interested, or asked us not to come back</label>
-          <label class="opt"><input type="radio" name="level" value="&quot;2-Interested (no commitment yet, okay with future contact)&quot;">Interested, but didn't sign on yet</label>
-          <label class="opt"><input type="radio" name="level" value="&quot;3-Taking Action (signing petition, posting flyer, sharing on socials)&quot;">Signed on, put up a flyer or sent a letter</label>
-          <label class="opt"><input type="radio" name="level" value="4-Public Endorser (business name on endorser list)">Signed on and OK with being listed publicly</label>
-          <label class="opt"><input type="radio" name="level" value="5-Will testify / share story">Willing to share their story or testify</label>
-        </div></div>
-      <div class="field"><label for="landlord">Any trouble with a landlord or the city?</label><span class="hint">Optional. Rent hikes, repairs, lease problems, permits.</span><textarea id="landlord" name="landlord"></textarea></div>
-      <div class="field"><label for="notes">Notes and next steps</label><span class="hint">Optional. Like "come back Tuesday, owner works mornings."</span><textarea id="notes" name="notes"></textarea></div>
+      <div class="field"><label for="notes">Anything we should know?</label><span class="hint">Optional. Who you talked to, their contact info, landlord trouble, when to follow up.</span><textarea id="notes" name="notes"></textarea></div>
     </section>
     <p class="err hidden" id="err" role="alert"></p>
     <button class="submit" id="submitBtn" type="submit">Log it →</button>
@@ -186,15 +153,17 @@ var ENDPOINT = "";
 (function(){
   var form = document.getElementById('checkin'), btn = document.getElementById('submitBtn'), err = document.getElementById('err');
   function val(n){ var r = form.querySelector('input[name="'+n+'"]:checked'); if (r) return r.value; var el = form.querySelector('[name="'+n+'"]:not([type=radio])'); return el ? el.value.trim() : ''; }
+  try { var saved = localStorage.getItem('bsbcCaptain'); if (saved) document.getElementById('captain').value = saved; } catch (x) {}
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.classList.add('hidden');
     var miss = [];
     if (!val('captain')) miss.push('your name'); if (!val('biz')) miss.push('the business name');
-    if (!val('neighborhood')) miss.push('the neighborhood'); if (!val('level')) miss.push('how it went');
+    if (!val('level')) miss.push('how it went');
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
     if (!ENDPOINT) { err.textContent = 'This form isn\'t connected yet. Post your visit in Discord for now.'; err.classList.remove('hidden'); return; }
     var data = new URLSearchParams({ form: 'checkin' });
-    ['website','captain','biz','neighborhood','address','type','status','poc','phone','email','method','level','landlord','notes'].forEach(function(n){ data.append(n, val(n)); });
+    ['website','captain','biz','neighborhood','level','notes'].forEach(function(n){ data.append(n, val(n)); });
+    try { localStorage.setItem('bsbcCaptain', val('captain')); } catch (x) {}
     btn.disabled = true; btn.textContent = 'Saving…';
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).then(function(){
       form.classList.add('hidden'); document.getElementById('done').classList.remove('hidden'); window.scrollTo(0, 0);
