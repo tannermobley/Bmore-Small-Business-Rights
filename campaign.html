@@ -1225,7 +1225,7 @@ so this one form is moved into the side drawer when the floating button is used.
 
 <div class="do-more" id="do-more">
 <h2><span data-lang="en">Want to do more?</span><span data-lang="es" lang="es">¿Quieres hacer más?</span></h2>
-<a class="dm-owner" href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" onclick="openBizDrawer(); return false;">
+<a class="dm-owner" href="https://bmoresmallbusinessrights.com/join" target="_blank" rel="noopener">
 <span class="dm-icon"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg></span>
 <span class="dm-owner-text"><strong><span data-lang="en">Own a business? Join the coalition</span><span data-lang="es" lang="es">¿Tienes un negocio? Únete a la coalición</span></strong>
 <span class="dm-text"><span data-lang="en">Join 125+ Baltimore businesses backing the Bill of Rights. Fill out a two-minute form and we’ll add your logo to this page.</span><span data-lang="es" lang="es">Únete a más de 125 negocios de Baltimore que apoyan el Bill of Rights. Llena un formulario de dos minutos y pondremos tu logo en esta página.</span></span></span>
@@ -1460,6 +1460,7 @@ item.classList.toggle('open');
 }
 
 function openBizDrawer() {
+location.href = 'join'; return;
 var f = document.getElementById('biz-iframe');
 if (!f.src) f.src = f.getAttribute('data-src');
 document.getElementById('biz-drawer').classList.add('open'); showDialog('biz-drawer');
@@ -1473,6 +1474,7 @@ document.body.style.overflow = '';
 }
 
 function openInvolveDrawer() {
+location.href = 'join'; return;
 document.getElementById('involve-drawer').classList.add('open'); showDialog('involve-drawer');
 document.getElementById('involve-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
@@ -1515,7 +1517,7 @@ if (saved === 'es') setLang('es');
 <h3><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Get Involved</h3>
 <button class="involve-drawer-close" aria-label="Close" onclick="closeInvolveDrawer()">✕</button>
 </div>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdlj46KUkhaVp7Km95FsPFrluHy198ebYZF652wZbfHgdO7lg/viewform?embedded=true" loading="lazy" title="Get Involved form">Loading…</iframe>
+<iframe loading="lazy" title="Get Involved form">Loading…</iframe>
 </div>
 
 <!-- ADD MY BUSINESS DRAWER (Google Form) -->
@@ -1525,8 +1527,8 @@ if (saved === 'es') setLang('es');
 <h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
 <button class="involve-drawer-close" aria-label="Close" onclick="closeBizDrawer()">✕</button>
 </div>
-<a href="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:14px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
-<iframe id="biz-iframe" data-src="https://docs.google.com/forms/d/1oO7i3aq303ojIwgjtEhZ0q5_zqs9KjPwCP2j0spqtMU/viewform?embedded=true" title="Add My Business form">Loading…</iframe>
+<a href="https://bmoresmallbusinessrights.com/join" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:14px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
+<iframe id="biz-iframe" data-src="" title="Add My Business form">Loading…</iframe>
 </div>
 
 <!-- SIGN FAB -->

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme: light only;">
+<head>
+<script src="assets/a11y.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Log a Business Visit | Baltimore Small Business Coalition</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bmoresmallbusinessrights.com/checkin">
+<meta name="description" content="For Neighborhood Captains: log how a conversation with a small business went.">
+<meta property="og:title" content="Log a Business Visit | BSBC Neighborhood Captains">
+<meta property="og:description" content="For Neighborhood Captains: log how a conversation with a small business went.">
+<meta property="og:url" content="https://bmoresmallbusinessrights.com/checkin">
+<meta property="og:image" content="https://bmoresmallbusinessrights.com/assets/og-campaign.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/BSBC-favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#C8E6F5;--sky-deep:#A8D4EC;--amber:#FAB829;--coral:#E8895F;--red:#D94F3D;--ink:#1C1C1C;--white:#FFFFFF;--hl:#FFF2A8;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--sky)!important;color:var(--ink)!important;color-scheme:light only;-webkit-text-size-adjust:100%;}
+body{font-family:'Lexend',sans-serif;font-weight:300;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;}
+.site-bar{position:sticky;top:0;z-index:950;background:#fff;border-bottom:3px solid var(--ink);}
+.site-bar-inner{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;}
+.site-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);}
+.site-brand img{width:36px;height:36px;object-fit:contain;display:block;}
+.site-brand span{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:18px;letter-spacing:.03em;line-height:1.05;}
+main{flex:1;width:100%;max-width:660px;margin:0 auto;padding:26px 18px 48px;}
+.hero{text-align:center;margin-bottom:22px;}
+.hero img{width:170px;height:auto;display:block;margin:0 auto 14px;}
+.hero h1{font-size:clamp(52px,13vw,76px);line-height:.88;color:var(--red);text-shadow:4px 4px 0 var(--ink);letter-spacing:.01em;}
+.hero h1 span{display:block;color:var(--ink);text-shadow:4px 4px 0 var(--amber);}
+.hero p{font-size:17px;line-height:1.6;color:#2b2b2b;max-width:520px;margin:14px auto 0;font-weight:400;}
+form{display:flex;flex-direction:column;gap:22px;}
+.card{border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--white);padding:18px 16px 4px;margin-top:14px;}
+.label-box{display:inline-block;background:var(--amber);border:2px solid var(--ink);padding:4px 12px 2px;font-size:22px;letter-spacing:.02em;margin:-34px 0 14px -4px;}
+.label-box.red{background:var(--red);color:#fff;} .label-box.coral{background:var(--coral);} .label-box.sky{background:var(--sky-deep);}
+.intro{font-size:15px;line-height:1.5;margin:-4px 0 16px;color:#2b2b2b;font-weight:400;}
+.field{margin-bottom:20px;}
+.field > label,.field > .q{display:block;font-weight:500;font-size:15.5px;line-height:1.35;margin-bottom:6px;}
+.req{color:var(--red);}
+.hint{display:block;font-size:13.5px;font-weight:300;color:#4a4a4a;margin:-2px 0 9px;line-height:1.45;}
+.hint a{color:var(--red);font-weight:500;}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);}
+textarea{min-height:92px;resize:vertical;}
+input:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:1px;}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--ink);cursor:pointer;font-size:15px;line-height:1.35;background:#fff;font-weight:400;}
+.opt input{margin-top:3px;width:18px;height:18px;accent-color:var(--red);flex-shrink:0;}
+.opt:has(input:checked){background:var(--hl);}
+.opt b{font-weight:500;display:block;}
+.opt small{display:block;font-weight:300;font-size:13.5px;color:#4a4a4a;margin-top:2px;}
+.big .opt{padding:13px 12px;}
+.big .opt b{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:.01em;line-height:1.05;}
+.other-in{margin-top:8px;}
+.member{background:var(--hl);border:2px solid var(--ink);padding:14px 14px 10px;margin-bottom:20px;}
+.member-h{font-size:26px;line-height:1;}
+.member-p{font-size:15px;font-weight:400;margin:6px 0 10px;line-height:1.45;}
+.member-sub{font-weight:500;font-size:15px;margin-bottom:4px;}
+.member ul{padding-left:20px;font-size:14.5px;font-weight:400;line-height:1.45;}
+.member li{margin-bottom:5px;}
+.member a{color:var(--red);font-weight:500;}
+.file{border:2px dashed var(--ink);padding:14px;background:#fafafa;}
+.file input{font:inherit;font-size:14px;width:100%;}
+.file-note{font-size:13px;margin-top:6px;color:#4a4a4a;}
+.hidden{display:none!important;}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+button.submit{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:30px;letter-spacing:.02em;padding:16px;background:var(--red);color:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);cursor:pointer;}
+button.submit:active{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink);}
+button.submit[disabled]{opacity:.6;cursor:wait;}
+.err{color:var(--red);font-size:14.5px;font-weight:500;}
+.small{font-size:13px;color:#3d3d3d;line-height:1.45;text-align:center;}
+#done .card p{font-size:15.5px;line-height:1.55;margin-bottom:14px;font-weight:400;}
+.next a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:13px 14px;margin-bottom:14px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;background:#fff;}
+.next a.primary{background:var(--red);color:#fff;}
+.cf-stripes{display:flex;height:10px;} .cf-stripes span{flex:1;}
+.cf-stripes span:nth-child(1){background:#E8895F;} .cf-stripes span:nth-child(2){background:#FAB829;} .cf-stripes span:nth-child(3){background:#FFFFFF;} .cf-stripes span:nth-child(4){background:#D94F3D;} .cf-stripes span:nth-child(5){background:#1C1C1C;}
+footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
+.cf-body{padding:22px 20px 26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
+.cf-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;text-shadow:2px 2px 0 var(--amber);}
+.cf-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+.cf-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:9px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;text-decoration:none;}
+.cf-chip svg{width:20px;height:20px;}
+.cf-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:15px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<nav class="site-bar" aria-label="Site">
+  <div class="site-bar-inner">
+    <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small Business Coalition</span></a>
+  </div>
+</nav>
+
+<main>
+  <div class="hero">
+    <img src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition logo">
+    <h1 class="cond"><span>Log a</span>business visit</h1>
+    <p>For Neighborhood Captains. Fill this out after each business you talk to, even if they said no. It takes a minute and keeps the whole team from doubling up.</p>
+  </div>
+  <form id="checkin" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <section class="card">
+      <span class="label-box cond">The business</span>
+      <div class="field"><label for="captain">Your name <span class="req">*</span></label><input id="captain" name="captain" type="text" autocomplete="name"></div>
+      <div class="field"><label for="biz">Business name <span class="req">*</span></label><input id="biz" name="biz" type="text"></div>
+      <div class="field"><label for="neighborhood">Neighborhood <span class="req">*</span></label><input id="neighborhood" name="neighborhood" type="text"></div>
+      <div class="field"><label for="address">Address</label><span class="hint">Optional. The street is fine.</span><input id="address" name="address" type="text"></div>
+      <div class="field"><span class="q">What kind of business?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="type" value="&quot;Sit Down - Food/Drink (restaurant, cafe, brewery, bar)&quot;">Restaurant, cafe, brewery or bar</label>
+          <label class="opt"><input type="radio" name="type" value="&quot;Retail - Food/Drink (bakery, bodega, butcher)&quot;">Bakery, bodega or butcher</label>
+          <label class="opt"><input type="radio" name="type" value="&quot;Retail/Goods (bookstore, records, gifts, clothing, vintage, plants, bike shops, pet supply)&quot;">Shop (books, gifts, clothing, vintage and so on)</label>
+          <label class="opt"><input type="radio" name="type" value="&quot;Personal Care/Wellness (salon, barber, tattoo, fitness, yoga)&quot;">Salon, barber, tattoo, fitness or yoga</label>
+          <label class="opt"><input type="radio" name="type" value="&quot;Arts/Entertainment (theaters, comedy clubs, music venues, galleries)&quot;">Arts, music or entertainment</label>
+          <label class="opt"><input type="radio" name="type" value="Nonprofit/Community">Nonprofit or community space</label>
+          <label class="opt"><input type="radio" name="type" value="Other">Something else</label>
+        </div></div>
+      <div class="field"><span class="q">Is it open?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="status" value="Open ">Open</label>
+          <label class="opt"><input type="radio" name="status" value="At risk">Open, but at risk of closing</label>
+          <label class="opt"><input type="radio" name="status" value="Closed">Closed</label>
+        </div></div>
+    </section>
+    <section class="card">
+      <span class="label-box coral cond">The conversation</span>
+      <div class="field"><label for="poc">Who did you talk to?</label><span class="hint">Their name and role, like "Maria, owner".</span><input id="poc" name="poc" type="text"></div>
+      <div class="field"><label for="phone">Their phone</label><input id="phone" name="phone" type="tel"></div>
+      <div class="field"><label for="email">Their email</label><input id="email" name="email" type="email"></div>
+      <div class="field"><span class="q">How did you reach them?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="method" value="In person">In person</label>
+          <label class="opt"><input type="radio" name="method" value="Phone">Phone</label>
+          <label class="opt"><input type="radio" name="method" value="Email or DM">Email or DM</label>
+          <label class="opt"><input type="radio" name="method" value="Left a flyer">Left a flyer, didn't talk to anyone</label>
+        </div></div>
+      <div class="field"><span class="q">How did it go? <span class="req">*</span></span><span class="hint">Pick the furthest they got.</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="level" value="1-Do not contact (oppose or asked to be left alone)">Not interested, or asked us not to come back</label>
+          <label class="opt"><input type="radio" name="level" value="&quot;2-Interested (no commitment yet, okay with future contact)&quot;">Interested, but didn't sign on yet</label>
+          <label class="opt"><input type="radio" name="level" value="&quot;3-Taking Action (signing petition, posting flyer, sharing on socials)&quot;">Signed on, put up a flyer or sent a letter</label>
+          <label class="opt"><input type="radio" name="level" value="4-Public Endorser (business name on endorser list)">Signed on and OK with being listed publicly</label>
+          <label class="opt"><input type="radio" name="level" value="5-Will testify / share story">Willing to share their story or testify</label>
+        </div></div>
+      <div class="field"><label for="landlord">Any trouble with a landlord or the city?</label><span class="hint">Optional. Rent hikes, repairs, lease problems, permits.</span><textarea id="landlord" name="landlord"></textarea></div>
+      <div class="field"><label for="notes">Notes and next steps</label><span class="hint">Optional. Like "come back Tuesday, owner works mornings."</span><textarea id="notes" name="notes"></textarea></div>
+    </section>
+    <p class="err hidden" id="err" role="alert"></p>
+    <button class="submit" id="submitBtn" type="submit">Log it →</button>
+  </form>
+  <div id="done" class="hidden">
+    <section class="card">
+      <span class="label-box cond">Logged!</span>
+      <p>Thanks. Post the win in Discord if they signed on.</p>
+      <div class="next">
+        <a class="primary" href="checkin">Log another visit <span>→</span></a>
+        <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="cf">
+  <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="cf-body">
+    <p class="cf-label">Questions?</p>
+    <div class="cf-chips">
+      <a class="cf-chip" href="mailto:bmoresmallbizrights@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="14" fill="#E8A838" stroke="#1C1C1C" stroke-width="2"/><path d="M2.5 6.5 12 13.5l9.5-7" fill="none" stroke="#1C1C1C" stroke-width="2"/></svg>bmoresmallbizrights@gmail.com</a>
+      <a class="cf-chip" href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l1.8-2.8h4.4L16 7" fill="none" stroke="#1C1C1C" stroke-width="2"/><rect x="2.5" y="7" width="19" height="13" fill="#E8A838" stroke="#1C1C1C" stroke-width="2"/><circle cx="12" cy="13.5" r="3.6" fill="#FFFFFF" stroke="#1C1C1C" stroke-width="2"/></svg>@bmoresmallbizrights</a>
+    </div>
+    <p class="cf-name">Baltimore Small Business Coalition</p>
+  </div>
+</footer>
+
+<script>
+// Same Apps Script web app URL as the join form.
+var ENDPOINT = "";
+(function(){
+  var form = document.getElementById('checkin'), btn = document.getElementById('submitBtn'), err = document.getElementById('err');
+  function val(n){ var r = form.querySelector('input[name="'+n+'"]:checked'); if (r) return r.value; var el = form.querySelector('[name="'+n+'"]:not([type=radio])'); return el ? el.value.trim() : ''; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); err.classList.add('hidden');
+    var miss = [];
+    if (!val('captain')) miss.push('your name'); if (!val('biz')) miss.push('the business name');
+    if (!val('neighborhood')) miss.push('the neighborhood'); if (!val('level')) miss.push('how it went');
+    if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
+    if (!ENDPOINT) { err.textContent = 'This form isn\'t connected yet. Post your visit in Discord for now.'; err.classList.remove('hidden'); return; }
+    var data = new URLSearchParams({ form: 'checkin' });
+    ['website','captain','biz','neighborhood','address','type','status','poc','phone','email','method','level','landlord','notes'].forEach(function(n){ data.append(n, val(n)); });
+    btn.disabled = true; btn.textContent = 'Saving…';
+    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).then(function(){
+      form.classList.add('hidden'); document.getElementById('done').classList.remove('hidden'); window.scrollTo(0, 0);
+    }).catch(function(){ btn.disabled = false; btn.textContent = 'Log it →'; err.textContent = 'Something went wrong. Please try again.'; err.classList.remove('hidden'); });
+  });
+})();
+</script>
+<script src="assets/tidy-text.js"></script>
+</body>
+</html>
