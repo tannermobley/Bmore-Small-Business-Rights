@@ -142,6 +142,8 @@
   .back-btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
   .picked .back-btn { border-color: var(--yellow); box-shadow: 4px 4px 0 var(--yellow); }
   .back-dark { font-size: 1.15rem; }
+  .home-back { text-decoration: none; margin: 0 0 22px; font-size: 1rem; padding: 7px 14px; background: #FFFFFF; }
+  .home-back:hover { background: var(--yellow); }
   .picked-label { margin: 10px 0 0; font-size: 0.9rem; opacity: .8; }
   .picked-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.7rem; line-height: 1.1; margin: 2px 0 0; color: var(--yellow); outline: none; }
   .group-title { font-family: var(--cond); font-weight: 800; text-transform: uppercase; font-size: 1.75rem; line-height: 1.1; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--red); }
@@ -283,6 +285,7 @@
 
 <header>
   <div class="hero">
+    <a class="back-btn home-back" href="/" data-same="" data-t="backSite" onclick="try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&history.length>1){history.back();return false;}}catch(e){}">← Back to home</a>
     <h1 data-t="title">Baltimore Small Business Resources</h1>
     <p class="kicker" data-t="kicker">Resources compiled by and for small business owners.</p>
     <p data-t="intro">Running a small business in Baltimore is hard enough without hunting for help. Pick a topic below, or search, and we'll show you where to start.</p>
