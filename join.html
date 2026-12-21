@@ -431,6 +431,7 @@ var LOADED = Date.now();
     if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
     if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
     steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
+    if (notYet) steps.push({ t: 'Read what we\'re asking for', d: 'The Small Business Bill of Rights in plain language. It may answer some of your questions.', l: 'See the demands', h: 'https://bmoresmallbusinessrights.com/campaign' });
     if (isBiz && signedOn) {
       steps.push({ t: 'Follow us on Instagram', d: 'So you see hearing dates and can share our posts with your customers.', l: 'Follow @bmoresmallbizrights', h: IG });
       if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story saying you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
