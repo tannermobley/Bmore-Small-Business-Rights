@@ -173,8 +173,9 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
         <span class="hint"><a href="https://bmoresmallbusinessrights.com/campaign" target="_blank" rel="noopener">See what we're asking for</a></span>
         <div class="opts">
           <label class="opt"><input type="radio" name="signon" value="Yes, sign us on">Yes, sign us on</label>
-          <label class="opt"><input type="radio" name="signon" value="Not yet">Not yet, I have questions</label>
+          <label class="opt"><input type="radio" name="signon" value="Yes, but I have questions">Yes, but I have questions</label>
         </div></div>
+      <div class="field hidden" id="questionsField"><label for="questions">What are your questions?</label><span class="hint">We'll email you back.</span><textarea id="questions" name="questions"></textarea></div>
       <div class="field"><span class="q">Can we show your name and logo on our website and graphics?</span>
         <span class="hint">You can sign on without being listed publicly.</span>
         <div class="opts">
@@ -323,6 +324,7 @@ var LOADED = Date.now();
     [last, btn, privacy].forEach(function(el){ el.classList.toggle('hidden', !p); });
     document.getElementById('identityOther').classList.toggle('hidden', !document.getElementById('idOther').checked);
     document.getElementById('logoField').classList.toggle('hidden', val('logo').indexOf('No') === 0);
+    document.getElementById('questionsField').classList.toggle('hidden', val('signon').indexOf('questions') === -1);
   }
   form.addEventListener('change', show);
   Array.prototype.forEach.call(form.querySelectorAll('.field'), function(f, i){
@@ -389,7 +391,7 @@ var LOADED = Date.now();
     readLogo().then(function(logo){
       var data = new URLSearchParams({
         website: val('website'), path: p, name: val('name'), email: val('email'), phone: val('phone'), social: val('social'),
-        neighborhood: val('neighborhood'), identity: ids.join(', '), org: val('org'), orgtype: val('orgtype'), signon: val('signon'),
+        neighborhood: val('neighborhood'), identity: ids.join(', '), org: val('org'), orgtype: val('orgtype'), signon: val('signon'), questions: val('signon').indexOf('questions') > -1 ? val('questions') : '',
         logo: val('logo'), coowners: val('coowners'), lease: val('lease'), bizhelp: checked('bizhelp').join(', '),
         storypublic: val('storypublic'), story: val('story'), owners: checked('owners').join(', '),
         help: checked('help').join(', '), skills: checked('skills').join(', '), time: val('time'), experience: val('experience'),
@@ -404,10 +406,10 @@ var LOADED = Date.now();
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
       document.querySelectorAll('.biz-next').forEach(function(a){ a.classList.toggle('hidden', !isBiz); });
-      document.getElementById('doneMsg').textContent = isBiz && val('signon').indexOf('Yes') !== 0 ? 'Thanks for reaching out. Check your email, then reply with your questions.' : isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
+      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
       document.getElementById('done').classList.remove('hidden');
       window.scrollTo(0, 0);
-      openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1, val('signon').indexOf('Yes') === 0);
+      openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1, isBiz && val('signon').indexOf('questions') > -1);
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Sign me up →';
       err.textContent = 'Something went wrong sending the form. Please try again, or email bmoresmallbizrights@gmail.com.'; err.classList.remove('hidden');
@@ -424,20 +426,17 @@ var LOADED = Date.now();
     if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
     else { location.href = 'sms:?&body=' + encodeURIComponent(msg); }
   }
-  function openPop(isBiz, isVol, isCaptain, signedOn){
+  function openPop(isBiz, isVol, isCaptain, hasQ){
     var steps = [];
-    var notYet = isBiz && !signedOn;
-    document.getElementById('popTitle').textContent = notYet ? 'Thanks for reaching out' : 'You\'re in!';
     if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
     if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
     steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
-    if (notYet) steps.push({ t: 'Read what we\'re asking for', d: 'The Small Business Bill of Rights in plain language. It may answer some of your questions.', l: 'See the demands', h: 'https://bmoresmallbusinessrights.com/campaign' });
-    if (isBiz && signedOn) {
+    if (isBiz) {
       steps.push({ t: 'Follow us on Instagram', d: 'So you see hearing dates and can share our posts with your customers.', l: 'Follow @bmoresmallbizrights', h: IG });
       if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story saying you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
     if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
-    document.getElementById('popLead').textContent = (notYet ? 'We\'ll email you so you can send us your questions. In the meantime, here ' : 'Here ') + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
+    document.getElementById('popLead').textContent = (hasQ ? 'We\'ll email you back about your questions. In the meantime, here ' : 'Here ') + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
     steps.slice(0, 3).forEach(function(s, i){
       var el = document.createElement('div'); el.className = 'step';
