@@ -150,9 +150,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
   </div>
 </footer>
 
+<script src="assets/bsbc-config.js"></script>
 <script>
-// Same Apps Script web app URL as the join form.
-var ENDPOINT = "";
+// The script URL lives in assets/bsbc-config.js
+var ENDPOINT = window.BSBC_ENDPOINT || "";
 (function(){
   var form = document.getElementById('checkin'), btn = document.getElementById('submitBtn'), err = document.getElementById('err');
   function val(n){ var r = form.querySelector('input[name="'+n+'"]:checked'); if (r) return r.value; var el = form.querySelector('[name="'+n+'"]:not([type=radio])'); return el ? el.value.trim() : ''; }

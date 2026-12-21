@@ -301,9 +301,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
   </div>
 </footer>
 
+<script src="assets/bsbc-config.js"></script>
 <script>
-// Paste the Apps Script web app URL here after deploying it.
-var ENDPOINT = "";
+// The script URL lives in assets/bsbc-config.js
+var ENDPOINT = window.BSBC_ENDPOINT || "";
 var MAX_LOGO = 5 * 1024 * 1024;
 var LOADED = Date.now();
 
@@ -458,6 +459,7 @@ var LOADED = Date.now();
   show();
 })();
 </script>
+<script src="assets/members.js"></script>
 <script src="assets/tidy-text.js"></script>
 </body>
 </html>
