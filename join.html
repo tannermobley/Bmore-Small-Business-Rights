@@ -184,9 +184,9 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="signon" value="Yes, sign us on">Yes, sign us on</label>
           <label class="opt"><input type="radio" name="signon" value="Yes, but I have questions">Yes, but I have questions</label>
         </div></div>
-      <div class="field hidden" id="questionsField"><label for="questions">What are your questions?</label><span class="hint">We'll email you back.</span><textarea id="questions" name="questions"></textarea></div>
+      <div class="field hidden" id="questionsField"><label for="questions">What are your questions?</label><span class="hint">Optional. Tell us what you'd like to know.</span><textarea id="questions" name="questions"></textarea></div>
       <div class="field"><span class="q">Can we show your name and logo on our website and graphics? <span class="req">*</span></span>
-        <span class="hint">You can sign on without being listed publicly.</span>
+        <span class="hint">You can sign on without being listed publicly. If you choose that, we may still share your business name privately with City Council members so they know our numbers are real.</span>
         <div class="opts">
           <label class="opt"><input type="radio" name="logo" value="Yes">Yes</label>
           <label class="opt"><input type="radio" name="logo" value="No, keep us off the public list">No, keep us off the public list</label>
@@ -457,7 +457,7 @@ var LOADED = Date.now();
     steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
     steps = steps.slice(0, 2);
     document.getElementById('popLead').textContent = hasQ
-      ? 'We\'ll email you back about your questions. While you\'re here, one more thing that really helps.'
+      ? 'One more thing while you\'re here. It takes a minute and helps more than anything else.'
       : 'One more thing while you\'re here. It takes a minute and helps more than anything else.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
 
