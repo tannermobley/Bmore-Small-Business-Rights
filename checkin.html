@@ -120,7 +120,8 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="level" value="4-Public Endorser (business name on endorser list)">Signed on</label>
           <label class="opt"><input type="radio" name="level" value="5-Will testify / share story">Signed on and will share their story</label>
         </div></div>
-      <div class="field"><label for="notes">Anything we should know?</label><span class="hint">Optional. Who you talked to, their contact info, landlord trouble, when to follow up.</span><textarea id="notes" name="notes"></textarea></div>
+      <div class="field"><label for="email">Their email</label><span class="hint">Always ask, even if they said no today. It's how we keep them in the loop.</span><input id="email" name="email" type="email" autocomplete="off"></div>
+      <div class="field"><label for="notes">Anything we should know?</label><span class="hint">Optional. Who you talked to, landlord trouble, when to follow up.</span><textarea id="notes" name="notes"></textarea></div>
     </section>
     <p class="err hidden" id="err" role="alert"></p>
     <button class="submit" id="submitBtn" type="submit">Log it →</button>
@@ -164,7 +165,7 @@ var ENDPOINT = "";
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
     if (!ENDPOINT) { err.textContent = 'This form isn\'t connected yet. Post your visit in Discord for now.'; err.classList.remove('hidden'); return; }
     var data = new URLSearchParams({ form: 'checkin' });
-    ['website','captain','biz','neighborhood','level','notes'].forEach(function(n){ data.append(n, val(n)); });
+    ['website','captain','biz','neighborhood','level','email','notes'].forEach(function(n){ data.append(n, val(n)); });
     try { localStorage.setItem('bsbcCaptain', val('captain')); } catch (x) {}
     btn.disabled = true; btn.textContent = 'Saving…';
     fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).then(function(){
