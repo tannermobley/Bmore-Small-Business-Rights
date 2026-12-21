@@ -457,8 +457,8 @@ var LOADED = Date.now();
     steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
     steps = steps.slice(0, 2);
     document.getElementById('popLead').textContent = hasQ
-      ? 'We\'ll email you back about your questions. While you\'re here, one more thing that really helps:'
-      : 'One more thing while you\'re here. It\'s the most useful minute you can give us:';
+      ? 'We\'ll email you back about your questions. While you\'re here, one more thing that really helps.'
+      : 'One more thing while you\'re here. It takes a minute and helps more than anything else.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
 
     var hero = document.createElement('div'); hero.className = 'letter-hero';
