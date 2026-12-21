@@ -184,15 +184,15 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="signon" value="Yes, but I have questions">Yes, but I have questions</label>
         </div></div>
       <div class="field hidden" id="questionsField"><label for="questions">What are your questions?</label><span class="hint">We'll email you back.</span><textarea id="questions" name="questions"></textarea></div>
-      <div class="field"><span class="q">Can we show your name and logo on our website and graphics?</span>
+      <div class="field"><span class="q">Can we show your name and logo on our website and graphics? <span class="req">*</span></span>
         <span class="hint">You can sign on without being listed publicly.</span>
         <div class="opts">
           <label class="opt"><input type="radio" name="logo" value="Yes">Yes</label>
           <label class="opt"><input type="radio" name="logo" value="No, keep us off the public list">No, keep us off the public list</label>
         </div></div>
-      <div class="field" id="logoField"><span class="q">Upload your logo</span>
-        <span class="hint">A PNG or JPG works best. If you don't have one handy, add your Instagram below and we'll grab it there.</span>
-        <div class="file"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp,application/pdf"><div class="file-note" id="fileNote">Max 5 MB.</div></div>
+      <div class="field" id="logoField"><span class="q">Upload your logo <span class="req">*</span></span>
+        <span class="hint">A PNG or JPG works best. A photo of your sign works too.</span>
+        <div class="file"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp"><div class="file-note" id="fileNote">Max 5 MB.</div></div>
       </div>
       <div class="field"><label for="social">Instagram or website</label><input id="social" name="social" type="text" placeholder="@yourbusiness"></div>
       <div class="field"><span class="q">Do your co-owners know you're signing on?</span>
@@ -352,7 +352,7 @@ var LOADED = Date.now();
 
   fileIn.addEventListener('change', function(){
     var f = fileIn.files[0];
-    fileNote.textContent = !f ? 'Max 5 MB.' : f.size > MAX_LOGO ? 'That file is over 5 MB. Try a smaller one, or add your Instagram below.' : 'Got it: ' + f.name;
+    fileNote.textContent = !f ? 'Max 5 MB.' : f.size > MAX_LOGO ? 'That file is over 5 MB. Try a smaller one, or a screenshot of your logo.' : 'Got it: ' + f.name;
   });
 
   function readLogo(){
@@ -391,6 +391,8 @@ var LOADED = Date.now();
       if (!val('org')) out.push('your business or organization name');
       if (!val('orgtype')) out.push('what kind of business or group it is');
       if (!val('signon')) out.push('whether you\'re signing on');
+      if (!val('logo')) out.push('whether we can show your logo');
+      else if (val('logo').indexOf('No') !== 0 && !(fileIn.files[0] && fileIn.files[0].size <= MAX_LOGO)) out.push('your logo file');
     }
     if ((p === 'volunteer' || p === 'both') && !checked('help').length) out.push('how you\'d like to help');
     return out;
