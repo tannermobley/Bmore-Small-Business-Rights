@@ -1,17 +1,341 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="color-scheme: light only;">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>Neighborhood Captain Toolkit | Baltimore Small Business Coalition</title>
+<meta name="description" content="Everything a BSBC Neighborhood Captain needs on a phone: what to say at a business, how to log a visit, ground rules and every link.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://canva.link/bsbc-neighborhood-captain-toolkit">
-<link rel="canonical" href="https://canva.link/bsbc-neighborhood-captain-toolkit">
+<link rel="canonical" href="https://bmoresmallbusinessrights.com/toolkit">
 <link rel="icon" type="image/png" href="assets/BSBC-favicon.png">
-<script>location.replace("https://canva.link/bsbc-neighborhood-captain-toolkit");</script>
-<style>body{font-family:sans-serif;background:#C8E6F5;color:#1C1C1C;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;padding:24px;text-align:center}a{color:#D94F3D;font-weight:bold}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500;600&display=swap">
+<style>
+  @font-face { font-family:'Barlow Condensed'; src:url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight:600 900; font-display:swap; }
+  :root { --sky:#C8E6F5; --red:#D94F3D; --ink:#1C1C1C; --yellow:#FAB829; --orange:#E8895A; --white:#fff; --gray:#4a4a4a;
+          --cond:'Barlow Condensed','Arial Narrow',sans-serif; }
+  * { box-sizing:border-box; border-radius:0; }
+  html { scroll-padding-top:120px; -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:Lexend,Arial,sans-serif; font-weight:300; color:var(--ink); background:var(--sky); line-height:1.55; font-size:17px; padding-bottom:84px; }
+  strong,b { font-weight:600; }
+  a { color:var(--red); }
+  :focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  h1,h2,h3 { font-family:var(--cond); text-transform:uppercase; line-height:1; margin:0; }
+
+  .site-bar { position:sticky; top:0; z-index:50; background:#fff; border-bottom:3px solid var(--ink); }
+  .site-bar-inner { max-width:760px; margin:0 auto; padding:9px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .site-brand { display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink); }
+  .site-brand img { width:32px; height:32px; }
+  .site-brand span { font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:16px; letter-spacing:.03em; line-height:1.05; }
+  .print-link { font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:15px; color:var(--ink); white-space:nowrap; }
+
+  .jump { position:sticky; top:53px; z-index:40; background:var(--ink); overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+  .jump::-webkit-scrollbar { display:none; }
+  .jump-inner { max-width:760px; margin:0 auto; padding:8px 10px; display:flex; gap:8px; }
+  .jump a { flex:0 0 auto; color:#fff; text-decoration:none; font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:16px; letter-spacing:.03em; padding:7px 12px; border:2px solid #fff; }
+  .jump a:active, .jump a:hover { background:var(--yellow); color:var(--ink); border-color:var(--yellow); }
+
+  main { max-width:760px; margin:0 auto; padding:18px 14px 30px; }
+  .hero { background:#fff; border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:20px 18px; margin-bottom:22px; }
+  .hero .tag { display:inline-block; background:var(--red); color:#fff; font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:15px; letter-spacing:.06em; padding:3px 9px; margin-bottom:10px; }
+  .hero h1 { font-size:clamp(36px,10vw,64px); overflow-wrap:anywhere; font-weight:800; }
+  .hero p { margin:12px 0 16px; }
+  .btns { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn { display:flex; align-items:center; justify-content:center; text-align:center; min-height:54px; padding:10px; text-decoration:none; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:20px; letter-spacing:.02em; border:3px solid var(--ink); color:var(--ink); background:var(--yellow); }
+  .btn.red { background:var(--red); color:#fff; }
+  .btn:active { transform:translate(2px,2px); }
+
+  section { margin:0 0 22px; }
+  .card { background:#fff; border:3px solid var(--ink); padding:18px 16px; }
+  .sec-title { display:inline-block; background:var(--ink); color:var(--yellow); font-size:28px; font-weight:800; padding:6px 12px 4px; margin-bottom:-3px; position:relative; }
+  .card h3 { font-size:23px; font-weight:800; color:var(--red); margin:20px 0 8px; }
+  .card h3:first-child { margin-top:0; }
+  .card p { margin:0 0 12px; }
+  .card ul, .card ol { margin:0 0 12px; padding-left:22px; }
+  .card li { margin-bottom:8px; }
+  .card li:last-child, .card p:last-child { margin-bottom:0; }
+
+  .script { background:var(--ink); color:#fff; padding:16px; border-left:8px solid var(--yellow); margin:0 0 6px; }
+  .script p { margin:0; }
+  .copy { font:inherit; font-family:var(--cond); font-weight:700; text-transform:uppercase; font-size:16px; background:none; border:none; color:var(--red); padding:6px 0; cursor:pointer; }
+
+  .qa { border-top:2px solid #e3e3e3; padding:12px 0; }
+  .qa:first-of-type { border-top:none; padding-top:0; }
+  .qa b { display:block; }
+
+  .log { background:var(--red); color:#fff; border:3px solid var(--ink); padding:18px 16px; display:grid; grid-template-columns:1fr auto; gap:14px; align-items:center; }
+  .log h2 { font-size:34px; font-weight:800; }
+  .log p { margin:6px 0 12px; }
+  .log .btn { background:#fff; color:var(--ink); }
+  .log img { width:110px; height:110px; background:#fff; padding:6px; border:3px solid var(--ink); }
+
+  .rules { counter-reset:r; list-style:none; padding:0 !important; }
+  .rules li { counter-increment:r; position:relative; padding-left:44px; min-height:34px; margin-bottom:14px !important; }
+  .rules li::before { content:counter(r); position:absolute; left:0; top:-4px; font-family:var(--cond); font-weight:800; font-size:36px; color:var(--orange); line-height:1; }
+
+  details { border-top:2px solid #e3e3e3; }
+  details:first-of-type { border-top:none; }
+  summary { list-style:none; cursor:pointer; padding:14px 34px 14px 0; position:relative; font-weight:500; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:4px; top:8px; font-family:var(--cond); font-weight:800; font-size:30px; color:var(--red); }
+  details[open] summary::after { content:"–"; }
+  details > div { padding:0 0 14px; }
+
+  .links { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .links a { display:block; background:#fff; border:3px solid var(--ink); padding:12px; text-decoration:none; color:var(--ink); min-height:72px; }
+  .links a b { display:block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:19px; line-height:1.05; }
+  .links a span { display:block; color:var(--red); font-size:14px; font-weight:500; margin-top:4px; }
+  .links a:active { background:var(--yellow); }
+
+  .prizes { display:grid; gap:8px; margin:10px 0 0; padding:0; list-style:none; }
+  .prizes li { background:var(--sky); padding:10px 12px; border-left:6px solid var(--yellow); margin:0 !important; }
+
+  footer { text-align:center; font-size:14px; color:var(--gray); padding:10px 14px 20px; }
+  footer a { color:var(--ink); }
+
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:3px solid var(--ink); padding:9px 10px calc(9px + env(safe-area-inset-bottom)); }
+  .dock-inner { max-width:760px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .dock .btn { min-height:48px; font-size:19px; }
+
+  @media (max-width:380px) { .btns, .links { grid-template-columns:1fr; } .log { grid-template-columns:1fr; } .log img { display:none; } }
+  @media (min-width:700px) { .log img { width:130px; height:130px; } }
+</style>
 </head>
 <body>
-<p>Opening the Neighborhood Captain Toolkit… If nothing happens, <a href="https://canva.link/bsbc-neighborhood-captain-toolkit">tap here</a>.</p>
+
+<nav class="site-bar" aria-label="Site">
+  <div class="site-bar-inner">
+    <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span>Baltimore Small<br>Business Coalition</span></a>
+    <a class="print-link" href="https://canva.link/bsbc-neighborhood-captain-toolkit">Printable version</a>
+  </div>
+</nav>
+
+<nav class="jump" aria-label="Sections">
+  <div class="jump-inner">
+    <a href="#start">Start here</a>
+    <a href="#visit">At a business</a>
+    <a href="#hesitate">If they hesitate</a>
+    <a href="#rules">Ground rules</a>
+    <a href="#race">Race to 200</a>
+    <a href="#members">New members</a>
+    <a href="#talk">Talking points</a>
+    <a href="#council">Council + associations</a>
+    <a href="#spread">Spread the word</a>
+    <a href="#links">Links</a>
+  </div>
+</nav>
+
+<main>
+  <div class="hero">
+    <span class="tag">For captains</span>
+    <h1>Neighborhood Captain Toolkit</h1>
+    <p>We're 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights. Captains bring that fight to their own block, business owners or not.</p>
+    <div class="btns">
+      <a class="btn red" href="/checkin">Log a visit</a>
+      <a class="btn" href="/join">Sign-up form</a>
+    </div>
+  </div>
+
+  <section id="start">
+    <h2 class="sec-title">Start here</h2>
+    <div class="card">
+      <h3>1. Sign up and say hi</h3>
+      <p>Fill out the <a href="/join?as=volunteer">captain sign-up form</a> and tell us your neighborhood. Then join <a href="https://discord.gg/A3T4F4cBfK">our Discord</a> and ask where to grab a stack of flyers.</p>
+      <h3>2. Your first week</h3>
+      <p>Visit 3 places you already go this week, then post how it went in Discord. After that, aim for 5 a month.</p>
+      <h3>3. Bigger moves</h3>
+      <p>Get your neighborhood association on board, and help owners in your district meet their council rep. Both are <a href="#council">below</a>.</p>
+    </div>
+  </section>
+
+  <section id="visit">
+    <h2 class="sec-title">At a business</h2>
+    <div class="card">
+      <h3>Who to ask</h3>
+      <ul>
+        <li>Places you already go, since owners trust their regulars.</li>
+        <li>Your own block or corridor, especially in the Black Butterfly in East and West Baltimore.</li>
+        <li>Owners who've had landlord or permit trouble.</li>
+        <li>Skip chains, franchises and big out-of-town landlord groups.</li>
+      </ul>
+
+      <h3>What to say</h3>
+      <div class="script"><p id="script">Hi! Are you the owner? I'm ____ [I own ____ nearby / I live in the neighborhood], and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent overnight or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 125+ local businesses and neighbors pushing City Council to fix both. Can I pull up the form?</p></div>
+      <button class="copy" type="button" data-copy="script">Copy the script</button>
+
+      <h3>The ask</h3>
+      <ul>
+        <li><b>At minimum:</b> fill out the sign-up form and let us share their logo.</li>
+        <li><b>If they're up for more:</b> share their story, put up the window sign or tell their customers.</li>
+      </ul>
+
+      <h3>Once they say yes</h3>
+      <ol>
+        <li>Fill out <a href="/join">the form</a> together on your phone.</li>
+        <li>Ask them to put your name on the form.</li>
+        <li><a href="/checkin">Log the visit.</a></li>
+        <li>Leave a flyer and show them the <a href="#members">new member steps</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="log">
+      <div>
+        <h2>Log every visit</h2>
+        <p>Even a no. It takes 30 seconds and updates our tracker for you.</p>
+        <a class="btn" href="/checkin">Open the check-in</a>
+      </div>
+      <img src="assets/qr-checkin.png" alt="QR code for the check-in form">
+    </div>
+  </section>
+
+  <section id="hesitate">
+    <h2 class="sec-title">If they hesitate</h2>
+    <div class="card">
+      <div class="qa"><b>"My landlord would see that."</b> Totally fair. They can sign on without being listed publicly. We may still share their name privately with City Council.</div>
+      <div class="qa"><b>"I'm slammed."</b> No problem. Leave a flyer and check back another day.</div>
+      <div class="qa"><b>"I don't want to get political."</b> Signing on just adds their name. Speaking up publicly is their call.</div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="sec-title">Ground rules</h2>
+    <div class="card">
+      <ol class="rules">
+        <li>We can't take on individual cases. Point owners to the <a href="/resources">Resources page</a> for grants, loans, coaching and lease help.</li>
+        <li>Stick to the demands in <a href="#asks">what we're asking for</a>. If someone wants something added, say you'll bring it back to the group.</li>
+        <li>Stay in your neighborhood (plus the one next door if you've taken it on) and talk to your own council rep. Check with us before reaching out anywhere else.</li>
+        <li>Keep it short, since owners are working. If they're not interested, thank them and move on. Don't argue about the bill.</li>
+        <li>Don't know an answer? Point them to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="race">
+    <h2 class="sec-title">The Race to 200</h2>
+    <div class="card">
+      <p>We want 200 small businesses in the coalition by Feb 28. Bring in the most businesses and win.</p>
+      <p>When a business fills out the sign-up form, make sure they put your name as the person who invited them. Each business counts as one point. The 3 people with the most points win:</p>
+      <ul class="prizes">
+        <li>A spotlight post on our Instagram</li>
+        <li>A shout-out in our email to members and supporters</li>
+        <li>A free limited-print t-shirt you can't buy anywhere</li>
+        <li>A gift card to a local business of your choice</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="members">
+    <h2 class="sec-title">Show new members</h2>
+    <div class="card">
+      <p>Pull this up for every business that signs on. Each step takes a few minutes.</p>
+      <div class="qa"><b>Send a letter to City Council</b> It goes to Council President Cohen and their councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz">Send the letter</a></div>
+      <div class="qa"><b>Post about it</b> Tell followers why they joined and tag @bmoresmallbizrights. Once their logo is on our website, we'll email them a graphic to post.</div>
+      <div class="qa"><b>Put up the window sign</b> By the register or in the window, so customers can send a letter too. <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view">Get the sign</a></div>
+      <div class="qa"><b>Need help?</b> Free grants, loans, coaching and lease help are on our <a href="/resources">Resources page</a>.</div>
+      <div class="qa"><b>Share your story</b> Trouble with a landlord or the city? Email <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</div>
+    </div>
+  </section>
+
+  <section id="talk">
+    <h2 class="sec-title">Talking points</h2>
+    <div class="card">
+      <details><summary>Our neighborhood spots are at risk because of predatory landlords.</summary><div>The places that put the charm in Charm City have zero meaningful tenant protections. A landlord can refuse a renewal, spike the rent overnight, stick a tenant with repairs or change the locks with their stuff inside.</div></details>
+      <details><summary>Baltimore already knows it has a vacancy problem.</summary><div>Count the empty storefronts on any commercial street. Many don't even have a lease sign. We don't have an investment problem; we have a vacancy problem.</div></details>
+      <details><summary>Local businesses build generational wealth.</summary><div>For Black, Brown, women and immigrant Baltimoreans, opening a business is one of the main ways to build wealth at home. Every $100 spent locally keeps $48 in our neighborhoods.</div></details>
+      <details><summary>Empty storefronts drag the whole block down.</summary><div>One dark storefront makes a block less inviting to walk, and the shops next door lose the foot traffic they need.</div></details>
+      <details><summary>It's worked in other cities.</summary><div>D.C., New York, San Francisco, Oakland and Seattle have passed versions of these protections. San Francisco's vacancy tax cut storefront vacancies in half in corridors like North Beach.</div></details>
+
+      <h3 style="margin-top:22px">If they push back</h3>
+      <details><summary>"Won't landlords pass it on to tenants?"</summary><div>You can't pass a vacancy fee to a tenant you don't have. It disappears once someone's in the space.</div></details>
+      <details><summary>"I'm a good landlord. Why should I pay?"</summary><div>You won't. Listed spaces, renovations and probate are exempt. This is about storefronts dark for years. A good landlord isn't springing a rent hike with no warning or sticking a tenant with a $20k HVAC bill.</div></details>
+      <details><summary>"Isn't red tape the bigger problem?"</summary><div>It's huge, which is why it has its own section of the bill. But red tape isn't why a building on Fleet has sat dark for six years.</div></details>
+      <details><summary>"Won't this raise prices or scare landlords off?"</summary><div>Landlords can deduct the costs of an empty storefront for as long as it sits vacant, and research on urban retail shows many leave spaces empty on purpose waiting for top-dollar rent. Our protections change that math. Notice before a rent hike also helps shops keep prices steady.</div></details>
+      <details><summary>"What if an owner just can't find a tenant?"</summary><div>Then they don't pay. A storefront that's listed, under renovation or in probate is exempt, the way D.C. does it. The rate rises the longer a space sits dark.</div></details>
+      <details><summary>"When could this become law?"</summary><div>We expect the first bills in early 2027, followed by hearings at City Hall. The full Bill of Rights will take a few bills.</div></details>
+      <details><summary>"Who's funding this?"</summary><div>Nobody's calling the shots but us. We're entirely volunteer-led, and our GoFundMe covers printing and materials.</div></details>
+
+      <h3 id="asks" style="margin-top:22px">What we're asking for</h3>
+      <ul>
+        <li><b>Fair leases:</b> protection from harassment and lockouts, fair warning before rent hikes or non-renewals, basic maintenance protections and a chance to buy their storefront.</li>
+        <li><b>Bring vacant storefronts back to life:</b> a public vacancy database, a commercial vacancy tax and support for tenant buildouts.</li>
+        <li><b>Cut red tape:</b> faster permits, dedicated help at City Hall and easier access to financing.</li>
+      </ul>
+      <p>Council President Zeke Cohen has endorsed the vacancy tax, and Councilmember Zac Blanchard was an early champion. <a href="/campaign">Read the full plan</a></p>
+    </div>
+  </section>
+
+  <section id="council">
+    <h2 class="sec-title">Council + associations</h2>
+    <div class="card">
+      <details><summary><b>Meet your council rep</b></summary><div>
+        <p><b>Tell us first.</b> Post in Discord or write to bmoresmallbizrights@gmail.com before your meeting. We'll help the owners prep and fill you in on where your rep stands.</p>
+        <p><b>Before:</b> find your rep at <a href="https://www.baltimorecity.gov/city-council">baltimorecity.gov/city-council</a>, ask their scheduler for 15 to 20 minutes as a constituent, and bring 2 or 3 owners from the district.</p>
+        <p><b>In the room:</b> say where you live or work, tell one real story about one business, then ask "Will you support the Small Business Bill of Rights?" and let them answer. Can't answer a question? Say you'll follow up.</p>
+        <p><b>After:</b> send a thank-you the same day, follow up on anything you promised, and email us what they said.</p>
+        <p>Keep it cordial. A "not yet" today can turn into a yes by the vote.</p>
+      </div></details>
+      <details><summary><b>Bring in your neighborhood association</b></summary><div>
+        <p><b>Get on the agenda.</b> Ask the president for five minutes at the next meeting, tell us in Discord once you have a date, and bring a local owner if one can make it.</p>
+        <p><b>Make two asks.</b> Sign on to the coalition (the <a href="/join">sign-up form</a> works for associations too) and send a letter of support to their councilmember and Council President Cohen.</p>
+        <p><b>Close it out.</b> Send them the <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy">fill-in letter</a>, ask them to cc us so we can count it, and post the win in Discord.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section id="spread">
+    <h2 class="sec-title">Spread the word</h2>
+    <div class="card">
+      <p>Most people will send a letter if someone they know asks. Help us hit 500 letters to Council by January 31.</p>
+      <ul>
+        <li><b>Text five friends.</b> Write their names down and check them off once they've sent it.</li>
+        <li><b>Group chat it.</b> Building chat, listserv, work Slack, softball team.</li>
+        <li><b>Post your spot.</b> Snap a photo at your favorite local shop and tag them and @bmoresmallbizrights.</li>
+        <li><b>At the counter.</b> Buying a coffee? Ask the owner if they've joined.</li>
+      </ul>
+      <div class="script"><p id="text">Hey! Can you take one minute to tell City Council to protect Baltimore small businesses? Our favorite spots need this. bmoresmallbusinessrights.com</p></div>
+      <button class="copy" type="button" data-copy="text">Copy the text</button>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2 class="sec-title">Every link</h2>
+    <div class="links">
+      <a href="/checkin"><b>Log a business visit</b><span>Open the check-in →</span></a>
+      <a href="/join"><b>Business sign-up form</b><span>Open the form →</span></a>
+      <a href="https://discord.gg/A3T4F4cBfK"><b>Our Discord</b><span>Join the server →</span></a>
+      <a href="https://actionnetwork.org/letters/protect-bmore-small-biz"><b>Council letter</b><span>Send the letter →</span></a>
+      <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view"><b>Window sign</b><span>Download and print →</span></a>
+      <a href="/resources"><b>Small business resources</b><span>See the Resources page →</span></a>
+      <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy"><b>Association letter</b><span>Make a copy →</span></a>
+      <a href="https://www.baltimorecity.gov/city-council"><b>Find your council rep</b><span>Look up your district →</span></a>
+      <a href="/campaign"><b>What we're asking for</b><span>Read the full plan →</span></a>
+      <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now"><b>Chip in</b><span>Donate on GoFundMe →</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Stuck? Ask in <a href="https://discord.gg/A3T4F4cBfK">Discord</a> or email <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.<br>
+  <a href="https://canva.link/bsbc-neighborhood-captain-toolkit">Printable toolkit</a> · <a href="https://instagram.com/bmoresmallbizrights">@bmoresmallbizrights</a>
+</footer>
+
+<div class="dock">
+  <div class="dock-inner">
+    <a class="btn red" href="/checkin">Log a visit</a>
+    <a class="btn" href="/join">Sign-up form</a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.copy).textContent, old = b.textContent;
+      var done = function () { b.textContent = 'Copied!'; setTimeout(function () { b.textContent = old; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {});
+    });
+  });
+</script>
 </body>
 </html>
