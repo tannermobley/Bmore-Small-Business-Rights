@@ -85,6 +85,19 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 .cf-chip svg{width:20px;height:20px;}
 .cf-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:15px;}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+.pop{position:fixed;inset:0;background:rgba(28,28,28,.6);display:flex;align-items:flex-start;justify-content:center;padding:28px 14px;overflow:auto;z-index:1000;}
+.pop.hidden{display:none;}
+.pop-box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);max-width:520px;width:100%;padding:22px 20px 20px;position:relative;}
+.pop-box h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:40px;line-height:.95;margin:4px 0 8px;color:var(--red);text-shadow:3px 3px 0 var(--ink);}
+.pop-box .lead{margin:0 0 18px;font-size:17px;}
+.pop-x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);}
+.step{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--ink);padding:10px 12px;margin-bottom:10px;background:var(--hl);}
+.step .n{flex:0 0 34px;height:34px;background:var(--ink);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;}
+.step.done .n{background:#2E8B57;}
+.step b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:21px;line-height:1.05;}
+.step p{margin:3px 0 8px;font-size:15px;}
+.step a,.step button.go{display:inline-block;background:var(--red);color:#fff;border:2px solid var(--ink);padding:7px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;text-decoration:none;cursor:pointer;}
+.pop-later{display:block;margin:8px auto 0;background:none;border:0;text-decoration:underline;font-size:15px;cursor:pointer;color:var(--ink);}
 </style>
 </head>
 <body>
@@ -132,7 +145,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <p class="intro">Pick one or both.</p>
       <div class="field big"><div class="opts">
         <label class="opt"><input type="checkbox" name="doing" value="business"><span><b>Sign on my business or group</b><small>Add your business, neighborhood association, nonprofit or organization to the coalition.</small></span></label>
-        <label class="opt"><input type="checkbox" name="doing" value="volunteer"><span><b>Volunteer</b><small>Talk to businesses with our canvass team, lend a skill, or lead the work in your neighborhood.</small></span></label>
+        <label class="opt"><input type="checkbox" name="doing" value="volunteer"><span><b>Volunteer</b><small>Visit local businesses with a team, help from home, or lead the work in your neighborhood.</small></span></label>
       </div></div>
     </section>
 
@@ -140,7 +153,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <span class="label-box red cond">Your business or group</span>
       <div class="member">
         <p class="member-h cond">What it means to join</p>
-        <p class="member-p">Every business that signs on tells City Council this is real and it's big.</p>
+        <p class="member-p">The more businesses that sign on, the harder it is for City Council to ignore us.</p>
         <p class="member-sub">What you get</p>
         <ul>
           <li>Your logo on our website and member graphics</li>
@@ -156,7 +169,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="orgtype" value="Non-profit or community group">Nonprofit or community group</label>
           <label class="opt"><input type="radio" name="orgtype" value="Other">Other</label>
         </div></div>
-      <div class="field"><span class="q">Do you confirm you're signing on in support of the Small Business Bill of Rights? <span class="req">*</span></span>
+      <div class="field"><span class="q">Do you support the Small Business Bill of Rights? <span class="req">*</span></span>
         <span class="hint"><a href="https://bmoresmallbusinessrights.com/campaign" target="_blank" rel="noopener">See what we're asking for</a></span>
         <div class="opts">
           <label class="opt"><input type="radio" name="signon" value="Yes, sign us on">Yes, sign us on</label>
@@ -178,10 +191,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="coowners" value="Yes">Yes</label>
           <label class="opt"><input type="radio" name="coowners" value="I'm the only owner">I'm the only owner</label>
         </div></div>
-      <div class="field"><span class="q">Are you currently in a commercial lease?</span>
+      <div class="field"><span class="q">Do you rent your space?</span>
         <div class="opts">
           <label class="opt"><input type="radio" name="lease" value="Yes">Yes</label>
-          <label class="opt"><input type="radio" name="lease" value="No">No</label>
+          <label class="opt"><input type="radio" name="lease" value="No">No, we own it</label>
           <label class="opt"><input type="radio" name="lease" value="Not Applicable">Doesn't apply to us</label>
         </div></div>
       <div class="field"><span class="q">What we ask of members</span><span class="hint">Each takes a few minutes. Check the ones you'll do this month.</span>
@@ -189,7 +202,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="checkbox" name="bizhelp" value="Send a letter to City Council"><span><b>Send a letter to City Council</b><small>Takes about a minute. We'll send you the link.</small></span></label>
           <label class="opt"><input type="checkbox" name="bizhelp" value="Put up a flyer or window sign"><span><b>Put our sign in your window</b><small>Or by the register, so customers can send a letter too.</small></span></label>
           <label class="opt"><input type="checkbox" name="bizhelp" value="Post about it on our socials"><span><b>Share a post</b><small>Tell your followers why you joined. We'll send you graphics.</small></span></label>
-          <label class="opt"><input type="checkbox" name="bizhelp" value="Share action alerts with customers and staff"><span><b>Pass along action alerts</b><small>Forward our alerts to your customers, staff or members when we need a push.</small></span></label>
+          <label class="opt"><input type="checkbox" name="bizhelp" value="Share action alerts with customers and staff"><span><b>Pass along action alerts</b><small>Forward our alerts to your customers, staff or members before a big vote.</small></span></label>
           <label class="opt"><input type="checkbox" name="bizhelp" value="Connect us with businesses"><span><b>Bring in another business</b><small>Introduce us to a neighbor business that should be part of this.</small></span></label>
         </div></div>
       <div class="field"><span class="q">Would you be open to sharing your story publicly?</span>
@@ -217,16 +230,16 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <p class="intro">Check whatever fits. Everyone who signs up also gets alerts about hearings and actions.</p>
       <div class="field big"><span class="q">How would you like to help? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="checkbox" name="help" value="Canvass with a team"><span><b>Canvass with a team</b><small>Go business to business with other volunteers for an hour or two and get them signed on. We train you first.</small></span></label>
+          <label class="opt"><input type="checkbox" name="help" value="Visit businesses with a team"><span><b>Visit businesses with a team</b><small>Walk a few blocks with other volunteers for an hour or two, talk to shop owners and ask them to join. We show you how first.</small></span></label>
           <label class="opt"><input type="checkbox" name="help" value="Help from home"><span><b>Help from home</b><small>Take on a project with social media, design, writing, photos, data entry or research.</small></span></label>
-          <label class="opt"><input type="checkbox" name="help" value="Neighborhood Captain"><span><b>Be a Neighborhood Captain</b><small>Be our point person for your neighborhood. Captains sign up about 5 local businesses a month, get their neighborhood association to back the bill and set up a meeting with their council rep. You get a toolkit, scripts and a team in Discord to help.</small></span></label>
+          <label class="opt"><input type="checkbox" name="help" value="Neighborhood Captain"><span><b>Be a Neighborhood Captain</b><small>Be our point person for your neighborhood. Captains sign up about 5 local businesses a month, get their neighborhood association to back the bill and set up a meeting with their council rep. You get a toolkit, scripts and a team chat for support.</small></span></label>
           <label class="opt"><input type="checkbox" name="help" value="Not sure yet"><span><b>Not sure yet</b><small>Tell me where you need help.</small></span></label>
         </div></div>
       <div class="field"><span class="q">Any skills you'd like to use?</span><span class="hint">Optional. Pick any.</span>
         <div class="opts">
           <label class="opt"><input type="checkbox" name="skills" value="Helping with Social Media">Social media</label>
           <label class="opt"><input type="checkbox" name="skills" value="Graphic design">Graphic design</label>
-          <label class="opt"><input type="checkbox" name="skills" value="Helping with Comms & Messaging">Writing and messaging</label>
+          <label class="opt"><input type="checkbox" name="skills" value="Helping with Comms & Messaging">Writing</label>
           <label class="opt"><input type="checkbox" name="skills" value="Photography or Videography">Photos or video</label>
           <label class="opt"><input type="checkbox" name="skills" value="Helping with Data, Research, and Graphs">Data and research</label>
           <label class="opt"><input type="checkbox" name="skills" value="Event planning">Event planning</label>
@@ -238,13 +251,13 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="time" value="A few hours a month">A few hours a month</label>
           <label class="opt"><input type="radio" name="time" value="A few hours a week">A few hours a week</label>
         </div></div>
-      <div class="field"><label for="experience">Anything else we should know?</label><span class="hint">Optional. Experience, ideas, a job at City Hall, anything.</span><textarea id="experience" name="experience"></textarea></div>
+      <div class="field"><label for="experience">Anything else we should know?</label><span class="hint">Optional. Experience, ideas, questions.</span><textarea id="experience" name="experience"></textarea></div>
     </section>
 
     <section class="card hidden" id="last">
       <span class="label-box cond">Last thing</span>
       <div class="field"><label for="heard">How did you hear about us?</label><input id="heard" name="heard" type="text"></div>
-      <div class="field"><label for="invited">Did a captain or volunteer invite you? Add their name.</label><span class="hint">So they get credit in the Race to 200.</span><input id="invited" name="invited" type="text"></div>
+      <div class="field"><label for="invited">Did a captain or volunteer invite you? Add their name.</label><span class="hint">So they get credit for bringing you in.</span><input id="invited" name="invited" type="text"></div>
     </section>
 
     <p class="err hidden" id="err" role="alert"></p>
@@ -257,12 +270,21 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <span class="label-box cond">You're in!</span>
       <p id="doneMsg">Thanks for joining the Baltimore Small Business Coalition.</p>
       <div class="next">
-        <a class="primary vol-next hidden" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Join our Discord <span>→</span></a>
+        <a class="primary vol-next hidden" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Join our team chat <span>→</span></a>
         <a class="vol-next hidden" href="https://bmoresmallbusinessrights.com/toolkit" target="_blank" rel="noopener">See the captain toolkit <span>→</span></a>
         <a class="primary biz-next hidden" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send a letter to City Council <span>→</span></a>
         <a class="biz-next hidden" href="https://bmoresmallbusinessrights.com/resources">Resources for your business <span>→</span></a>
       </div>
     </section>
+  </div>
+  <div class="pop hidden" id="pop" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <div class="pop-box">
+      <button class="pop-x" type="button" aria-label="Close" data-close>&times;</button>
+      <h2 id="popTitle" class="cond">You're in!</h2>
+      <p class="lead" id="popLead"></p>
+      <div id="popSteps"></div>
+      <button class="pop-later" type="button" data-close>I'll do these later</button>
+    </div>
   </div>
 </main>
 
@@ -361,14 +383,49 @@ var MAX_LOGO = 5 * 1024 * 1024;
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
       document.querySelectorAll('.biz-next').forEach(function(a){ a.classList.toggle('hidden', !isBiz); });
-      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our Discord to meet the team and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
+      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
       document.getElementById('done').classList.remove('hidden');
       window.scrollTo(0, 0);
+      openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1);
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Sign me up →';
       err.textContent = 'Something went wrong sending the form. Please try again, or email bmoresmallbizrights@gmail.com.'; err.classList.remove('hidden');
     });
   });
+
+  var LETTER = 'https://actionnetwork.org/letters/protect-bmore-small-biz',
+      DISCORD = 'https://discord.gg/A3T4F4cBfK',
+      TOOLKIT = 'https://bmoresmallbusinessrights.com/toolkit',
+      JOIN = 'https://bmoresmallbusinessrights.com/join';
+  function share(){
+    var msg = 'I just joined the Baltimore Small Business Coalition. They\'re fighting to keep local shops open. Join us: ' + JOIN;
+    if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
+    else { location.href = 'sms:?&body=' + encodeURIComponent(msg); }
+  }
+  function openPop(isBiz, isVol, isCaptain){
+    var steps = [];
+    if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
+    if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
+    steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
+    if (steps.length < 3) steps.push({ t: isBiz ? 'Tell a neighbor business' : 'Invite a friend', d: isBiz ? 'Text the business next door and ask them to sign on too.' : 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
+    document.getElementById('popLead').textContent = 'Here ' + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
+    var box = document.getElementById('popSteps'); box.innerHTML = '';
+    steps.slice(0, 3).forEach(function(s, i){
+      var el = document.createElement('div'); el.className = 'step';
+      el.innerHTML = '<span class="n">' + (i + 1) + '</span><div><b></b><p></p></div>';
+      el.querySelector('b').textContent = s.t; el.querySelector('p').textContent = s.d;
+      var go;
+      if (s.fn) { go = document.createElement('button'); go.type = 'button'; go.className = 'go'; go.addEventListener('click', s.fn); }
+      else { go = document.createElement('a'); go.href = s.h; go.target = '_blank'; go.rel = 'noopener'; }
+      go.textContent = s.l + ' \u2192';
+      go.addEventListener('click', function(){ el.classList.add('done'); el.querySelector('.n').textContent = '\u2713'; });
+      el.querySelector('div').appendChild(go); box.appendChild(el);
+    });
+    var pop = document.getElementById('pop'); pop.classList.remove('hidden');
+    pop.querySelector('.pop-x').focus();
+  }
+  document.querySelectorAll('#pop [data-close]').forEach(function(b){ b.addEventListener('click', function(){ document.getElementById('pop').classList.add('hidden'); }); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('pop').classList.add('hidden'); });
 
   show();
 })();
