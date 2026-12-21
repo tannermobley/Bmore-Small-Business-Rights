@@ -102,6 +102,13 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 .embed .hero-wrap .hero { padding:16px 14px 14px; }
 .embed .hero img, .embed .hero h1 { display:none !important; }
 .embed .hero p { font-size:15px; }
+.letter-hero{border:3px solid var(--ink);background:var(--red);color:#fff;padding:16px 16px 18px;margin:0 0 16px;box-shadow:5px 5px 0 var(--ink);}
+.letter-hero b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1;}
+.letter-hero p{margin:6px 0 12px;font-size:15px;}
+.letter-go{display:block;text-align:center;background:var(--amber);color:var(--ink);border:3px solid var(--ink);padding:12px 10px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;text-transform:uppercase;text-decoration:none;}
+.letter-hero.done .letter-go{background:#fff;}
+.then{font-weight:600;margin:0 0 8px;font-size:15px;}
+.step b{font-size:18px !important;}
 </style>
 </head>
 <body>
@@ -274,9 +281,9 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <span class="label-box cond">You're in!</span>
       <p id="doneMsg">Thanks for joining the Baltimore Small Business Coalition.</p>
       <div class="next">
-        <a class="primary vol-next hidden" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Join our team chat <span>→</span></a>
+        <a class="vol-next hidden" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Join our team chat <span>→</span></a>
         <a class="vol-next hidden" href="https://bmoresmallbusinessrights.com/toolkit" target="_blank" rel="noopener">See the captain toolkit <span>→</span></a>
-        <a class="primary biz-next hidden" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send a letter to City Council <span>→</span></a>
+        <a class="primary" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send a letter to City Council <span>→</span></a>
         <a class="biz-next hidden" href="https://bmoresmallbusinessrights.com/resources" target="_top">Resources for your business <span>→</span></a>
       </div>
     </section>
@@ -443,15 +450,26 @@ var LOADED = Date.now();
     var steps = [];
     if (isVol) steps.push({ t: 'Join our team chat', d: 'It\'s on Discord. That\'s where volunteers plan visits and trade tips.', l: 'Open Discord', h: DISCORD });
     if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A short read that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
-    steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, so you just add your name.', l: 'Send the letter', h: LETTER });
     if (isBiz) {
       steps.push({ t: 'Follow us on Instagram', d: 'We post hearing dates there and shout out our members.', l: 'Follow @bmoresmallbizrights', h: IG });
-      if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story that you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
+      steps.push({ t: 'Tell your customers you joined', d: 'Post a story that you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
-    if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
-    document.getElementById('popLead').textContent = (hasQ ? 'We\'ll email you back about your questions. In the meantime, here ' : 'Here ') + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
+    steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
+    steps = steps.slice(0, 2);
+    document.getElementById('popLead').textContent = hasQ
+      ? 'We\'ll email you back about your questions. While you\'re here, one more thing that really helps:'
+      : 'One more thing while you\'re here. It\'s the most useful minute you can give us:';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
-    steps.slice(0, 3).forEach(function(s, i){
+
+    var hero = document.createElement('div'); hero.className = 'letter-hero';
+    hero.innerHTML = '<b>Send your letter to City Council</b><p>It takes about a minute. We wrote it, so you just add your name and hit send.</p>';
+    var lg = document.createElement('a'); lg.href = LETTER; lg.target = '_blank'; lg.rel = 'noopener'; lg.className = 'letter-go';
+    lg.textContent = 'Send my letter \u2192';
+    lg.addEventListener('click', function(){ hero.classList.add('done'); lg.textContent = 'Thank you! \u2713'; });
+    hero.appendChild(lg); box.appendChild(hero);
+
+    var then = document.createElement('p'); then.className = 'then'; then.textContent = 'Then, when you have time:'; box.appendChild(then);
+    steps.forEach(function(s, i){
       var el = document.createElement('div'); el.className = 'step';
       el.innerHTML = '<span class="n">' + (i + 1) + '</span><div><b></b><p></p></div>';
       el.querySelector('b').textContent = s.t; el.querySelector('p').textContent = s.d;
