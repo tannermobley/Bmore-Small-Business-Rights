@@ -396,7 +396,8 @@ var MAX_LOGO = 5 * 1024 * 1024;
   var LETTER = 'https://actionnetwork.org/letters/protect-bmore-small-biz',
       DISCORD = 'https://discord.gg/A3T4F4cBfK',
       TOOLKIT = 'https://bmoresmallbusinessrights.com/toolkit',
-      JOIN = 'https://bmoresmallbusinessrights.com/join';
+      JOIN = 'https://bmoresmallbusinessrights.com/join',
+      IG = 'https://www.instagram.com/bmoresmallbizrights/';
   function share(){
     var msg = 'I just joined the Baltimore Small Business Coalition. They\'re fighting to keep local shops open. Join us: ' + JOIN;
     if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
@@ -407,7 +408,11 @@ var MAX_LOGO = 5 * 1024 * 1024;
     if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
     if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
     steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
-    if (steps.length < 3) steps.push({ t: isBiz ? 'Tell a neighbor business' : 'Invite a friend', d: isBiz ? 'Text the business next door and ask them to sign on too.' : 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
+    if (isBiz) {
+      steps.push({ t: 'Follow us on Instagram', d: 'So you see hearing dates and can share our posts with your customers.', l: 'Follow @bmoresmallbizrights', h: IG });
+      if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story saying you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
+    }
+    if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
     document.getElementById('popLead').textContent = 'Here ' + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
     steps.slice(0, 3).forEach(function(s, i){
