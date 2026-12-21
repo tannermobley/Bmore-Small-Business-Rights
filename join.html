@@ -304,6 +304,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 // Paste the Apps Script web app URL here after deploying it.
 var ENDPOINT = "";
 var MAX_LOGO = 5 * 1024 * 1024;
+var LOADED = Date.now();
 
 (function(){
   var form = document.getElementById('join');
@@ -324,6 +325,10 @@ var MAX_LOGO = 5 * 1024 * 1024;
     document.getElementById('logoField').classList.toggle('hidden', val('logo').indexOf('No') === 0);
   }
   form.addEventListener('change', show);
+  Array.prototype.forEach.call(form.querySelectorAll('.field'), function(f, i){
+    var q = f.querySelector('.q'), o = f.querySelector('.opts');
+    if (q && o) { q.id = q.id || 'q' + i; o.setAttribute('role', 'group'); o.setAttribute('aria-labelledby', q.id); }
+  });
 
   fileIn.addEventListener('change', function(){
     var f = fileIn.files[0];
@@ -335,7 +340,21 @@ var MAX_LOGO = 5 * 1024 * 1024;
       var f = fileIn.files[0];
       if (!f || f.size > MAX_LOGO || biz.classList.contains('hidden') || document.getElementById('logoField').classList.contains('hidden')) return resolve(null);
       var r = new FileReader();
-      r.onload = function(){ resolve({ data: String(r.result).split(',')[1], name: f.name, type: f.type }); };
+      r.onload = function(){
+        var raw = { data: String(r.result).split(',')[1], name: f.name, type: f.type };
+        // Big photos get shrunk to 1600px so the upload is quick. SVGs and small files go as they are.
+        if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size < 1500000) return resolve(raw);
+        var img = new Image();
+        img.onload = function(){
+          var s = Math.min(1, 1600 / Math.max(img.width, img.height));
+          var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var png = f.type === 'image/png', url = c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.9);
+          resolve({ data: url.split(',')[1], name: f.name.replace(/\.\w+$/, png ? '.png' : '.jpg'), type: png ? 'image/png' : 'image/jpeg' });
+        };
+        img.onerror = function(){ resolve(raw); };
+        img.src = r.result;
+      };
       r.onerror = function(){ resolve(null); };
       r.readAsDataURL(f);
     });
@@ -361,7 +380,7 @@ var MAX_LOGO = 5 * 1024 * 1024;
     e.preventDefault();
     err.classList.add('hidden');
     var miss = problems();
-    if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
+    if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); err.scrollIntoView({ block: 'center' }); return; }
     if (!ENDPOINT) { err.textContent = 'This form isn\'t connected yet. Please email bmoresmallbizrights@gmail.com.'; err.classList.remove('hidden'); return; }
     var p = path();
     var ids = checked('identity').filter(function(v){ return v !== 'Other'; });
@@ -377,16 +396,18 @@ var MAX_LOGO = 5 * 1024 * 1024;
         heard: val('heard'), invited: val('invited'),
         logoData: logo ? logo.data : '', logoName: logo ? logo.name : '', logoType: logo ? logo.type : ''
       });
-      return fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
-    }).then(function(){
+      data.append('t', String(Date.now() - LOADED));
+      return fetch(ENDPOINT, { method: 'POST', body: data });
+    }).then(function(res){ return res.json(); }).then(function(r){
+      if (!r || !r.ok) throw new Error(r && r.error || 'failed');
       form.classList.add('hidden');
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
       document.querySelectorAll('.biz-next').forEach(function(a){ a.classList.toggle('hidden', !isBiz); });
-      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
+      document.getElementById('doneMsg').textContent = isBiz && val('signon').indexOf('Yes') !== 0 ? 'Thanks for reaching out. Check your email, then reply with your questions.' : isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
       document.getElementById('done').classList.remove('hidden');
       window.scrollTo(0, 0);
-      openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1);
+      openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1, val('signon').indexOf('Yes') === 0);
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Sign me up →';
       err.textContent = 'Something went wrong sending the form. Please try again, or email bmoresmallbizrights@gmail.com.'; err.classList.remove('hidden');
@@ -403,17 +424,19 @@ var MAX_LOGO = 5 * 1024 * 1024;
     if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
     else { location.href = 'sms:?&body=' + encodeURIComponent(msg); }
   }
-  function openPop(isBiz, isVol, isCaptain){
+  function openPop(isBiz, isVol, isCaptain, signedOn){
     var steps = [];
+    var notYet = isBiz && !signedOn;
+    document.getElementById('popTitle').textContent = notYet ? 'Thanks for reaching out' : 'You\'re in!';
     if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
     if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
     steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
-    if (isBiz) {
+    if (isBiz && signedOn) {
       steps.push({ t: 'Follow us on Instagram', d: 'So you see hearing dates and can share our posts with your customers.', l: 'Follow @bmoresmallbizrights', h: IG });
       if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story saying you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
     if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
-    document.getElementById('popLead').textContent = 'Here ' + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
+    document.getElementById('popLead').textContent = (notYet ? 'We\'ll email you so you can send us your questions. In the meantime, here ' : 'Here ') + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
     steps.slice(0, 3).forEach(function(s, i){
       var el = document.createElement('div'); el.className = 'step';

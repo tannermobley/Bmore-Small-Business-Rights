@@ -111,7 +111,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <section class="card">
       <div class="field"><label for="captain">Your name <span class="req">*</span></label><input id="captain" name="captain" type="text" autocomplete="name"></div>
-      <div class="field"><label for="biz">Business name <span class="req">*</span></label><input id="biz" name="biz" type="text"></div>
+      <div class="field"><label for="biz">Business name <span class="req">*</span></label><span class="hint">Start typing. If it pops up, pick it.</span><input id="biz" name="biz" type="text" list="bizList" autocomplete="off"><datalist id="bizList"></datalist></div>
       <div class="field"><label for="neighborhood">Neighborhood</label><input id="neighborhood" name="neighborhood" type="text"></div>
       <div class="field"><span class="q">How did it go? <span class="req">*</span></span>
         <div class="opts">
@@ -156,6 +156,19 @@ var ENDPOINT = "";
 (function(){
   var form = document.getElementById('checkin'), btn = document.getElementById('submitBtn'), err = document.getElementById('err');
   function val(n){ var r = form.querySelector('input[name="'+n+'"]:checked'); if (r) return r.value; var el = form.querySelector('[name="'+n+'"]:not([type=radio])'); return el ? el.value.trim() : ''; }
+  var loaded = Date.now();
+  // Suggest businesses already in the tracker, so the same shop doesn't end up on two rows.
+  if (ENDPOINT) {
+    fetch(ENDPOINT + '?names=1').then(function(r){ return r.json(); }).then(function(list){
+      var dl = document.getElementById('bizList');
+      list.forEach(function(b){ var o = document.createElement('option'); o.value = b[0]; if (b[1]) o.label = b[1]; dl.appendChild(o); });
+      var hood = {}; list.forEach(function(b){ hood[b[0].toLowerCase()] = b[1]; });
+      document.getElementById('biz').addEventListener('change', function(){
+        var h = hood[this.value.trim().toLowerCase()], n = document.getElementById('neighborhood');
+        if (h && !n.value) n.value = h;
+      });
+    }).catch(function(){});
+  }
   try { var saved = localStorage.getItem('bsbcCaptain'); if (saved) document.getElementById('captain').value = saved; } catch (x) {}
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.classList.add('hidden');
@@ -168,7 +181,9 @@ var ENDPOINT = "";
     ['website','captain','biz','neighborhood','level','email','notes'].forEach(function(n){ data.append(n, val(n)); });
     try { localStorage.setItem('bsbcCaptain', val('captain')); } catch (x) {}
     btn.disabled = true; btn.textContent = 'Saving…';
-    fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: data }).then(function(){
+    data.append('t', String(Date.now() - loaded));
+    fetch(ENDPOINT, { method: 'POST', body: data }).then(function(res){ return res.json(); }).then(function(r){
+      if (!r || !r.ok) throw new Error('failed');
       form.classList.add('hidden'); document.getElementById('done').classList.remove('hidden'); window.scrollTo(0, 0);
     }).catch(function(){ btn.disabled = false; btn.textContent = 'Log it →'; err.textContent = 'Something went wrong. Please try again.'; err.classList.remove('hidden'); });
   });
