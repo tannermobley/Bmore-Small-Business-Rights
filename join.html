@@ -98,6 +98,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 .step p{margin:3px 0 8px;font-size:15px;}
 .step a,.step button.go{display:inline-block;background:var(--red);color:#fff;border:2px solid var(--ink);padding:7px 12px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;text-transform:uppercase;text-decoration:none;cursor:pointer;}
 .pop-later{display:block;margin:8px auto 0;background:none;border:0;text-decoration:underline;font-size:15px;cursor:pointer;color:var(--ink);}
+.embed .site-bar, .embed footer.cf { display:none !important; }
+.embed .hero-wrap .hero { padding:16px 14px 14px; }
+.embed .hero img, .embed .hero h1 { display:none !important; }
+.embed .hero p { font-size:15px; }
 </style>
 </head>
 <body>
@@ -273,7 +277,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
         <a class="primary vol-next hidden" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Join our team chat <span>→</span></a>
         <a class="vol-next hidden" href="https://bmoresmallbusinessrights.com/toolkit" target="_blank" rel="noopener">See the captain toolkit <span>→</span></a>
         <a class="primary biz-next hidden" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send a letter to City Council <span>→</span></a>
-        <a class="biz-next hidden" href="https://bmoresmallbusinessrights.com/resources">Resources for your business <span>→</span></a>
+        <a class="biz-next hidden" href="https://bmoresmallbusinessrights.com/resources" target="_top">Resources for your business <span>→</span></a>
       </div>
     </section>
   </div>
@@ -325,6 +329,15 @@ var LOADED = Date.now();
     document.getElementById('identityOther').classList.toggle('hidden', !document.getElementById('idOther').checked);
     document.getElementById('logoField').classList.toggle('hidden', val('logo').indexOf('No') === 0);
     document.getElementById('questionsField').classList.toggle('hidden', val('signon').indexOf('questions') === -1);
+  }
+
+  // Opened inside the campaign page's sidebar: drop the site header/footer and pre-pick the path.
+  var qp = new URLSearchParams(location.search);
+  if (qp.get('embed')) document.documentElement.classList.add('embed');
+  var as = qp.get('as');
+  if (as === 'business' || as === 'volunteer') {
+    var box = form.querySelector('input[name="doing"][value="' + as + '"]');
+    if (box) box.checked = true;
   }
   form.addEventListener('change', show);
   Array.prototype.forEach.call(form.querySelectorAll('.field'), function(f, i){

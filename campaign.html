@@ -1460,7 +1460,6 @@ item.classList.toggle('open');
 }
 
 function openBizDrawer() {
-location.href = 'join'; return;
 var f = document.getElementById('biz-iframe');
 if (!f.src) f.src = f.getAttribute('data-src');
 document.getElementById('biz-drawer').classList.add('open'); showDialog('biz-drawer');
@@ -1474,7 +1473,8 @@ document.body.style.overflow = '';
 }
 
 function openInvolveDrawer() {
-location.href = 'join'; return;
+var fi = document.getElementById('involve-iframe');
+if (!fi.src) fi.src = fi.getAttribute('data-src');
 document.getElementById('involve-drawer').classList.add('open'); showDialog('involve-drawer');
 document.getElementById('involve-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
@@ -1517,18 +1517,17 @@ if (saved === 'es') setLang('es');
 <h3><svg class="ico" aria-hidden="true"><use href="#i-involve"/></svg>Get Involved</h3>
 <button class="involve-drawer-close" aria-label="Close" onclick="closeInvolveDrawer()">✕</button>
 </div>
-<iframe loading="lazy" title="Get Involved form">Loading…</iframe>
+<iframe id="involve-iframe" data-src="join?embed=1&amp;as=volunteer" title="Get Involved form">Loading…</iframe>
 </div>
 
-<!-- ADD MY BUSINESS DRAWER (Google Form) -->
+<!-- ADD MY BUSINESS DRAWER (website join form) -->
 <div class="drawer-overlay" aria-hidden="true" id="biz-overlay" onclick="closeBizDrawer()"></div>
 <div class="involve-drawer" id="biz-drawer" role="dialog" aria-modal="true" aria-label="Add My Business" inert>
 <div class="involve-drawer-header">
 <h3><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Add My Business</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Añade Mi Negocio</span></h3>
 <button class="involve-drawer-close" aria-label="Close" onclick="closeBizDrawer()">✕</button>
 </div>
-<a href="https://bmoresmallbusinessrights.com/join" target="_blank" rel="noopener" style="display:block; background:#E8A838; color:#1C1C1C; padding:8px 16px; font-size:14px; text-align:center; text-decoration:underline; flex-shrink:0;"><span data-lang="en">Form not loading? Open it in a new tab</span><span data-lang="es" lang="es">¿No carga el formulario? Ábrelo en una pestaña nueva</span></a>
-<iframe id="biz-iframe" data-src="" title="Add My Business form">Loading…</iframe>
+<iframe id="biz-iframe" data-src="join?embed=1&amp;as=business" title="Add My Business form">Loading…</iframe>
 </div>
 
 <!-- SIGN FAB -->
