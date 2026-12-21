@@ -111,7 +111,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <div class="hero">
     <img src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Join the</span>coalition</h1>
-    <p>Sign on your business or group, volunteer with us, or both. It takes about two minutes.</p>
+    <p>Sign on your business or group, volunteer, or both. It takes about two minutes.</p>
   </div>
 <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
@@ -145,7 +145,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <p class="intro">Pick one or both.</p>
       <div class="field big"><div class="opts">
         <label class="opt"><input type="checkbox" name="doing" value="business"><span><b>Sign on my business or group</b><small>Add your business, neighborhood association, nonprofit or organization to the coalition.</small></span></label>
-        <label class="opt"><input type="checkbox" name="doing" value="volunteer"><span><b>Volunteer</b><small>Visit local businesses with a team, help from home, or lead the work in your neighborhood.</small></span></label>
+        <label class="opt"><input type="checkbox" name="doing" value="volunteer"><span><b>Volunteer</b><small>Pitch in from home or out on the block. You pick how much.</small></span></label>
       </div></div>
     </section>
 
@@ -157,8 +157,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
         <p class="member-sub">What you get</p>
         <ul>
           <li>Your logo on our website and member graphics</li>
-          <li>A heads-up before hearings and votes that affect your business</li>
-          <li>A bigger voice at City Hall, with 125+ Baltimore businesses behind you</li>
+          <li>A heads-up before any hearing or vote that affects your business</li>
                   </ul>
       </div>
       <div class="field"><label for="org">Business or organization name <span class="req">*</span></label><input id="org" name="org" type="text"></div>
@@ -233,7 +232,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
         <div class="opts">
           <label class="opt"><input type="checkbox" name="help" value="Visit businesses with a team"><span><b>Visit businesses with a team</b><small>Walk a few blocks with other volunteers for an hour or two, talk to shop owners and ask them to join. We show you how first.</small></span></label>
           <label class="opt"><input type="checkbox" name="help" value="Help from home"><span><b>Help from home</b><small>Take on a project with social media, design, writing, photos, data entry or research.</small></span></label>
-          <label class="opt"><input type="checkbox" name="help" value="Neighborhood Captain"><span><b>Be a Neighborhood Captain</b><small>Be our point person for your neighborhood. Captains sign up about 5 local businesses a month, get their neighborhood association to back the bill and set up a meeting with their council rep. You get a toolkit, scripts and a team chat for support.</small></span></label>
+          <label class="opt"><input type="checkbox" name="help" value="Neighborhood Captain"><span><b>Be a Neighborhood Captain</b><small>Captains are our point people on the ground. Most months that means signing up about 5 local businesses. Along the way you'll bring your neighborhood association on board and meet with your council rep. We'll give you a toolkit and a team to lean on.</small></span></label>
           <label class="opt"><input type="checkbox" name="help" value="Not sure yet"><span><b>Not sure yet</b><small>Tell me where you need help.</small></span></label>
         </div></div>
       <div class="field"><span class="q">Any skills you'd like to use?</span><span class="hint">Optional. Pick any.</span>
@@ -407,7 +406,7 @@ var LOADED = Date.now();
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
       document.querySelectorAll('.biz-next').forEach(function(a){ a.classList.toggle('hidden', !isBiz); });
-      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on. Here are two quick ways to help right now.' : isVol && !isBiz ? 'Thanks for volunteering! Join our team chat to meet everyone and see what\'s coming up.' : 'Thanks for signing on and volunteering. Here\'s where to start.';
+      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on!' : isVol && !isBiz ? 'Thanks for signing up to help!' : 'Thanks for signing on and offering to help!';
       document.getElementById('done').classList.remove('hidden');
       window.scrollTo(0, 0);
       openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1, isBiz && val('signon').indexOf('questions') > -1);
@@ -423,20 +422,20 @@ var LOADED = Date.now();
       JOIN = 'https://bmoresmallbusinessrights.com/join',
       IG = 'https://www.instagram.com/bmoresmallbizrights/';
   function share(){
-    var msg = 'I just joined the Baltimore Small Business Coalition. They\'re fighting to keep local shops open. Join us: ' + JOIN;
+    var msg = 'I just joined the Baltimore Small Business Coalition. We\'re pushing City Council to protect local shops. Join us: ' + JOIN;
     if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
     else { location.href = 'sms:?&body=' + encodeURIComponent(msg); }
   }
   function openPop(isBiz, isVol, isCaptain, hasQ){
     var steps = [];
-    if (isVol) steps.push({ t: 'Join our team chat', d: 'Our Discord is where volunteers plan visits, get scripts and hear what\'s next.', l: 'Open Discord', h: DISCORD });
-    if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A quick read on your phone that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
-    steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, you just add your name.', l: 'Send the letter', h: LETTER });
+    if (isVol) steps.push({ t: 'Join our team chat', d: 'It\'s on Discord. That\'s where volunteers plan visits and trade tips.', l: 'Open Discord', h: DISCORD });
+    if (isCaptain) steps.push({ t: 'Read the captain toolkit', d: 'A short read that walks you through your first business visit.', l: 'Open the toolkit', h: TOOLKIT });
+    steps.push({ t: 'Send a letter to City Council', d: 'It takes about a minute. We wrote it, so you just add your name.', l: 'Send the letter', h: LETTER });
     if (isBiz) {
-      steps.push({ t: 'Follow us on Instagram', d: 'So you see hearing dates and can share our posts with your customers.', l: 'Follow @bmoresmallbizrights', h: IG });
-      if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story saying you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
+      steps.push({ t: 'Follow us on Instagram', d: 'We post hearing dates there and shout out our members.', l: 'Follow @bmoresmallbizrights', h: IG });
+      if (steps.length < 3) steps.push({ t: 'Tell your customers you joined', d: 'Post a story that you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
-    if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Send this form to someone who cares about local shops.', l: 'Share the link', fn: share });
+    if (steps.length < 3) steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
     document.getElementById('popLead').textContent = (hasQ ? 'We\'ll email you back about your questions. In the meantime, here ' : 'Here ') + (steps.length === 1 ? 'is one thing' : 'are ' + steps.length + ' things') + ' you can do right now.';
     var box = document.getElementById('popSteps'); box.innerHTML = '';
     steps.slice(0, 3).forEach(function(s, i){
