@@ -41,11 +41,14 @@
   .hero h1 { font-family:var(--cond); font-weight:900; text-transform:uppercase; font-size:clamp(40px,11.2vw,64px); line-height:.95; margin:0; text-shadow:4px 4px 0 var(--yellow); }
   .hero p { margin:12px 0 0; max-width:34em; }
   .hero .hero-what { font-size:15px; color:var(--mute); margin-top:8px; }
-  .first-note { font-size:15px; margin:0 0 10px; }
+  .first-note { font-size:15px; margin:0 0 14px; }
+  .hero h1 .hl { color:var(--red); }
   .first { margin-top:18px; background:var(--white); border:3px solid var(--ink); }
   .first summary { padding:13px 44px 13px 14px; font-weight:600; }
   .first .body { padding:0 14px 16px; }
-  .first .cap-btn { margin:10px 0 4px; max-width:280px; }
+  .first .cap-btn { margin:10px 0 4px; max-width:280px; min-height:46px; font-size:20px; }
+  .first summary span { display:block; font-size:14px; font-weight:400; color:var(--mute); margin-top:2px; }
+  .first .steps li { margin-bottom:14px; } .first .steps li b { display:block; }
   .first ol { margin:0; padding-left:20px; } .first li { margin-bottom:10px; }
 
   section { padding:30px 0 6px; }
@@ -250,17 +253,20 @@
 <main class="wrap">
   <p class="print-only">Neighborhood Captain toolkit, Baltimore Small Business Coalition. Open it online for the leaderboard, your sign-up link and the forms: <b>bmoresmallbusinessrights.com/toolkit</b></p>
   <div class="hero">
-    <h1>Neighborhood Captain toolkit</h1>
+    <h1>Neighborhood Captain <span class="hl">toolkit</span></h1>
     <p class="hero-lede">Neighborhood captains are volunteers who get Baltimore businesses to back our Small Business Bill of Rights, a plan to stop surprise rent hikes and cut slow city permits and red tape.</p>
     <details class="first">
-      <summary>New captain? Start here</summary>
+      <summary>New captain? Start here<span>5 steps to your first week</span></summary>
       <div class="body">
-        <p class="first-note">No experience needed. Most captains start with places they already shop.</p>
-        <ol>
-          <li>Sign up to be a captain and tell us your neighborhood. <a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
-          <li>Join <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">our Discord</a> and ask where to grab a stack of flyers.</li>
-          <li>Visit 3 places you already go this week, then post how it went in Discord. After that, aim for 5 a month.</li>
+        <p class="first-note">No experience needed. Most captains start with shops they already go to.</p>
+        <ol class="steps">
+          <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
+          <li><b>Join our Discord.</b> Ask where to pick up flyers, and post questions anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
+          <li><b>Get your sign-up link.</b> Type your name in the yellow box below. Any business that signs up through it counts for you. <a href="#you">Get my link</a></li>
+          <li><b>Visit 3 places you already go this week.</b> Follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
+          <li><b>Log every visit, even a no.</b> It takes 30 seconds, keeps our tracker up to date and gets you on the leaderboard.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
         </ol>
+        <p class="first-note" style="margin:12px 0 0">After your first week, aim for 5 visits a month and post how it went in Discord.</p>
       </div>
     </details>
   </div>
