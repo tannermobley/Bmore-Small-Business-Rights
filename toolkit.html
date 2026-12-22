@@ -103,15 +103,34 @@
   .lb { margin:0 0 16px; }
   .lb-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:600; margin:0 0 6px; }
   .lb-top span { font-weight:400; color:var(--mute); font-size:15px; }
-  .lb-bar { height:18px; border:3px solid var(--ink); background:var(--white); margin:0 0 14px; }
+  .lb-bar { position:relative; height:20px; border:3px solid var(--ink); background:var(--white); }
   .lb-bar i { display:block; height:100%; background:var(--yellow); }
+  .lb-tick { position:absolute; top:-3px; bottom:-3px; width:3px; background:var(--ink); }
+  .lb-ticks { position:relative; height:20px; font-size:13px; font-weight:600; margin:2px 0 4px; }
+  .lb-ticks b { position:absolute; transform:translateX(-50%); font-weight:600; }
+  .lb-ticks b.hit { color:var(--red); }
+  .lb-ticks b:last-child { transform:translateX(-100%); }
+  .lb-next { font-size:15px; margin:0 0 16px; }
+  .lb-tabs { display:grid; grid-template-columns:1fr 1fr; border:3px solid var(--ink); margin:0 0 10px; }
+  .lb-tabs button { font:inherit; font-family:var(--cond); font-weight:800; font-size:19px; text-transform:uppercase; border:0; background:var(--white); color:var(--ink); min-height:44px; cursor:pointer; }
+  .lb-tabs button[aria-pressed="true"] { background:var(--ink); color:var(--yellow); }
+  .lb-prize { font-size:14px; font-weight:600; margin:0 0 8px; }
+  .lb-prize::before { content:""; display:inline-block; width:10px; height:10px; background:var(--yellow); border:2px solid var(--ink); margin-right:6px; vertical-align:-1px; }
   .lb ol { list-style:none; margin:0; padding:0; }
   .lb li { display:flex; align-items:center; border:3px solid var(--ink); margin:0 0 6px !important; background:var(--white); }
-  .lb li:nth-child(1) { background:var(--yellow); } .lb li:nth-child(2) { background:var(--sky); } .lb li:nth-child(3) { background:#F6C2A6; }
-  .lb .rk { flex:0 0 38px; align-self:stretch; display:flex; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-family:var(--cond); font-weight:900; font-size:20px; }
+  .lb li.r1 { background:var(--yellow); } .lb li.r2 { background:var(--sky); } .lb li.r3 { background:#F6C2A6; }
+  .lb li.me { outline:4px solid var(--red); outline-offset:-1px; }
+  .lb li.gap { border:0; background:none; justify-content:center; color:var(--mute); margin:0 0 6px !important; }
+  .lb .rk { flex:0 0 40px; align-self:stretch; display:flex; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-family:var(--cond); font-weight:900; font-size:20px; }
   .lb .nm { flex:1; min-width:0; padding:8px 10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .lb .pts { padding:6px 10px; white-space:nowrap; text-align:right; line-height:1.25; }
   .lb .wk { display:block; color:var(--red); font-weight:600; font-size:13px; }
+  .lb-me { background:var(--sky2); border:3px solid var(--ink); padding:12px; margin:10px 0 0; }
+  .lb-me p { margin:0 0 8px; } .lb-me p:last-child { margin:0; }
+  .lb-me form { display:flex; gap:8px; }
+  .lb-me input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
+  .lb-me button, .lb-link { font:inherit; font-family:var(--cond); font-weight:800; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--yellow); padding:6px 12px; cursor:pointer; }
+  .lb-me .lb-link { background:none; border:0; padding:0; font-size:15px; text-decoration:underline; color:var(--ink); font-family:inherit; font-weight:500; text-transform:none; }
   .lb-msg { color:var(--mute); font-size:15px; }
   .acc h4 { font-family:var(--cond); font-weight:800; font-size:20px; line-height:1.15; margin:16px 0 4px; }
   .acc h4:first-child { margin-top:0; }
@@ -470,25 +489,76 @@
       openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Captain sign-up' : 'Sign-up form'), a);
     });
   });
-  // Live Race to 200 leaderboard (loads when the topic opens; refreshes every 10 minutes on the server)
-  var lbBox = document.getElementById('lb'), lbLoaded = false;
+  // Live Race to 200 leaderboard. The script sends everyone with credit (first name, last initial);
+  // the page sorts by this week or all time, shares ranks on ties, and finds the visitor's own row.
+  var lbBox = document.getElementById('lb'), lbData = null, lbView = 'week', lbBusy = false;
+  var MILESTONES = [150, 175, 200];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function short(n) { var p = String(n).trim().split(/\s+/); return p[0] ? p[0].charAt(0).toUpperCase() + p[0].slice(1).toLowerCase() + (p[1] ? ' ' + p[1].charAt(0).toUpperCase() + '.' : '') : ''; }
+  function key(n) { return short(n).toLowerCase().replace(/[^a-z ]/g, ''); }
+  function nth(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function ranked(view) {
+    var f = view === 'week' ? 'week' : 'total';
+    var rows = lbData.board.filter(function (b) { return b[f] > 0; }).map(function (b) { return { name: b.name, total: b.total, week: b.week, score: b[f] }; });
+    rows.sort(function (a, b) { return b.score - a.score || b.total - a.total; });
+    rows.forEach(function (r, i) { r.rank = i && r.score === rows[i - 1].score ? rows[i - 1].rank : i + 1; });
+    return rows;
+  }
+  function row(r, me) {
+    return '<li class="' + (r.rank <= 3 ? 'r' + r.rank : '') + (me ? ' me' : '') + '"><span class="rk">' + r.rank + '</span><span class="nm">' + esc(r.name) + (me ? ' (you)' : '') + '</span>' +
+      '<span class="pts">' + r.score + (r.score === 1 ? ' business' : ' businesses') +
+      (lbView === 'all' && r.week ? '<span class="wk">+' + r.week + ' this week</span>' : '') + '</span></li>';
+  }
+  function render() {
+    var d = lbData, pct = Math.min(100, d.count / d.goal * 100);
+    var next = MILESTONES.filter(function (m) { return d.count < m; })[0];
+    var html = '<div class="lb-top">' + d.count + ' of ' + d.goal + ' businesses<span>' + d.daysLeft + ' days left</span></div>' +
+      '<div class="lb-bar"><i style="width:' + pct + '%"></i>' + MILESTONES.slice(0, -1).map(function (m) { return '<span class="lb-tick" style="left:' + (m / d.goal * 100) + '%"></span>'; }).join('') + '</div>' +
+      '<div class="lb-ticks">' + MILESTONES.map(function (m) { return '<b class="' + (d.count >= m ? 'hit' : '') + '" style="left:' + (m / d.goal * 100) + '%">' + m + '</b>'; }).join('') + '</div>' +
+      '<p class="lb-next">' + (next ? '<b>' + (next - d.count) + ' more</b> to reach ' + next + '.' : 'We hit 200! Thank you.') + '</p>' +
+      '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button></div>';
+    var rows = ranked(lbView), meName = store('bsbcMe'), meKey = meName ? key(meName) : '', mine = null;
+    rows.forEach(function (r) { if (meKey && key(r.name) === meKey) mine = r; });
+    if (lbView === 'all') html += '<p class="lb-prize">Top 3 on Feb 28 win prizes</p>';
+    if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'Nobody has brought in a business yet this week. Be first!' : 'Nobody on the board yet. Be first!') + '</p>';
+    else {
+      var top = rows.slice(0, 10);
+      html += '<ol>' + top.map(function (r) { return row(r, r === mine); }).join('') +
+        (mine && top.indexOf(mine) < 0 ? '<li class="gap">…</li>' + row(mine, true) : '') + '</ol>';
+    }
+    html += '<div class="lb-me">';
+    if (!meName) {
+      html += '<p><b>Find yourself on the board.</b> Type the name businesses put on the form.</p><form id="lb-find"><input id="lb-name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name"><button type="submit">Find me</button></form>';
+    } else {
+      var msg;
+      if (!mine) msg = lbView === 'week' ? 'You haven\'t brought in a business yet this week. One gets you on the board.' : 'You\'re not on the board yet. Your first business gets you on.';
+      else {
+        var above = rows.filter(function (r) { return r.score > mine.score; }), tied = rows.filter(function (r) { return r.score === mine.score && r !== mine; });
+        if (!above.length) msg = tied.length ? 'You\'re tied for 1st. <b>1 more</b> takes the lead.' : 'You\'re in 1st. Keep it up!';
+        else {
+          var target = above[above.length - 1], gap = target.score - mine.score + 1;
+          msg = (tied.length ? 'You\'re tied for ' : 'You\'re in ') + nth(mine.rank) + '. <b>' + gap + ' more</b> to pass ' + esc(target.name) + (/\.$/.test(target.name) ? '' : '.');
+        }
+      }
+      html += '<p>' + msg + '</p><p><button type="button" class="lb-link" id="lb-forget">Not ' + esc(short(meName)) + '? Change name</button></p>';
+    }
+    html += '</div>';
+    lbBox.innerHTML = html;
+    lbBox.querySelectorAll('.lb-tabs button').forEach(function (b) { b.addEventListener('click', function () { lbView = b.getAttribute('data-v'); render(); }); });
+    var f = document.getElementById('lb-find');
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcMe', v); render(); } });
+    var fg = document.getElementById('lb-forget');
+    if (fg) fg.addEventListener('click', function () { store('bsbcMe', null); render(); });
+  }
   function loadBoard() {
-    if (lbLoaded || !window.BSBC_ENDPOINT) return; lbLoaded = true;
+    if (lbData || lbBusy || !window.BSBC_ENDPOINT) return; lbBusy = true;
     fetch(window.BSBC_ENDPOINT + '?leaderboard=1').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !Array.isArray(d.board)) throw new Error('bad');
-      var pct = Math.min(100, Math.round(d.count / d.goal * 100));
-      var html = '<div class="lb-top">' + d.count + ' of ' + d.goal + ' businesses<span>' + d.daysLeft + ' days left</span></div>' +
-        '<div class="lb-bar"><i style="width:' + pct + '%"></i></div>';
-      html += d.board.length ? '<ol>' + d.board.map(function (b, i) {
-        return '<li><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(b.name) + '</span><span class="pts">' + b.total + (b.total === 1 ? ' business' : ' businesses') +
-          (b.week ? '<span class="wk">+' + b.week + ' this week</span>' : '') + '</span></li>';
-      }).join('') + '</ol>' : '<p class="lb-msg">Nobody on the board yet. Be first!</p>';
-      lbBox.innerHTML = html;
+      lbData = d; render();
     }).catch(function () {
-      lbLoaded = false;
       lbBox.innerHTML = '<p class="lb-msg">The leaderboard didn\'t load. Check your connection and open this again. It also comes by email every Monday.</p>';
-    });
+    }).then(function () { lbBusy = false; });
   }
   var race = document.getElementById('race');
   race.addEventListener('toggle', function () { if (race.open) loadBoard(); });
