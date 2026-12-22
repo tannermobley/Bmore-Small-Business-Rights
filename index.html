@@ -852,6 +852,38 @@ html { scroll-padding-top: 84px; }
   .help-strip { margin: 0 20px 28px; flex-wrap: wrap; gap: 8px 12px; }
   .hs-go { margin-left: 0; }
 }
+
+/* hierarchy pass: one loud thing per level */
+.hero2-in { padding: 56px 32px 56px; }
+.hero2 h1 { text-shadow: 4px 4px 0 #FAB829; }
+.hero2 h1 em { text-shadow: 4px 4px 0 #1C1C1C; }
+.hero2-sub { margin-top: 22px; font-size: 19px; line-height: 1.55; color: #2B2B2B; max-width: 540px; }
+.hero2-ctas { margin-top: 30px; align-items: center; gap: 18px; }
+.h2-primary { font-size: 24px; padding: 15px 26px; }
+.h2-secondary { font-size: 19px; padding: 11px 16px; box-shadow: none; border-width: 2px; background: transparent; }
+.h2-secondary:hover { background: #FFFFFF; box-shadow: none; transform: none; }
+.h2-secondary .ico { width: 20px; height: 20px; }
+.help-line { display: inline-block; margin-top: 22px; font-size: 16px; font-weight: 600; color: #1C1C1C; text-decoration: underline; text-decoration-color: #FAB829; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.help-line:hover { text-decoration-color: #D94F3D; }
+@media (max-width: 760px) {
+  .hero2-in { padding: 32px 20px 36px; }
+  .hero2-sub { font-size: 17px; margin-top: 16px; }
+  .hero2-ctas { margin-top: 24px; gap: 12px; }
+  .h2-primary { font-size: 23px; }
+  .h2-secondary { font-size: 19px; }
+  .help-line { margin-top: 18px; font-size: 15.5px; }
+}
+
+/* polish pass */
+.hero2-art { max-width: 460px; filter: drop-shadow(6px 6px 0 rgba(28,28,28,.12)); }
+.hero2-sub { font-size: 18px; }
+.hero2-ask { margin: 14px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1.1; color: #1C1C1C; max-width: 540px; }
+.hero2-ask a { color: #D94F3D; text-decoration: none; border-bottom: 3px solid #D94F3D; }
+@media (max-width: 760px) {
+  .hero2-ctas { flex-direction: column; align-items: stretch !important; }
+  .h2-btn { justify-content: center; width: 100%; }
+  .hero2-ask { font-size: 22px; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -897,19 +929,17 @@ html { scroll-padding-top: 84px; }
 <div class="hero2-in">
 <div class="hero2-text">
 <h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es" lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
-<p class="hero2-sub"><span data-lang="en"><strong>In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal.</strong> The city adds to it with slow permits and red tape nobody explains. We’re asking City Council to pass a <a href="#asks">Small Business Bill of Rights</a>.</span><span data-lang="es" lang="es"><strong>En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal.</strong> La ciudad lo empeora con permisos lentos y trámites que nadie explica. Le pedimos al Concejo Municipal que apruebe un <a href="#asks">Small Business Bill of Rights</a>.</span></p>
+<p class="hero2-sub"><span data-lang="en">In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal. The city adds to it with slow permits and red tape nobody explains.</span><span data-lang="es" lang="es">En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. La ciudad lo empeora con permisos lentos y trámites que nadie explica.</span></p>
+<p class="hero2-ask"><span data-lang="en">We’re asking City Council to pass a <a href="#asks">Small Business Bill of Rights</a>.</span><span data-lang="es" lang="es">Le pedimos al Concejo Municipal que apruebe un <a href="#asks">Small Business Bill of Rights</a>.</span></p>
 <div class="hero2-ctas">
 <button class="h2-btn h2-primary" onclick="openDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg><span data-lang="en">Send a letter</span><span data-lang="es" lang="es">Envía tu carta</span></button>
 <button class="h2-btn h2-secondary" onclick="openBizDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg><span data-lang="en">Own a business? Sign on</span><span data-lang="es" lang="es">¿Tienes un negocio? Únete</span></button>
 </div>
+<a class="help-line" href="/resources"><span data-lang="en">Need help with your business now? See free resources</span><span data-lang="es" lang="es">¿Necesitas ayuda con tu negocio ya? Mira los recursos gratis</span> &rarr;</a>
 </div>
-<img class="hero2-art" src="assets/coalition-banner.png" alt="">
+<img class="hero2-art" src="assets/rowhouses.png" alt="" width="560" height="405">
 </div>
-<a class="help-strip" href="/resources">
-<span class="hs-tag"><span data-lang="en">Need help now?</span><span data-lang="es" lang="es">¿Necesitas ayuda ya?</span></span>
-<span class="hs-text"><span data-lang="en">Grants, loans, lease help and permit guidance for Baltimore businesses, all in one place.</span><span data-lang="es" lang="es">Subvenciones, préstamos, ayuda con tu contrato y permisos para negocios de Baltimore, todo en un lugar.</span></span>
-<span class="hs-go"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Ver recursos</span> &rarr;</span>
-</a>
+
 </section>
 
 <!-- COUNTER -->
@@ -1343,7 +1373,7 @@ so this one form is moved into the side drawer when the floating button is used.
 
 <footer class="cute-footer">
 <div class="ft-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-<img class="ft-houses" src="assets/coalition-banner.png" alt="" loading="lazy">
+<img class="ft-houses" src="assets/rowhouses.png" alt="" loading="lazy">
 <p class="ft-tag"><span data-lang="en">Let’s keep the charm in Charm City.</span><span data-lang="es" lang="es">Mantengamos el encanto de Charm City.</span></p>
 <nav class="ft-links">
 <a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Email us</span><span data-lang="es" lang="es">Escríbenos</span></a>
