@@ -789,6 +789,69 @@ span[data-lang="es"] { display: none; }
 .tab-link { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #1C1C1C; text-decoration: none; background: #FAB829; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 12px; white-space: nowrap; }
 .tab-link:hover { background: #FFFFFF; }
 @media (max-width: 600px) { .site-bar .site-brand > span { display: none; } .tl-long { display: none; } .tab-link { font-size: 15px; padding: 5px 9px; box-shadow: 2px 2px 0 #1C1C1C; } .bar-right { gap: 8px; } .site-brand { flex-shrink: 0; } }
+
+/* ===== Header + hero v2 ===== */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700 800; src: url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-display: swap; }
+html { scroll-padding-top: 84px; }
+.nav2 .site-bar-inner { gap: 18px; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; align-items: center; gap: 4px; }
+.nav-links a { display: block; white-space: nowrap; padding: 8px 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #1C1C1C; text-decoration: none; border-bottom: 3px solid transparent; }
+.nav-links a:hover { border-bottom-color: #D94F3D; }
+.nav-links a[href="/resources"] { border-bottom-color: #FAB829; }
+.nav-links a[href="/resources"]:hover { border-bottom-color: #D94F3D; }
+.nav-only-menu { display: none; }
+.nav-end { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-cta { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #FFFFFF; background: #D94F3D; text-decoration: none; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 16px; }
+.nav-cta:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #1C1C1C; }
+.nav-menu { display: none; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 16px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 10px; cursor: pointer; }
+.nav-menu .bars, .nav-menu .bars::before, .nav-menu .bars::after { display: block; width: 16px; height: 2px; background: #1C1C1C; position: relative; content: ''; }
+.nav-menu .bars::before { position: absolute; top: -5px; } .nav-menu .bars::after { position: absolute; top: 5px; }
+.nav-lang { font: inherit; background: none; border: 0; cursor: pointer; display: block; width: 100%; text-align: left; padding: 14px 20px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 20px; color: #1C1C1C; }
+
+.hero2 { background: #C8E6F5; border-bottom: 3px solid #1C1C1C; }
+.hero2-in { max-width: 1100px; margin: 0 auto; padding: 48px 32px 36px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+.hero2 h1 { overflow-wrap: anywhere; margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(46px, 6vw, 80px); line-height: .92; color: #1C1C1C; text-shadow: 4px 4px 0 #FAB829; }
+.hero2 h1 em { font-style: normal; display: block; color: #D94F3D; text-shadow: 4px 4px 0 #1C1C1C; }
+.hero2-sub { margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #1C1C1C; font-weight: 400; max-width: 560px; }
+.hero2-sub strong { font-weight: 600; }
+.hero2-sub a { color: #1C1C1C; font-weight: 600; text-decoration: underline; text-decoration-color: #D94F3D; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hero2-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.h2-btn { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 22px; letter-spacing: .02em; padding: 13px 20px; border: 3px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; }
+.h2-btn .ico { width: 22px; height: 22px; }
+.h2-btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 #1C1C1C; }
+.h2-btn:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 #1C1C1C; }
+.h2-primary { background: #D94F3D; color: #FFFFFF; }
+.h2-secondary { background: #FFFFFF; color: #1C1C1C; }
+.hero2-art { width: 100%; max-width: 420px; justify-self: center; display: block; }
+.help-strip { max-width: 1036px; margin: 0 auto 36px; display: flex; align-items: center; gap: 16px; background: #FFFFFF; border: 3px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; padding: 14px 18px; text-decoration: none; color: #1C1C1C; }
+.help-strip:hover { background: #FFF2A8; }
+.hs-tag { flex-shrink: 0; background: #FAB829; border: 2px solid #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 18px; padding: 3px 10px 2px; }
+.hs-text { font-size: 15.5px; line-height: 1.45; font-weight: 400; }
+.hs-go { margin-left: auto; flex-shrink: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 19px; color: #D94F3D; white-space: nowrap; }
+
+@media (max-width: 1080px) {
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; box-shadow: 0 8px 0 rgba(28,28,28,.08); }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-top: 1px solid #DDD; }
+  .nav-links a { padding: 14px 20px; font-size: 20px; border-bottom: 0; }
+  .nav-links a[href="/resources"] { background: #FAB829; }
+  .nav-only-menu { display: block; }
+  .nav2 .site-bar-inner { position: relative; }
+  .nav-end { margin-left: auto; }
+  .nav-menu { display: inline-flex; }
+}
+@media (max-width: 760px) {
+  .nav2 .site-brand > span { display: none; }
+  .nav2 .a11y-right, .nav2 .lang-toggle { display: none !important; }
+  .hero2-in { grid-template-columns: 1fr; padding: 24px 20px 24px; gap: 8px; }
+  .hero2-art { display: none; }
+  .hero2 h1 { font-size: clamp(40px, 12vw, 56px); }
+  .hero2-sub { font-size: 16px; }
+  .hero2-ctas { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 20px; }
+  .h2-btn { justify-content: center; font-size: 21px; }
+  .help-strip { margin: 0 20px 28px; flex-wrap: wrap; gap: 8px 12px; }
+  .hs-go { margin-left: 0; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -807,37 +870,46 @@ span[data-lang="es"] { display: none; }
 </svg>
 
 <!-- SITE NAV BAR -->
-<nav class="site-bar" aria-label="Site">
+<nav class="site-bar nav2" aria-label="Site">
 <div class="site-bar-inner">
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
-<div class="bar-right">
-<a class="tab-link" href="/resources"><span data-lang="en"><span class="tl-long">Business </span>Resources</span><span data-lang="es" lang="es">Recursos</span></a>
+<ul class="nav-links" id="nav-links">
+<li><a href="#asks"><span data-lang="en">Our demands</span><span data-lang="es" lang="es">Lo que pedimos</span></a></li>
+<li><a href="#logo-wall"><span data-lang="en">Members</span><span data-lang="es" lang="es">Miembros</span></a></li>
+<li><a href="#news"><span data-lang="en">In the news</span><span data-lang="es" lang="es">Noticias</span></a></li>
+<li><a href="/resources"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a></li>
+<li class="nav-only-menu"><button type="button" class="nav-lang" onclick="setLang(document.body.classList.contains('es')?'en':'es');document.getElementById('nav-menu').click()"><span data-lang="en">Español</span><span data-lang="es" lang="es">English</span></button></li>
+</ul>
+<div class="nav-end">
+<a class="nav-cta" href="/join"><span data-lang="en">Join</span><span data-lang="es" lang="es">Únete</span></a>
 <div class="lang-toggle">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-pressed="true">EN</button>
 <button class="lang-btn" onclick="setLang('es')" id="btn-es" aria-pressed="false" lang="es">ES</button>
 </div>
+<button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span data-lang="en">Menu</span><span data-lang="es" lang="es">Menú</span></button>
 </div>
 </div>
 </nav>
 
 <main id="main">
-<!-- TOP BANNER -->
-<div class="top-banner"><img src="assets/coalition-banner.png" alt="Baltimore rowhouses illustration"></div>
-
 <!-- HERO -->
-<section class="hero">
-<div class="hero-inner">
-<div class="hero-left">
-<h1><span class="hero-hook"><span data-lang="en">Tired of empty storefronts?</span><span data-lang="es" lang="es">¿Cansado de los locales vacíos?</span></span></h1>
-<p class="hero-sub"><span data-lang="en"><strong>In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal. The city adds to it,</strong> with slow permits, red tape nobody explains, and almost no help when a landlord crosses the line. It’s a big reason our neighborhood spots keep closing and storefronts sit empty for years. We’re asking City Council to pass a <a class="bor-link" href="#asks">Small Business Bill of Rights</a>.</span><span data-lang="es" lang="es"><strong>En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal. La ciudad lo empeora,</strong> con permisos lentos, trámites que nadie explica y casi ninguna ayuda cuando un arrendador se pasa de la raya. Por eso nuestros negocios de barrio siguen cerrando y tantos locales pasan años vacíos. Le estamos pidiendo al Concejo Municipal que apruebe un <a class="bor-link" href="#asks">Small Business Bill of Rights</a>.</span></p>
-<div class="hero-ctas">
-<button class="fund-button letter-button" onclick="openDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Send a Letter</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg>Envía tu Carta</span></button>
-<button class="fund-button owner-button" onclick="openBizDrawer()"><span data-lang="en"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>Own a Business? Sign On</span><span data-lang="es" lang="es"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg>¿Tienes un Negocio? Únete</span></button>
-<a class="hero-link" href="#asks"><span data-lang="en">See what we're asking for &darr;</span><span data-lang="es" lang="es">Mira lo que pedimos &darr;</span></a>
+<section class="hero2">
+<div class="hero2-in">
+<div class="hero2-text">
+<h1><span data-lang="en">Tired of empty <em>storefronts?</em></span><span data-lang="es" lang="es">¿Cansado de los <em>locales vacíos?</em></span></h1>
+<p class="hero2-sub"><span data-lang="en"><strong>In Baltimore, a landlord can refuse to renew a lease for no reason, spike the rent with no notice, or change the locks with a business’s equipment still inside. All of it is legal.</strong> The city adds to it with slow permits and red tape nobody explains. We’re asking City Council to pass a <a href="#asks">Small Business Bill of Rights</a>.</span><span data-lang="es" lang="es"><strong>En Baltimore, un arrendador puede negarse a renovar un contrato sin razón, subir la renta sin aviso o cambiar las cerraduras con el equipo de un negocio adentro. Todo es legal.</strong> La ciudad lo empeora con permisos lentos y trámites que nadie explica. Le pedimos al Concejo Municipal que apruebe un <a href="#asks">Small Business Bill of Rights</a>.</span></p>
+<div class="hero2-ctas">
+<button class="h2-btn h2-primary" onclick="openDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg><span data-lang="en">Send a letter</span><span data-lang="es" lang="es">Envía tu carta</span></button>
+<button class="h2-btn h2-secondary" onclick="openBizDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg><span data-lang="en">Own a business? Sign on</span><span data-lang="es" lang="es">¿Tienes un negocio? Únete</span></button>
 </div>
 </div>
-<div class="hero-art"><img src="assets/coalition-banner.png" alt=""></div>
+<img class="hero2-art" src="assets/coalition-banner.png" alt="">
 </div>
+<a class="help-strip" href="/resources">
+<span class="hs-tag"><span data-lang="en">Need help now?</span><span data-lang="es" lang="es">¿Necesitas ayuda ya?</span></span>
+<span class="hs-text"><span data-lang="en">Grants, loans, lease help and permit guidance for Baltimore businesses, all in one place.</span><span data-lang="es" lang="es">Subvenciones, préstamos, ayuda con tu contrato y permisos para negocios de Baltimore, todo en un lugar.</span></span>
+<span class="hs-go"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Ver recursos</span> &rarr;</span>
+</a>
 </section>
 
 <!-- COUNTER -->
@@ -1121,7 +1193,7 @@ span[data-lang="es"] { display: none; }
 </div>
 
 
-<div class="news">
+<div class="news" id="news">
 <div class="news-head">
 <h2><span data-lang="en">In the News</span><span data-lang="es" lang="es">En las noticias</span></h2>
 <div class="news-arrows">
@@ -1598,7 +1670,7 @@ if (!e.relatedTarget && e.clientY <= 5) showGfm();
 });
 </script>
 <script>
-(function(){var bar=document.getElementById('action-bar'),cta=document.querySelector('.hero-ctas');
+(function(){var bar=document.getElementById('action-bar'),cta=document.querySelector('.hero2-ctas');
 if(!bar||!cta||!('IntersectionObserver' in window)){if(bar)bar.classList.remove('tucked');return;}
 new IntersectionObserver(function(e){bar.classList.toggle('tucked',e[0].isIntersecting);}).observe(cta);})();
 </script>
@@ -1624,5 +1696,13 @@ t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize'
 <script src="assets/members.js"></script>
 <script src="assets/tidy-text.js"></script>
 <script src="assets/email.js"></script>
+<script>
+(function () {
+  var b = document.getElementById('nav-menu'), l = document.getElementById('nav-links');
+  if (!b || !l) return;
+  b.addEventListener('click', function () { var o = l.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  l.addEventListener('click', function (e) { if (e.target.closest('a')) { l.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+})();
+</script>
 </body>
 </html>
