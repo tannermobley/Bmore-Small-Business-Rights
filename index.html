@@ -1604,6 +1604,13 @@ document.getElementById('biz-drawer').classList.add('open'); showDialog('biz-dra
 document.getElementById('biz-overlay').classList.add('open');
 document.body.style.overflow = 'hidden';
 }
+// The join form inside the pop-up can ask us to close it and jump to a section (e.g. "Read our demands")
+window.addEventListener('message', function (e) {
+if (e.origin !== location.origin || !e.data || e.data.type !== 'bsbc-goto') return;
+closeBizDrawer();
+var el = document.querySelector(e.data.hash);
+if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', e.data.hash); }, 150);
+});
 function closeBizDrawer() {
 document.getElementById('biz-drawer').classList.remove('open'); hideDialog('biz-drawer');
 document.getElementById('biz-overlay').classList.remove('open');

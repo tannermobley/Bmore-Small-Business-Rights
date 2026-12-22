@@ -311,6 +311,16 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 
 <script src="assets/bsbc-config.js"></script>
 <script src="assets/field-check.js"></script>
+<script>
+/* Inside the homepage pop-up, links to other pages open in the full window instead of inside the pop-up */
+if (window.top !== window.self) document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || a.target || /^(mailto:|tel:|#)/.test(a.getAttribute('href'))) return;
+  var h = a.getAttribute('href'), m = h.match(/^\/(?:index\.html)?(#[\w-]+)$/);
+  if (m) { e.preventDefault(); window.parent.postMessage({ type: 'bsbc-goto', hash: m[1] }, location.origin); return; }
+  a.target = '_top';
+}, true);
+</script>
 <script src="assets/neighborhoods.js"></script>
 <script>
 // The script URL lives in assets/bsbc-config.js
