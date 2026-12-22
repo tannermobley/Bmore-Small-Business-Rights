@@ -104,6 +104,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 .embed .hero-wrap .hero { padding:16px 14px 14px; }
 .embed .hero img, .embed .hero h1 { display:none !important; }
 .embed .hero p { font-size:15px; }
+.ctx { max-width:640px; margin:0 auto; padding:16px 14px; background:#FAB829; border-top:3px solid #1C1C1C; }
+.ctx b { display:block; font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:26px; line-height:1.05; text-transform:uppercase; margin:0 0 6px; }
+.ctx p { margin:0 0 6px; font-size:15px; line-height:1.45; } .ctx p:last-child { margin:0; }
+.embed.has-ctx .hero-wrap .hero { display:none; }
 .letter-hero{border:3px solid var(--ink);background:var(--red);color:#fff;padding:16px 16px 18px;margin:0 0 16px;box-shadow:5px 5px 0 var(--ink);}
 .letter-hero b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1;}
 .letter-hero p{margin:6px 0 12px;font-size:15px;}
@@ -127,6 +131,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
     <p class="hero-about">We're 125+ Baltimore small businesses pushing City Council to pass a Small Business Bill of Rights. Slow city permits make it hard to open a shop, and landlords can lock one out overnight. We want both fixed so neighborhood businesses can open and stay open. <a href="/#asks">Read our demands</a></p>
     <p>Sign on your business or group, volunteer, or both. It takes about two minutes.</p>
   </div>
+<div class="ctx" id="ctx" hidden></div>
 <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
@@ -368,6 +373,18 @@ var LOADED = Date.now();
   if (as === 'business' || as === 'volunteer') {
     var box = form.querySelector('input[name="doing"][value="' + as + '"]');
     if (box) box.checked = true;
+  }
+  if (qp.get('role') === 'captain') {
+    var cap = form.querySelector('input[name="help"][value="Neighborhood Captain"]');
+    if (cap) cap.checked = true;
+  }
+  // Opened from the captain toolkit: say plainly what this form is for, in place of the general intro.
+  var ctx = document.getElementById('ctx');
+  if (ctx && qp.get('embed') && (as === 'business' || as === 'volunteer')) {
+    ctx.innerHTML = as === 'volunteer'
+      ? '<b>Become a neighborhood captain</b><p>Captains get businesses in their own neighborhood to sign on to the coalition. No experience needed.</p><p>Fill this out and someone from our team will reach out to help you pick your first businesses.</p>'
+      : '<b>Sign up a business</b><p>Fill this out together with the owner. Their name and email go under "About you."</p><p>' + (qp.get('invited') || qp.get('from') ? 'We filled in your name under "Did a captain or volunteer invite you?" so you get credit.' : 'Put your name in "Did a captain or volunteer invite you?" so you get credit.') + '</p>';
+    ctx.hidden = false; document.documentElement.classList.add('has-ctx');
   }
   form.addEventListener('change', show);
   Array.prototype.forEach.call(form.querySelectorAll('.field'), function(f, i){
