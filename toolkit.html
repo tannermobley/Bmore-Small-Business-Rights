@@ -39,7 +39,9 @@
 
   .hero { padding:22px 0 4px; }
   .hero h1 { font-family:var(--cond); font-weight:900; text-transform:uppercase; font-size:clamp(40px,11.2vw,64px); line-height:.95; margin:0; text-shadow:4px 4px 0 var(--yellow); }
-  .hero p { margin:14px 0 0; max-width:34em; }
+  .hero p { margin:12px 0 0; max-width:34em; }
+  .hero .hero-what { font-size:15px; color:var(--mute); margin-top:8px; }
+  .first-note { font-size:15px; margin:0 0 10px; }
   .first { margin-top:18px; background:var(--white); border:3px solid var(--ink); }
   .first summary { padding:13px 44px 13px 14px; font-weight:600; }
   .first .body { padding:0 14px 16px; }
@@ -234,7 +236,7 @@
     <a href="#race">Race</a>
     <a href="#visit">Visit</a>
     <a href="#rules">Rules</a>
-    <a href="#lookup">Look up</a>
+    <a href="#lookup">Answers</a>
     <a href="#links">Links</a>
   </div>
 </nav>
@@ -243,10 +245,11 @@
   <p class="print-only">Captain toolkit, Baltimore Small Business Coalition. Open it online for the leaderboard, your sign-up link and the forms: <b>bmoresmallbusinessrights.com/toolkit</b></p>
   <div class="hero">
     <h1>Captain toolkit</h1>
-    <p>Everything you need to bring businesses on your block into the coalition.</p>
+    <p class="hero-lede">Captains are volunteers who get Baltimore businesses to back our Small Business Bill of Rights, a plan to stop surprise rent hikes and cut slow city permits and red tape.</p>
     <details class="first">
       <summary>New captain? Start here</summary>
       <div class="body">
+        <p class="first-note">No experience needed. Most captains start with places they already shop.</p>
         <ol>
           <li>Sign up to be a captain and tell us your neighborhood. <a class="btn red cap-btn" href="/join?as=volunteer">Become a captain</a></li>
           <li>Join <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">our Discord</a> and ask where to grab a stack of flyers.</li>
@@ -261,7 +264,7 @@
       <h2 class="h2">Race to 200</h2>
       <span class="days" id="lb-days" hidden></span>
     </div>
-    <p class="lede">The 3 people who bring in the most businesses by Feb 28 win prizes.</p>
+    <p class="lede">Help us sign up 200 Baltimore businesses by Feb 28. The 3 people who bring in the most win prizes.</p>
     <div class="board" id="lb" aria-live="polite">
       <div class="sk sk-big"></div><div class="sk sk-bar"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
       <p class="lb-msg">Loading the leaderboard…</p>
@@ -367,8 +370,8 @@
   </section>
 
   <section id="lookup">
-    <h2 class="h2">Look it up</h2>
-    <p class="lede">Tap a topic when you need it.</p>
+    <h2 class="h2">Answers</h2>
+    <p class="lede">What we're asking for, what to say, tough questions and next steps. Tap a topic.</p>
     <h3 class="grp">Explain the campaign</h3>
     <div class="acc">
       <details id="asks">
