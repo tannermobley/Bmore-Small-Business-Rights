@@ -1664,7 +1664,10 @@ window.addEventListener("beforeprint", function () {
   if (params.get("lang") === "es" || params.get("lang") === "en") state.lang = params.get("lang");
   else if (saved === "es" || saved === "en") state.lang = saved;
   else if ((navigator.language || "").toLowerCase().indexOf("es") === 0) state.lang = "es";
+  var need = params.get("need");   // ?need=lease opens one situation, for links from the homepage
+  if (need && SITUATIONS.some(function (s) { return s.id === need; })) state.situation = need;
   renderStatic();
+  if (state.situation) { var pk = document.getElementById("picked"); if (pk) setTimeout(function () { pk.scrollIntoView({ block: "start" }); }, 60); }
 })();
 </script>
 <script src="assets/bsbc-config.js"></script>

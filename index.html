@@ -884,6 +884,27 @@ html { scroll-padding-top: 84px; }
   .h2-btn { justify-content: center; width: 100%; }
   .hero2-ask { font-size: 22px; }
 }
+
+/* resources panel: the second front door */
+.hero2-in { grid-template-columns: 1.1fr 1fr; align-items: start; }
+.help-panel { background: #FFFFFF; border: 3px solid #1C1C1C; box-shadow: 8px 8px 0 #1C1C1C; padding: 22px 22px 18px; }
+.hp-label { margin: 0 0 8px; display: inline-block; background: #FAB829; border: 2px solid #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: .05em; padding: 3px 9px 2px; }
+.help-panel h2 { margin: 4px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 36px; line-height: .95; color: #1C1C1C; }
+.hp-sub { margin: 8px 0 14px; font-size: 15.5px; color: #3D3D3D; line-height: 1.45; }
+.hp-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid #1C1C1C; }
+.hp-list li { border-bottom: 2px solid #1C1C1C; }
+.hp-list a { display: flex; align-items: center; gap: 12px; padding: 11px 4px; text-decoration: none; color: #1C1C1C; font-weight: 500; font-size: 16.5px; }
+.hp-list a:hover { background: #FFF2A8; }
+.hp-list .tico { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: #1C1C1C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.hp-list b { margin-left: auto; color: #D94F3D; font-size: 18px; }
+.hp-all { display: inline-block; margin-top: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 20px; color: #FFFFFF; background: #1C1C1C; text-decoration: none; padding: 9px 14px; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #FAB829; }
+.hp-all:hover { background: #D94F3D; }
+@media (max-width: 760px) {
+  .hero2-in { grid-template-columns: 1fr; gap: 30px; }
+  .help-panel { box-shadow: 5px 5px 0 #1C1C1C; padding: 18px 16px 16px; }
+  .help-panel h2 { font-size: 32px; }
+  .hp-all { display: block; text-align: center; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -899,7 +920,7 @@ html { scroll-padding-top: 84px; }
 <symbol id="i-torch" viewBox="0 0 24 24"><path d="M12 2c2.2 2.4 3 4.6 0 7.5-3-2.9-2.2-5.1 0-7.5z" fill="#E8A838"/><path d="M7.5 9.5h9L14.5 13h-5z" fill="#C8E6F5"/><path d="M10.5 13h3v8.5h-3z" fill="#C8E6F5"/></symbol>
 <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M6 3.5v18M18 3.5v18" stroke="#D94F3D" stroke-width="2.6"/><path d="M6 5c2 6 10 6 12 0M1 10c2.5 0 4-2 5-5M18 5c1 3 2.5 5 5 5"/><path d="M1 15h22" stroke-width="2.4"/><path d="M9 15v-4.5M12 15v-4M15 15v-4.5" stroke-width="1.4"/></symbol>
 <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2.5c3 0 5 2.2 5 4.5 2.2.6 3.5 2.4 3.5 4.5 0 2.8-2.4 4.5-5 4.5h-7c-2.6 0-5-1.7-5-4.5 0-2.1 1.3-3.9 3.5-4.5 0-2.3 2-4.5 5-4.5z" fill="#E8A838"/><path d="M12 21.5v-9M12 16l-2.5-2.5M12 14.5l2.5-2"/></symbol>
-</svg>
+<symbol id="t-lease" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5" fill="#E8A838"></circle><circle cx="7.5" cy="12" r="1.5" fill="#FFFFFF"></circle><path d="M12.5 12h10M18.5 12v4M21.5 12v3"></path></symbol><symbol id="t-money" viewBox="0 0 24 24"><rect x="1.5" y="5" width="15" height="10" fill="#FFFFFF"></rect><circle cx="9" cy="10" r="2.2"></circle><circle cx="17" cy="15.5" r="5.5" fill="#E8A838"></circle><path d="M18.6 13.4c-.4-.6-1-.9-1.7-.9-1 0-1.7.5-1.7 1.3 0 1.8 3.6 1 3.6 2.9 0 .8-.8 1.4-1.9 1.4-.8 0-1.5-.4-1.9-1M17 11.5v1M17 18.1v1" stroke-width="1.5"></path></symbol><symbol id="t-taxes" viewBox="0 0 24 24"><path d="M4 2.5h10l3 3v15H4z" fill="#FFFFFF"></path><path d="M7 8h7M7 11.5h7M7 15h3.5"></path><circle cx="17.5" cy="17.5" r="4.5" fill="#D94F3D"></circle><path d="M15.5 17.5l1.4 1.4 2.8-2.8" stroke="#FFFFFF" stroke-width="1.8"></path></symbol><symbol id="t-breakin" viewBox="0 0 24 24"><path d="M12 1.5v2.5M4.2 4.7l1.8 1.8M19.8 4.7 18 6.5M1.5 11.5h2.5M20 11.5h2.5"></path><path d="M6.5 17.5V13a5.5 5.5 0 0 1 11 0v4.5z" fill="#D94F3D"></path><path d="M9.5 13a2.5 2.5 0 0 1 2.5-2.5" stroke="#FFFFFF" stroke-width="1.6"></path><rect x="4" y="17.5" width="16" height="4" fill="#E8A838"></rect></symbol><symbol id="t-start" viewBox="0 0 24 24"><path d="M12 15V8.5"></path><path d="M12 10.5C8.8 10.5 6.5 8.3 6.5 5c3.2 0 5.5 2.2 5.5 5.5z" fill="#E8A838"></path><path d="M12 8.5c0-3 2.2-5.3 5.5-5.3 0 3-2.2 5.3-5.5 5.3z" fill="#FFFFFF"></path><path d="M6.5 15h11L16 21.5H8z" fill="#D94F3D"></path></symbol><symbol id="t-skills" viewBox="0 0 24 24"><path d="M9 16.5c0-2.2-3.3-3.6-3.3-7.6a6.3 6.3 0 0 1 12.6 0c0 4-3.3 5.4-3.3 7.6z" fill="#E8A838"></path><path d="M9.3 19.5h5.4M10.3 22.5h3.4M12 16.5v-4l-1.6-1.6M12 12.5l1.6-1.6"></path></symbol></svg>
 
 <!-- SITE NAV BAR -->
 <nav class="site-bar nav2" aria-label="Site">
@@ -907,7 +928,6 @@ html { scroll-padding-top: 84px; }
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
 <ul class="nav-links" id="nav-links">
 <li><a href="#asks"><span data-lang="en">Our demands</span><span data-lang="es" lang="es">Lo que pedimos</span></a></li>
-<li><a href="#logo-wall"><span data-lang="en">Members</span><span data-lang="es" lang="es">Miembros</span></a></li>
 <li><a href="#news"><span data-lang="en">In the news</span><span data-lang="es" lang="es">Noticias</span></a></li>
 <li><a href="/resources"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a></li>
 <li class="nav-only-menu"><button type="button" class="nav-lang" onclick="setLang(document.body.classList.contains('es')?'en':'es');document.getElementById('nav-menu').click()"><span data-lang="en">Español</span><span data-lang="es" lang="es">English</span></button></li>
@@ -935,9 +955,14 @@ html { scroll-padding-top: 84px; }
 <button class="h2-btn h2-primary" onclick="openDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg><span data-lang="en">Send a letter</span><span data-lang="es" lang="es">Envía tu carta</span></button>
 <button class="h2-btn h2-secondary" onclick="openBizDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg><span data-lang="en">Own a business? Sign on</span><span data-lang="es" lang="es">¿Tienes un negocio? Únete</span></button>
 </div>
-<a class="help-line" href="/resources"><span data-lang="en">Need help with your business now? See free resources</span><span data-lang="es" lang="es">¿Necesitas ayuda con tu negocio ya? Mira los recursos gratis</span> &rarr;</a>
 </div>
-<img class="hero2-art" src="assets/rowhouses.png" alt="" width="560" height="405">
+<aside class="help-panel" aria-labelledby="hp-title">
+<p class="hp-label"><span data-lang="en">For business owners</span><span data-lang="es" lang="es">Para dueños de negocios</span></p>
+<h2 id="hp-title"><span data-lang="en">Free help for your business</span><span data-lang="es" lang="es">Ayuda gratis para tu negocio</span></h2>
+<p class="hp-sub"><span data-lang="en">Grants, lease help, permits and more for Baltimore businesses, all in one place. What do you need?</span><span data-lang="es" lang="es">Subvenciones, ayuda con tu contrato, permisos y más para negocios de Baltimore, en un solo lugar. ¿Qué necesitas?</span></p>
+<ul class="hp-list"><li><a href="/resources?need=lease"><svg class="tico" aria-hidden="true"><use href="#t-lease"/></svg><span data-lang="en">Lease or landlord problem</span><span data-lang="es" lang="es">Problema con el contrato o arrendador</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=money"><svg class="tico" aria-hidden="true"><use href="#t-money"/></svg><span data-lang="en">Grants, loans and co-ops</span><span data-lang="es" lang="es">Subvenciones, préstamos y cooperativas</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=taxes"><svg class="tico" aria-hidden="true"><use href="#t-taxes"/></svg><span data-lang="en">Permits, licenses and taxes</span><span data-lang="es" lang="es">Permisos, licencias e impuestos</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=breakin"><svg class="tico" aria-hidden="true"><use href="#t-breakin"/></svg><span data-lang="en">Break-in, fire or flood</span><span data-lang="es" lang="es">Robo, incendio o inundación</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=start"><svg class="tico" aria-hidden="true"><use href="#t-start"/></svg><span data-lang="en">Just getting started</span><span data-lang="es" lang="es">Estoy empezando</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=skills"><svg class="tico" aria-hidden="true"><use href="#t-skills"/></svg><span data-lang="en">Marketing and business skills</span><span data-lang="es" lang="es">Mercadeo y habilidades de negocio</span><b aria-hidden="true">&rarr;</b></a></li></ul>
+<a class="hp-all" href="/resources"><span data-lang="en">See all business resources</span><span data-lang="es" lang="es">Ver todos los recursos</span> &rarr;</a>
+</aside>
 </div>
 
 </section>
@@ -1063,7 +1088,7 @@ html { scroll-padding-top: 84px; }
 </div>
 </div>
 
-<div class="supporters">
+<div class="supporters" id="members">
 <h2><span data-lang="en">Who’s Behind Us</span><span data-lang="es" lang="es">Quiénes Nos Respaldan</span></h2>
 <p class="logo-count"><span data-lang="en">125+ Baltimore small businesses have signed on</span><span data-lang="es" lang="es">Más de 125 pequeños negocios de Baltimore se han sumado</span></p>
 <div class="logo-wall" id="logo-wall">
