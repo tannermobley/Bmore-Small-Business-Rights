@@ -149,6 +149,8 @@
   .you form { display:flex; gap:8px; }
   .you input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
   .you form button { font:inherit; font-family:var(--cond); font-weight:900; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--ink); color:var(--yellow); padding:6px 12px; cursor:pointer; white-space:nowrap; }
+  .you input[aria-invalid="true"] { border-color:var(--red); background:#FFF1EE; }
+  .you .ml-err { margin:8px 0 0; background:var(--red); color:#fff; font-weight:600; font-size:15px; padding:8px 10px; border:3px solid var(--ink); }
   .you .ml-dupe p { background:var(--white); border:2px solid var(--ink); padding:10px; }
   .you .lb-link { background:none; border:0; padding:0; font:inherit; font-size:14px; text-decoration:underline; color:var(--ink); cursor:pointer; }
   .prizes { margin-top:14px; background:var(--white); border:3px solid var(--ink); }
@@ -697,7 +699,13 @@
       document.getElementById('ml-form').addEventListener('submit', function (e) {
         e.preventDefault(); var v = document.getElementById('ml-name').value.trim().replace(/\s+/g, ' ');
         if (!v) return;
-        if (!realName(v)) { var inp = document.getElementById('ml-name'); inp.value = ''; inp.placeholder = 'Use your real name so you get credit'; inp.focus(); return; }
+        var err = document.getElementById('ml-err'); if (err) err.remove();
+        if (!realName(v)) {
+          var inp = document.getElementById('ml-name'); inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'ml-err'); inp.select();
+          this.insertAdjacentHTML('afterend', '<p class="ml-err" id="ml-err" role="alert">Use your real first and last name so your sign-ups count for you.</p>');
+          inp.addEventListener('input', function () { inp.removeAttribute('aria-invalid'); var e2 = document.getElementById('ml-err'); if (e2) e2.remove(); }, { once: true });
+          return;
+        }
         var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
         // Already have a link under a slightly different name? Point them to it instead of making a second one.
         var check = window.BSBC_ENDPOINT ? fetch(window.BSBC_ENDPOINT + '?whois=' + encodeURIComponent(v)).then(function (r) { return r.json(); }) : Promise.resolve({});
