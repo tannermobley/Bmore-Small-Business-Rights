@@ -249,10 +249,10 @@
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#race">Race</a>
+    <a href="#prep">Prep</a>
     <a href="#visit">Visit</a>
-    <a href="#rules">Rules</a>
-    <a href="#lookup">Answers</a>
+    <a href="#race">Race</a>
+    <a href="#next">Next</a>
     <a href="#links">Links</a>
   </div>
 </nav>
@@ -270,7 +270,7 @@
           <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
           <li><b>Join our Discord.</b> In #neighborhood-captains, ask where to pick up flyers and post questions anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
           <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you. <a href="#you">Make my link</a></li>
-          <li><b>Visit 3 places you already go this week.</b> Follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
+          <li><b>Visit 3 places you already go this week.</b> Read <a href="#prep">Before you go</a>, then follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
           <li><b>Log the visits that don't end in a sign-up.</b> Even a no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
         </ol>
         <p class="first-note" style="margin:12px 0 0">After your first week, aim for 5 visits a month and post how it went in #neighborhood-captains on Discord.</p>
@@ -278,107 +278,10 @@
     </details>
   </div>
 
-  <section id="race" class="race">
-    <div class="race-head">
-      <h2 class="h2">Race to 200</h2>
-      <span class="days" id="lb-days" hidden></span>
-    </div>
-    <p class="lede">Help us sign up 200 Baltimore businesses by Feb 28. The 3 people who bring in the most win prizes.</p>
-    <div class="board" id="lb" aria-live="polite">
-      <div class="sk sk-big"></div><div class="sk sk-bar"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
-      <p class="lb-msg">Loading the leaderboard…</p>
-    </div>
-    <div class="you" id="you"></div>
-    <details class="prizes">
-      <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span>How points work and what the top 3 win</summary>
-      <div class="body">
-        <p>Each business that signs up with your name on the form counts as one point. It doesn't have to be in your neighborhood. Your barber, your favorite bakery across town, a friend's shop: if they fill out the join form with your name, it counts.</p>
-        <p>The 3 people with the most points on Feb 28 each get:</p>
-        <ul>
-          <li>A spotlight post on our Instagram</li>
-          <li>A shout-out in our email to members and supporters</li>
-          <li>A free limited-print t-shirt you can't buy anywhere</li>
-          <li>A gift card to a local business of your choice</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
-  <section id="visit">
-    <h2 class="h2">The visit</h2>
-    <p class="lede">Five steps. Keep it short, since owners are working.</p>
-    <ol class="route">
-      <li class="stop">
-        <span class="num" aria-hidden="true">1</span>
-        <h3>Pick a place</h3>
-        <div class="panel">
-          <ul>
-            <li><b>Go in person when you can.</b> Owners say yes to a face much more than a text.</li>
-            <li>Can't get there? Text or DM them <a href="#you">your sign-up link</a>, and ask if you can stop by to chat.</li>
-            <li>Places you already go, since owners trust their regulars.</li>
-            <li>Owners who've had landlord or permit trouble.</li>
-            <li>Skip chains, franchises and big out-of-town landlord groups.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop">
-        <span class="num" aria-hidden="true">2</span>
-        <h3>Say hi</h3>
-        <div class="script" id="script">Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent overnight or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 125+ local businesses and neighbors pushing City Council to fix both. Can I show you the sign-up? It takes two minutes.</div>
-        <button class="copy" type="button" data-copy="script">Copy the script</button>
-      </li>
-      <li class="stop">
-        <span class="num" aria-hidden="true">3</span>
-        <h3>Make the ask</h3>
-        <div class="ask">
-          <div><span>At minimum</span>Sign up on the form and let us share their logo.</div>
-          <div><span>If they're up for more</span>Share their story, put up the window sign or tell their customers.</div>
-        </div>
-        <details class="objection">
-          <summary>If they hesitate</summary>
-          <div class="body">
-            <dl>
-              <dt>"My landlord would see that."</dt>
-              <dd>Totally fair. They can sign on without being listed publicly. We may still share their name privately with City Council.</dd>
-              <dt>"I'm slammed."</dt>
-              <dd>No problem. Leave a flyer and check back another day.</dd>
-              <dt>"I don't want to get political."</dt>
-              <dd>Signing on just adds their name. Speaking up publicly is their call.</dd>
-              <dt>Not interested?</dt>
-              <dd>Thank them and move on. Don't argue about the bill.</dd>
-            </dl>
-          </div>
-        </details>
-      </li>
-      <li class="stop">
-        <span class="num" aria-hidden="true">4</span>
-        <h3>Get them signed up</h3>
-        <div class="panel">
-          <ul>
-            <li>Show the owner <a href="#qr">your sign-up QR code</a> to scan, or hand them your phone with <a href="/join?as=business">the sign-up form</a>. Let them fill it out themselves.</li>
-            <li>Your name is built in either way, so it counts for you in the <a href="#race">Race to 200</a>.</li>
-            <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
-            <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
-          </ul>
-        </div>
-      </li>
-      <li class="stop">
-        <span class="num" aria-hidden="true">5</span>
-        <div class="finish">
-          <div>
-            <h3>Log the visit</h3>
-            <p>Didn't sign up today? Log it, even a no. It takes 30 seconds. If they did sign up, you're done. It already counts.</p>
-            <a class="btn" href="/checkin">Log a visit</a>
-          </div>
-          <img src="assets/qr-checkin.png" alt="QR code for the check-in form">
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section id="rules">
-    <h2 class="h2">Ground rules</h2>
-    <p class="lede">Read these once before your first visit.</p>
+  <section id="prep">
+    <h2 class="h2">Before you go</h2>
+    <p class="lede">Read this once before your first visit.</p>
+    <h3 class="grp" id="rules">Ground rules</h3>
     <ul class="rules">
       <li><b>We can't take on individual cases.</b> We're all volunteers, so we can't step into one owner's fight with a landlord or the city. Instead, ask them to write down what's happening (dates, emails, photos, permit or case numbers) and send it to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>. Records like that help us show City Council what owners are up against. For grants, loans, coaching and lease help, point them to the <a href="/resources" target="_blank" rel="noopener">Resources page</a>.</li>
       <li><b>Stick to our demands.</b> If someone wants something added, say you'll bring it back to the group. <a href="#asks">See the demands</a></li>
@@ -386,18 +289,13 @@
       <li><b>Keep it short, since owners are working.</b> If they're not interested, thank them and move on. Don't argue about the bill.</li>
       <li><b>Don't know an answer?</b> Point them to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</li>
     </ul>
-  </section>
-
-  <section id="lookup">
-    <h2 class="h2">Answers</h2>
-    <p class="lede">What we're asking for, what to say, tough questions and next steps. Tap a topic.</p>
-    <h3 class="grp">Explain the campaign</h3>
+    <h3 class="grp" id="lookup">Know the campaign</h3>
     <div class="acc">
       <details id="asks">
         <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><b>What we're asking for</b><span>The three parts of the Bill of Rights</span></summary>
         <div class="body">
           <h4>Fair leases</h4>
-          <p>Protection from harassment and lockouts, fair warning before rent hikes or non-renewals, basic maintenance protections and a chance to buy their storefront.</p>
+          <p>Protection from harassment and lockouts, fair warning before rent hikes or non-renewals, basic maintenance protections and a first chance to buy their storefront if the landlord decides to sell.</p>
           <h4>Bring vacant storefronts back to life</h4>
           <p>A public vacancy database, a commercial vacancy tax and support for tenant buildouts.</p>
           <h4>Cut red tape</h4>
@@ -435,15 +333,117 @@
           <p>Then they don't pay. A storefront that's listed, under renovation or in probate is exempt, the way D.C. does it.</p>
           <h4>"When could this become law?"</h4>
           <p>We expect the first bills in early 2027, followed by hearings at City Hall. The full Bill of Rights will take a few bills.</p>
-          <h4>"Who's funding this?"</h4>
+          <h4>"Who's funding this volunteer effort?"</h4>
           <p>Nobody's calling the shots but us. We're entirely volunteer-led, and our <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">GoFundMe</a> covers printing and materials.</p>
         </div>
       </details>
     </div>
-    <h3 class="grp">After a visit</h3>
+  </section>
+
+  <section id="visit">
+    <h2 class="h2">The visit</h2>
+    <p class="lede">Five steps. Keep it short, since owners are working.</p>
+    <ol class="route">
+      <li class="stop">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Pick a place</h3>
+        <div class="panel">
+          <ul>
+            <li><b>Stop by in person if you can.</b> It's easier to have a real conversation face to face.</li>
+            <li>Places you already go, since owners trust their regulars.</li>
+            <li>Owners who've had landlord or permit trouble.</li>
+            <li>Skip chains, franchises and big out-of-town landlord groups.</li>
+            <li>Can't get there? Text or DM them <a href="#you">your sign-up link</a>, and ask if you can stop by to chat.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Say hi</h3>
+        <div class="script" id="script">Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent overnight or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 125+ local businesses and neighbors pushing City Council to fix both. Can I show you the sign-up? It takes two minutes.</div>
+        <button class="copy" type="button" data-copy="script">Copy the script</button>
+      </li>
+      <li class="stop">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Make the ask</h3>
+        <div class="ask">
+          <div><span>At minimum</span>Sign up on the form and let us share their logo.</div>
+          <div><span>If they're up for more</span>Share their story, put up the window sign or tell their customers.</div>
+        </div>
+        <details class="objection">
+          <summary>If they hesitate</summary>
+          <div class="body">
+            <dl>
+              <dt>"My landlord would see that."</dt>
+              <dd>Totally fair. They can sign on without being listed publicly. We may still share their name privately with City Council.</dd>
+              <dt>"I'm slammed."</dt>
+              <dd>No problem. Leave a flyer and check back another day.</dd>
+              <dt>"I don't want to get political."</dt>
+              <dd>Signing on just adds their name. Speaking up publicly is their call.</dd>
+              <dt>Not interested?</dt>
+              <dd>Thank them and move on. Don't argue about the bill.</dd>
+            </dl>
+          </div>
+        </details>
+      </li>
+      <li class="stop">
+        <span class="num" aria-hidden="true">4</span>
+        <h3>Get them signed up</h3>
+        <div class="panel">
+          <ul>
+            <li>Show the owner <a href="#qr">your sign-up QR code</a> so they can fill out the form on their own phone.</li>
+            <li>Your name is built in, so it counts toward the <a href="#race">Race to 200</a>.</li>
+            <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
+            <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="stop">
+        <span class="num" aria-hidden="true">5</span>
+        <div class="finish">
+          <div>
+            <h3>Log the visit</h3>
+            <p>Didn't sign up today? Log it, even a no. It takes 30 seconds. If they did sign up, you're done. It already counts.</p>
+            <a class="btn" href="/checkin">Log a visit</a>
+          </div>
+          <img src="assets/qr-checkin.png" alt="QR code for the check-in form">
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="race" class="race">
+    <div class="race-head">
+      <h2 class="h2">Race to 200</h2>
+      <span class="days" id="lb-days" hidden></span>
+    </div>
+    <p class="lede">Our goal is 200 Baltimore businesses by Feb 28. Every business that signs up through your link counts toward it, and we'll send a thank-you to the 3 captains who bring in the most.</p>
+    <div class="board" id="lb" aria-live="polite">
+      <div class="sk sk-big"></div><div class="sk sk-bar"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+      <p class="lb-msg">Loading the leaderboard…</p>
+    </div>
+    <div class="you" id="you"></div>
+    <details class="prizes">
+      <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span>How sign-ups are counted, and the thank-you for the top 3</summary>
+      <div class="body">
+        <p>Each business that signs up with your name on the form counts once. It doesn't have to be in your neighborhood. Your barber, your favorite bakery across town, a friend's shop: if they fill out the join form with your name, it counts.</p>
+        <p>On Feb 28, the 3 captains who brought in the most businesses each get:</p>
+        <ul>
+          <li>A spotlight post on our Instagram</li>
+          <li>A shout-out in our email to members and supporters</li>
+          <li>A free limited-print t-shirt you can't buy anywhere</li>
+          <li>A gift card to a local business of your choice</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="next">
+    <h2 class="h2">Next steps</h2>
+    <p class="lede">What to show an owner after they sign on, and ways to go further. Tap a topic.</p>
     <div class="acc">
       <details id="members">
-        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5z"/><path d="M6 13v7h12v-7M10 20v-4h4v4"/></svg></span><b>Next steps for the business</b><span>Show the owner once they sign up</span></summary>
+        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5z"/><path d="M6 13v7h12v-7M10 20v-4h4v4"/></svg></span><b>For the business</b><span>Show the owner once they sign up</span></summary>
         <div class="body">
           <div class="owner">
             <p class="owner-hi">Welcome to the coalition! These three things help the most, and each one takes a few minutes.</p>
@@ -457,9 +457,6 @@
           </div>
         </div>
       </details>
-    </div>
-    <h3 class="grp">Go bigger</h3>
-    <div class="acc">
       <details>
         <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14l1.5 5H11l-1-4"/></svg></span><b>Spread the word</b><span id="letter-goal">Get more letters to City Council</span></summary>
         <div class="body">
@@ -493,8 +490,8 @@
         </div>
       </details>
     </div>
-
   </section>
+
 
   <section id="links">
     <h2 class="h2">Every link</h2>
@@ -502,7 +499,7 @@
     <h3 class="grp">When you visit a business</h3>
     <div class="links">
       <a href="#qr"><b>Your sign-up QR code</b><span>The owner scans it, you get credit</span></a>
-      <a href="/join?as=business"><b>Owner sign-up form</b><span>Hand them your phone</span></a>
+      <a href="/join?as=business"><b>Owner sign-up form</b><span>Without your name built in</span></a>
       <a href="/checkin"><b>Log a visit</b><span>When they didn't sign up</span></a>
       <a href="#you"><b>Your personal sign-up link</b><span>Has your name built in</span></a>
     </div>
@@ -680,9 +677,9 @@
     frame.srcdoc = '<!DOCTYPE html><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#fff;color:#1C1C1C;text-align:center">' +
       '<div id="q" style="padding:14px;background:#fff"></div>' +
       '<p style="font-size:17px;margin:14px 22px 6px;max-width:30em">' + note + '</p>' +
-      '<p style="font-size:16px;margin:8px 22px"><a href="#" onclick="parent.bsbcOpenForm();return false" style="color:#D94F3D;font-weight:bold">Or hand them your phone with the form</a></p>' +
+      '<p style="font-size:16px;margin:8px 22px"><a href="#" onclick="parent.bsbcOpenForm();return false" style="color:#D94F3D;font-weight:bold">Open the sign-up form instead</a></p>' +
       '<script src="/assets/qrcode.js"><\/script>' +
-      '<script>var s=Math.round(Math.min(window.innerWidth*0.78,window.innerHeight*0.55,420)),q=document.getElementById("q");try{var c=qrcode(0,"M");c.addData(' + JSON.stringify(link).replace(/</g, '\\u003c') + ');c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0});var v=q.querySelector("svg");v.setAttribute("width",s);v.setAttribute("height",s);}catch(e){q.innerHTML=\'<p style="font-size:17px">The QR code didn\\\'t load. Hand them your phone instead.</p>\';}<\/script></body>';
+      '<script>var s=Math.round(Math.min(window.innerWidth*0.78,window.innerHeight*0.55,420)),q=document.getElementById("q");try{var c=qrcode(0,"M");c.addData(' + JSON.stringify(link).replace(/</g, '\\u003c') + ');c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0});var v=q.querySelector("svg");v.setAttribute("width",s);v.setAttribute("height",s);}catch(e){q.innerHTML=\'<p style="font-size:17px">The QR code didn\\\'t load. Text them your sign-up link instead.</p>\';}<\/script></body>';
     stitle.textContent = 'Your sign-up QR'; opener = from;
     sheet.classList.add('open'); document.body.classList.add('locked'); document.getElementById('sheet-close').focus();
   }
@@ -693,7 +690,7 @@
   // (first name, last initial); the page ranks them, shares ranks on ties and finds the visitor's row.
   var lbBox = document.getElementById('lb'), youBox = document.getElementById('you'), daysEl = document.getElementById('lb-days');
   var lbData = null, lbView = 'all', lbAll = false, TOP = 5;
-  function bizGoal(n) { return Math.floor(n / 25) * 25 + 25; }
+  function bizGoal(n) { return n < 200 ? 200 : Math.floor(n / 25) * 25 + 25; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function short(n) { var p = String(n).trim().split(/\s+/); return p[0] ? p[0].charAt(0).toUpperCase() + p[0].slice(1).toLowerCase() + (p[1] ? ' ' + p[1].charAt(0).toUpperCase() + '.' : '') : ''; }
@@ -718,15 +715,15 @@
       (lbView === 'all' && r.week ? '<span class="wk">+' + r.week + ' this week</span>' : '') + '</span></li>';
   }
   function render() {
-    var d = lbData, goal = bizGoal(d.count), prev = goal - 25, pct = Math.min(100, Math.round(d.count / goal * 1000) / 10);
+    var d = lbData, goal = bizGoal(d.count), pct = Math.min(100, Math.round(d.count / goal * 1000) / 10);
     if (d.daysLeft > 0) { daysEl.textContent = d.daysLeft + (d.daysLeft === 1 ? ' day left' : ' days left'); daysEl.hidden = false; }
     var html = '<div class="tally"><b>' + d.count + '</b><span>businesses<br>signed on</span></div>' +
-      '<div class="lb-bar" role="img" aria-label="' + d.count + ' of our next goal of ' + goal + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="lb-bar" role="img" aria-label="' + d.count + ' of our goal of ' + goal + '"><i style="width:' + pct + '%"></i></div>' +
       '<div class="lb-ticks" aria-hidden="true"><b style="left:0;transform:none">0</b><b style="left:100%">' + goal + '</b></div>' +
-      '<p class="lb-next"><b>' + (goal - d.count) + ' more</b> to hit our next goal of ' + goal + '.</p>' +
+      '<p class="lb-next"><b>' + (goal - d.count) + ' more</b> to reach ' + goal + '.</p>' +
       '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button></div>';
     var rows = ranked(lbView), mine = findMe(rows);
-    if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'Nobody has brought in a business yet this week. Be first!' : 'Nobody on the board yet. Be first!') + '</p>';
+    if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'No new sign-ups through captain links yet this week.' : 'No sign-ups through captain links yet.') + '</p>';
     else {
       var top = lbAll ? rows : rows.slice(0, TOP);
       html += '<ol>' + top.map(function (r) { return row(r, r === mine); }).join('') +
@@ -742,11 +739,8 @@
   function standing() {
     if (!lbData) return '';
     var rows = ranked(lbView), mine = findMe(rows);
-    if (!mine) return lbView === 'week' ? 'You haven\'t brought in a business yet this week. One gets you on the board.' : 'You\'re not on the board yet. Your first business gets you on.';
-    var above = rows.filter(function (r) { return r.score > mine.score; }), tied = rows.filter(function (r) { return r.score === mine.score && r !== mine; });
-    if (!above.length) return tied.length ? 'You\'re tied for 1st. <b>1 more</b> takes the lead.' : 'You\'re in 1st place. Keep it up!';
-    var target = above[above.length - 1], gap = target.score - mine.score + 1;
-    return (tied.length ? 'You\'re tied for ' : 'You\'re in ') + nth(mine.rank) + '. <b>' + gap + ' more</b> to pass ' + esc(target.name) + (/\.$/.test(target.name) ? '' : '.');
+    if (!mine) return lbView === 'week' ? 'No sign-ups through your link yet this week.' : 'Once a business signs up through your link, you\'ll show up here.';
+    return 'You\'ve brought in <b>' + mine.score + ' ' + plural(mine.score) + '</b>' + (lbView === 'week' ? ' this week' : '') + '. Thank you!';
   }
   function loadBoard() {
     if (!window.BSBC_ENDPOINT) return;
@@ -768,7 +762,7 @@
   function renderYou() {
     var me = store('bsbcCaptain');
     if (!me) {
-      youBox.innerHTML = '<h3>Get your personal sign-up link</h3><p>Type your name and we\'ll make a link with your name built in. Text it to any business. When they sign up through it, it counts for you on the leaderboard. Your QR code uses it too.</p>' +
+      youBox.innerHTML = '<h3>Get your personal sign-up link</h3><p>Type your name and we\'ll make a link with your name built in. Text it to any business. When they sign up through it, it counts toward our goal. Your QR code uses it too.</p>' +
         '<form id="ml-form"><input id="ml-name" type="text" autocomplete="name" placeholder="Your full name" aria-label="Your full name"><button type="submit">Make my link</button></form>';
       var save = function (v) { store('bsbcCaptain', v); if (lbData) render(); else renderYou(); };
       var norm = function (s) { return String(s).toLowerCase().replace(/[^a-z]+/g, ' ').trim(); };
