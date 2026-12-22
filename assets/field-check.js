@@ -55,6 +55,16 @@
       el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) clear(el); });
     });
   }
+  // Social handle: turn "instagram.com/shopname/", "@@shopname" or "shopname" into @shopname
+  document.querySelectorAll('input#social, input[name=social]').forEach(function (el) {
+    el.addEventListener('blur', function () {
+      var v = el.value.trim(); if (!v) return;
+      var m = v.match(/(?:instagram|facebook|tiktok|x|twitter)\.com\/(?:@)?([A-Za-z0-9._]+)/i);
+      if (!m && /\s/.test(v)) return;   // a name with spaces isn't a handle, so leave it as typed
+      var h = m ? m[1] : v.replace(/^@+/, '');
+      if (/^[A-Za-z0-9._]{2,30}$/.test(h)) el.value = '@' + h;
+    });
+  });
   var css = document.createElement('style');
   css.textContent = '.field-note{font-size:14px;line-height:1.4;margin:6px 0 0;min-height:0}.field-note:empty{display:none}' +
     '.field-note.bad{color:#B23A2B;font-weight:500}.field-note.tip{color:#1C1C1C}' +

@@ -61,7 +61,36 @@
     dl.id = 'hoodList';
     NAMES.forEach(function (n) { var o = document.createElement('option'); o.value = n; dl.appendChild(o); });
     document.body.appendChild(dl);
-    inputs.forEach(function (i) { i.setAttribute('list', 'hoodList'); i.setAttribute('autocomplete', 'off'); });
+    inputs.forEach(function (i) {
+      i.setAttribute('list', 'hoodList'); i.setAttribute('autocomplete', 'off');
+      // Catch typos like "Federal Hll": fix the capitalization of an exact match, or offer the closest name.
+      i.addEventListener('blur', function () {
+        var v = i.value.trim().replace(/\s+/g, ' '), note = i.parentNode.querySelector('.hood-note');
+        if (note) note.remove();
+        if (!v) return;
+        var key = function (s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }, k = key(v);
+        var exact = NAMES.filter(function (n) { return key(n) === k; })[0];
+        if (exact) { i.value = exact; return; }
+        if (/[,\/&]| and /i.test(v) || k.length < 4) return;   // a list of places, or too short to guess
+        var best = '', bestD = 99;
+        NAMES.forEach(function (n) { var d = dist(k, key(n)); if (d < bestD) { bestD = d; best = n; } });
+        if (best && bestD <= (k.length > 8 ? 2 : 1)) {
+          note = document.createElement('div'); note.className = 'hood-note field-note tip'; note.textContent = 'Did you mean ';
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = best;
+          b.addEventListener('click', function () { i.value = best; note.remove(); });
+          note.appendChild(b); note.appendChild(document.createTextNode('?'));
+          i.insertAdjacentElement('afterend', note);
+        }
+      });
+    });
+  }
+  function dist(a, b) {   // how many letters apart two words are
+    var m = [], i, j;
+    for (i = 0; i <= a.length; i++) { m[i] = [i]; }
+    for (j = 0; j <= b.length; j++) m[0][j] = j;
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return m[a.length][b.length];
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach); else attach();
 })();
