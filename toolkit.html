@@ -9,6 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://bmoresmallbusinessrights.com/toolkit">
 <link rel="icon" type="image/png" href="assets/BSBC-favicon.png">
+<script src="assets/bsbc-config.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap">
 <style>
   @font-face { font-family:'Barlow Condensed'; src:url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight:600 900; font-display:swap; }
@@ -99,6 +100,19 @@
   .todo { margin:0 0 14px; padding-left:24px; }
   .todo li { margin-bottom:12px; }
   .owner-more { font-size:15px; margin:0 0 8px; }
+  .lb { margin:0 0 16px; }
+  .lb-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:600; margin:0 0 6px; }
+  .lb-top span { font-weight:400; color:var(--mute); font-size:15px; }
+  .lb-bar { height:18px; border:3px solid var(--ink); background:var(--white); margin:0 0 14px; }
+  .lb-bar i { display:block; height:100%; background:var(--yellow); }
+  .lb ol { list-style:none; margin:0; padding:0; }
+  .lb li { display:flex; align-items:center; border:3px solid var(--ink); margin:0 0 6px !important; background:var(--white); }
+  .lb li:nth-child(1) { background:var(--yellow); } .lb li:nth-child(2) { background:var(--sky); } .lb li:nth-child(3) { background:#F6C2A6; }
+  .lb .rk { flex:0 0 38px; align-self:stretch; display:flex; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-family:var(--cond); font-weight:900; font-size:20px; }
+  .lb .nm { flex:1; min-width:0; padding:8px 10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lb .pts { padding:6px 10px; white-space:nowrap; text-align:right; line-height:1.25; }
+  .lb .wk { display:block; color:var(--red); font-weight:600; font-size:13px; }
+  .lb-msg { color:var(--mute); font-size:15px; }
   .acc h4 { font-family:var(--cond); font-weight:800; font-size:20px; line-height:1.15; margin:16px 0 4px; }
   .acc h4:first-child { margin-top:0; }
   .quote { background:var(--sky2); padding:12px; border-left:6px solid var(--yellow); }
@@ -315,6 +329,9 @@
       <details id="race">
         <summary><b>The Race to 200</b><span>Prizes for bringing in the most businesses by Feb 28</span></summary>
         <div class="body">
+          <div class="lb" id="lb" aria-live="polite">
+            <p class="lb-msg">Loading the leaderboard…</p>
+          </div>
           <p>Each business that signs up with your name on the form counts as one point. The 3 people with the most points on Feb 28 each get:</p>
           <ul>
             <li>A spotlight post on our Instagram</li>
@@ -453,6 +470,29 @@
       openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Captain sign-up' : 'Sign-up form'), a);
     });
   });
+  // Live Race to 200 leaderboard (loads when the topic opens; refreshes every 10 minutes on the server)
+  var lbBox = document.getElementById('lb'), lbLoaded = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function loadBoard() {
+    if (lbLoaded || !window.BSBC_ENDPOINT) return; lbLoaded = true;
+    fetch(window.BSBC_ENDPOINT + '?leaderboard=1').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !Array.isArray(d.board)) throw new Error('bad');
+      var pct = Math.min(100, Math.round(d.count / d.goal * 100));
+      var html = '<div class="lb-top">' + d.count + ' of ' + d.goal + ' businesses<span>' + d.daysLeft + ' days left</span></div>' +
+        '<div class="lb-bar"><i style="width:' + pct + '%"></i></div>';
+      html += d.board.length ? '<ol>' + d.board.map(function (b, i) {
+        return '<li><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(b.name) + '</span><span class="pts">' + b.total + (b.total === 1 ? ' business' : ' businesses') +
+          (b.week ? '<span class="wk">+' + b.week + ' this week</span>' : '') + '</span></li>';
+      }).join('') + '</ol>' : '<p class="lb-msg">Nobody on the board yet. Be first!</p>';
+      lbBox.innerHTML = html;
+    }).catch(function () {
+      lbLoaded = false;
+      lbBox.innerHTML = '<p class="lb-msg">The leaderboard didn\'t load. Check your connection and open this again. It also comes by email every Monday.</p>';
+    });
+  }
+  var race = document.getElementById('race');
+  race.addEventListener('toggle', function () { if (race.open) loadBoard(); });
+  if (race.open) loadBoard();
 </script>
 </body>
 </html>
