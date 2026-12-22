@@ -132,6 +132,17 @@
   .lb-me button, .lb-link { font:inherit; font-family:var(--cond); font-weight:800; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--yellow); padding:6px 12px; cursor:pointer; }
   .lb-me .lb-link { background:none; border:0; padding:0; font-size:15px; text-decoration:underline; color:var(--ink); font-family:inherit; font-weight:500; text-transform:none; }
   .lb-msg { color:var(--mute); font-size:15px; }
+  .mylink { background:var(--yellow); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:14px; margin:0 0 18px; }
+  .mylink h3 { font-family:var(--cond); font-weight:900; font-size:24px; text-transform:uppercase; margin:0 0 4px; }
+  .mylink p { margin:0 0 10px; font-size:15px; }
+  .mylink code { display:block; background:var(--white); border:2px solid var(--ink); padding:8px; font-size:14px; word-break:break-all; margin:0 0 10px; font-family:inherit; }
+  .mylink .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .mylink .row a, .mylink .row button { display:flex; align-items:center; justify-content:center; min-height:46px; font:inherit; font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; text-decoration:none; border:3px solid var(--ink); background:var(--white); color:var(--ink); cursor:pointer; }
+  .mylink .row .go { background:var(--red); color:#fff; }
+  .mylink form { display:flex; gap:8px; }
+  .mylink input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
+  .mylink form button { font:inherit; font-family:var(--cond); font-weight:900; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--ink); color:var(--yellow); padding:6px 12px; cursor:pointer; }
+  .mylink .lb-link { background:none; border:0; padding:0; font:inherit; font-size:14px; text-transform:none; text-decoration:underline; color:var(--ink); cursor:pointer; }
   .acc h4 { font-family:var(--cond); font-weight:800; font-size:20px; line-height:1.15; margin:16px 0 4px; }
   .acc h4:first-child { margin-top:0; }
   .quote { background:var(--sky2); padding:12px; border-left:6px solid var(--yellow); }
@@ -247,6 +258,7 @@
             <li>Fill out <a href="/join?as=business">the sign-up form</a> together on your phone.</li>
             <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
+            <li>Not ready today? <a href="#mylink">Text them your sign-up link</a> so they can do it later and it still counts for you.</li>
           </ul>
         </div>
       </li>
@@ -402,6 +414,7 @@
   <section id="links">
     <h2 class="h2">Every link</h2>
     <p class="lede">Stuck? Ask in Discord.</p>
+    <div class="mylink" id="mylink"></div>
     <div class="links">
       <a href="/checkin"><b>Log a business visit</b><span>Check-in form</span></a>
       <a href="/join?as=business"><b>Business sign-up</b><span>Sign-up form</span></a>
@@ -550,9 +563,9 @@
     lbBox.innerHTML = html;
     lbBox.querySelectorAll('.lb-tabs button').forEach(function (b) { b.addEventListener('click', function () { lbView = b.getAttribute('data-v'); render(); }); });
     var f = document.getElementById('lb-find');
-    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcCaptain', v); render(); } });
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcCaptain', v); render(); renderMyLink(); } });
     var fg = document.getElementById('lb-forget');
-    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); store('bsbcCaptainEmail', null); render(); });
+    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); store('bsbcCaptainEmail', null); render(); renderMyLink(); });
   }
   function loadBoard() {
     if (lbData || lbBusy || !window.BSBC_ENDPOINT) return; lbBusy = true;
@@ -566,6 +579,37 @@
   var race = document.getElementById('race');
   race.addEventListener('toggle', function () { if (race.open) loadBoard(); });
   if (race.open) loadBoard();
+  // Personal sign-up link: anyone who signs up through it is credited to this person
+  function inviteLink(name) { return 'https://bmoresmallbusinessrights.com/join?from=' + encodeURIComponent(name.trim().replace(/\s+/g, ' ')).replace(/%20/g, '+'); }
+  function renderMyLink() {
+    var box = document.getElementById('mylink'); if (!box) return;
+    var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
+    if (!me) {
+      box.innerHTML = '<h3>Your sign-up link</h3><p>Get a link with your name built in. Text it to any business, and when they sign up it counts for you.</p>' +
+        '<form id="ml-form"><input id="ml-name" type="text" autocomplete="name" placeholder="Your full name" aria-label="Your full name"><button type="submit">Get my link</button></form>';
+      document.getElementById('ml-form').addEventListener('submit', function (e) {
+        e.preventDefault(); var v = document.getElementById('ml-name').value.trim();
+        if (v) { try { localStorage.setItem('bsbcCaptain', v); } catch (x) {} renderMyLink(); if (window.lbRender) window.lbRender(); }
+      });
+      return;
+    }
+    var link = inviteLink(me);
+    var msg = "Hi! I'm with the Baltimore Small Business Coalition. We're 125+ local businesses pushing City Council for a Small Business Bill of Rights. Here's the 2-minute form to sign on: " + link;
+    box.innerHTML = '<h3>Your sign-up link</h3><p>Text it to any business, in any neighborhood. When they sign up through it, it counts for you.</p>' +
+      '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy link</button></div>' +
+      '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
+    document.getElementById('ml-copy').addEventListener('click', function () {
+      var b = this;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () {});
+    });
+    document.getElementById('ml-change').addEventListener('click', function () {
+      try { localStorage.removeItem('bsbcCaptain'); localStorage.removeItem('bsbcCaptainEmail'); } catch (x) {}
+      renderMyLink(); if (window.lbRender && lbData) window.lbRender();
+    });
+  }
+  renderMyLink();
+  window.lbRender = function () { if (lbData) render(); };
 </script>
 </body>
 </html>

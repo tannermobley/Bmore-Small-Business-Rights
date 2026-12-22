@@ -345,7 +345,8 @@ var LOADED = Date.now();
   // and suggestions from the captain list so names come in spelled the same way.
   var inv = document.getElementById('invited');
   if (inv) {
-    if (qp.get('invited') && !inv.value) inv.value = qp.get('invited');
+    var from = qp.get('from') || qp.get('invited');
+    if (from && !inv.value) inv.value = from;
     inv.setAttribute('list', 'recruiterList'); inv.setAttribute('autocomplete', 'off');
     var rl = document.createElement('datalist'); rl.id = 'recruiterList'; document.body.appendChild(rl);
     if (window.BSBC_ENDPOINT && window.fetch) fetch(window.BSBC_ENDPOINT + '?recruiters=1').then(function (r) { return r.json(); }).then(function (list) {
