@@ -264,7 +264,7 @@
           <li><b>Join our Discord.</b> In #neighborhood-captains, ask where to pick up flyers and post questions anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
           <li><b>Get your sign-up link.</b> Type your name in the yellow box below. Any business that signs up through it counts for you. <a href="#you">Get my link</a></li>
           <li><b>Visit 3 places you already go this week.</b> Follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
-          <li><b>Log every visit, even a no.</b> It takes 30 seconds, keeps our tracker up to date and gets you on the leaderboard.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
+          <li><b>Log the visits that don't end in a sign-up.</b> Even a no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
         </ol>
         <p class="first-note" style="margin:12px 0 0">After your first week, aim for 5 visits a month and post how it went in #neighborhood-captains on Discord.</p>
       </div>
@@ -324,7 +324,7 @@
         <span class="num" aria-hidden="true">3</span>
         <h3>Make the ask</h3>
         <div class="ask">
-          <div><span>At minimum</span>Fill out the business sign-up form and let us share their logo.</div>
+          <div><span>At minimum</span>Sign up on the form and let us share their logo.</div>
           <div><span>If they're up for more</span>Share their story, put up the window sign or tell their customers.</div>
         </div>
         <details class="objection">
@@ -345,11 +345,11 @@
       </li>
       <li class="stop">
         <span class="num" aria-hidden="true">4</span>
-        <h3>Sign them up</h3>
+        <h3>Get them signed up</h3>
         <div class="panel">
           <ul>
-            <li>Fill out <a href="/join?as=business">the business sign-up form</a> together on your phone.</li>
-            <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
+            <li>Show the owner <a href="#qr">your sign-up QR code</a> to scan, or hand them your phone with <a href="/join?as=business">the sign-up form</a>. Let them fill it out themselves.</li>
+            <li>Your name is built in either way, so it counts for you in the <a href="#race">Race to 200</a>.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
             <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
@@ -360,7 +360,7 @@
         <div class="finish">
           <div>
             <h3>Log the visit</h3>
-            <p>Every visit, even a no. It takes 30 seconds and updates our tracker for you.</p>
+            <p>Didn't sign up today? Log it, even a no. It takes 30 seconds. If they did sign up, you're done. It already counts.</p>
             <a class="btn" href="/checkin">Log a visit</a>
           </div>
           <img src="assets/qr-checkin.png" alt="QR code for the check-in form">
@@ -494,9 +494,9 @@
     <p class="lede">Grouped by when you'll need them. Stuck? Ask in #neighborhood-captains on <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Discord</a>.</p>
     <h3 class="grp">When you visit a business</h3>
     <div class="links">
-      <a href="/join?as=business"><b>Sign up a business</b><span>The form you fill out with the owner</span></a>
-      <a href="/checkin"><b>Log a visit</b><span>Every stop, even a no</span></a>
-      <a href="assets/qr-join.png" data-embed="Sign-up QR code"><b>Sign-up QR code</b><span>Let the owner scan it</span></a>
+      <a href="#qr"><b>Your sign-up QR code</b><span>The owner scans it, you get credit</span></a>
+      <a href="/join?as=business"><b>Owner sign-up form</b><span>Hand them your phone</span></a>
+      <a href="/checkin"><b>Log a visit</b><span>When they didn't sign up</span></a>
       <a href="#you"><b>Your sign-up link</b><span>Text it if they're busy</span></a>
     </div>
     <h3 class="grp">For the business after they sign on</h3>
@@ -532,8 +532,8 @@
 
 <div class="dock">
   <div class="wrap">
-    <a class="btn red" href="/join?as=business">Sign up a business<small>They said yes</small></a>
-    <a class="btn" href="/checkin">Log a visit<small>Every stop, even a no</small></a>
+    <a class="btn red" href="#qr">Sign-up QR<small>Owner scans to join</small></a>
+    <a class="btn" href="/checkin">Log a visit<small>If they didn't sign up</small></a>
   </div>
 </div>
 
@@ -618,7 +618,7 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       var h = a.getAttribute('href');
-      openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Become a captain' : 'Sign up a business'), a);
+      openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Become a captain' : 'Owner sign-up'), a);
     });
   });
 
@@ -638,6 +638,29 @@
       el.textContent = n.toLocaleString() + ' letters so far. Help us hit ' + letterGoal(n).toLocaleString() + '.';
     }).catch(function () {});
   })();
+
+  // Your sign-up QR: the owner scans it and lands on the form with your name already in it.
+  window.bsbcOpenForm = function () { openSheet('/join?as=business', 'Owner sign-up', null); };
+  window.bsbcGoLink = function () { closeSheet(); var y = document.getElementById('you'); if (y) y.scrollIntoView({ behavior: 'smooth' }); };
+  function openQR(from) {
+    var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
+    var link = me ? inviteLink(me) : 'https://bmoresmallbusinessrights.com/join';
+    var note = me ? 'Have the owner point their phone camera here. Your name is built in, so it counts for you.'
+      : 'This works, but it won\'t know it was you. <a href="#" onclick="parent.bsbcGoLink();return false">Add your name first</a> so sign-ups count for you.';
+    var out = document.getElementById('sheet-out'); out.hidden = true;
+    frame.removeAttribute('src');
+    frame.srcdoc = '<!DOCTYPE html><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#fff;color:#1C1C1C;text-align:center">' +
+      '<div id="q" style="padding:14px;background:#fff"></div>' +
+      '<p style="font-size:17px;margin:14px 22px 6px;max-width:30em">' + note + '</p>' +
+      '<p style="font-size:16px;margin:8px 22px"><a href="#" onclick="parent.bsbcOpenForm();return false" style="color:#D94F3D;font-weight:bold">Or hand them your phone with the form</a></p>' +
+      '<script src="/assets/qrcode.js"><\/script>' +
+      '<script>var s=Math.round(Math.min(window.innerWidth*0.78,window.innerHeight*0.55,420)),q=document.getElementById("q");try{var c=qrcode(0,"M");c.addData(' + JSON.stringify(link).replace(/</g, '\\u003c') + ');c.make();q.innerHTML=c.createSvgTag({cellSize:4,margin:0});var v=q.querySelector("svg");v.setAttribute("width",s);v.setAttribute("height",s);}catch(e){q.innerHTML=\'<p style="font-size:17px">The QR code didn\\\'t load. Hand them your phone instead.</p>\';}<\/script></body>';
+    stitle.textContent = 'Your sign-up QR'; opener = from;
+    sheet.classList.add('open'); document.body.classList.add('locked'); document.getElementById('sheet-close').focus();
+  }
+  document.querySelectorAll('a[href="#qr"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openQR(a); });
+  });
   // Race to 200: the live board and the visitor's own card. The script sends everyone with credit
   // (first name, last initial); the page ranks them, shares ranks on ties and finds the visitor's row.
   var lbBox = document.getElementById('lb'), youBox = document.getElementById('you'), daysEl = document.getElementById('lb-days');

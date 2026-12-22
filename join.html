@@ -383,7 +383,7 @@ var LOADED = Date.now();
   if (ctx && qp.get('embed') && (as === 'business' || as === 'volunteer')) {
     ctx.innerHTML = as === 'volunteer'
       ? '<b>Become a neighborhood captain</b><p>Captains get businesses in their own neighborhood to sign on to the coalition. No experience needed.</p><p>Fill this out and someone from our team will reach out to help you pick your first businesses.</p>'
-      : '<b>Sign up a business</b><p>Fill this out together with the owner. Their name and email go under "About you."</p><p>' + (qp.get('invited') || qp.get('from') ? 'We filled in your name under "Did a captain or volunteer invite you?" so you get credit.' : 'Put your name in "Did a captain or volunteer invite you?" so you get credit.') + '</p>';
+      : '<b>Owner sign-up</b><p>Hand your phone to the owner so they can fill this out themselves. Their name and email go under "About you."</p><p>' + (qp.get('invited') || qp.get('from') ? 'Your name is already filled in under "Did a captain or volunteer invite you?" so it counts for you.' : 'Put your name in "Did a captain or volunteer invite you?" so you get credit.') + '</p>';
     ctx.hidden = false; document.documentElement.classList.add('has-ctx');
   }
   form.addEventListener('change', show);
