@@ -1414,7 +1414,9 @@ so this one form is moved into the side drawer when the floating button is used.
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-sitgFUVn7AEjZSfjAuqkynbj4SQt5uvbbOAMK7D8rGQAhAwjyMKgqd3jvJgC3_Sh/exec';
-const GOAL = 750;
+// The letter goal moves up on its own: always the next step above where we are.
+function letterGoal(n) { var steps = [500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000]; for (var i = 0; i < steps.length; i++) if (n < steps[i]) return steps[i]; return Math.ceil((n + 1) / 1000) * 1000; }
+var GOAL = 750;
 const AN_WIDGET_ID = 'can-letter-area-protect-bmore-small-biz';
 
 var shownCount = 0, animFrame = null;
@@ -1433,6 +1435,8 @@ if (target <= 0 || target === shownCount) return;
 const el = document.getElementById('sig-count');
 document.getElementById('counter-bar').hidden = false;
 var fp = document.getElementById('form-proof'); if (fp) { fp.hidden = false; document.getElementById('form-proof-n').textContent = target.toLocaleString(); }
+GOAL = letterGoal(target);
+var pw = document.getElementById('progress-wrap'); pw.setAttribute('aria-valuemax', GOAL); pw.setAttribute('aria-label', 'Letters sent toward the goal of ' + GOAL);
 var left = Math.max(GOAL - target, 0);
 document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0; document.querySelectorAll('.goal-n').forEach(function(x) { x.textContent = GOAL.toLocaleString(); });
 document.getElementById('progress-wrap').setAttribute('aria-valuenow', target);

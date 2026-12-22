@@ -30,15 +30,15 @@
   .home { display:flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-family:var(--cond); font-weight:800; font-size:18px; text-transform:uppercase; min-height:40px; }
   .home img { width:32px; height:auto; }
   .home:hover span { text-decoration:underline; }
-  .bar .print { display:flex; align-items:center; gap:7px; min-height:38px; padding:4px 11px; background:var(--yellow); color:var(--ink); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); text-decoration:none; font-family:var(--cond); font-weight:800; font-size:17px; text-transform:uppercase; }
+  .bar .print { font:inherit; cursor:pointer; display:flex; align-items:center; gap:7px; min-height:38px; padding:4px 11px; background:var(--yellow); color:var(--ink); border:3px solid var(--ink); box-shadow:3px 3px 0 var(--ink); text-decoration:none; font-family:var(--cond); font-weight:800; font-size:17px; text-transform:uppercase; }
   .bar .print:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
   .tabs { position:sticky; top:var(--bar); z-index:49; background:var(--ink); height:var(--tabs); }
-  .tabs .wrap { display:grid; grid-template-columns:repeat(4,1fr); height:100%; padding:0; }
+  .tabs .wrap { display:grid; grid-template-columns:repeat(5,1fr); height:100%; padding:0; }
   .tabs a { display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-family:var(--cond); font-weight:800; font-size:18px; border-bottom:4px solid transparent; }
   .tabs a[aria-current="true"] { color:var(--yellow); border-bottom-color:var(--yellow); }
 
-  .hero { padding:26px 0 8px; }
-  .hero h1 { font-family:var(--cond); font-weight:900; text-transform:uppercase; font-size:clamp(46px,14vw,76px); line-height:.9; margin:0; text-shadow:4px 4px 0 var(--yellow); }
+  .hero { padding:22px 0 4px; }
+  .hero h1 { font-family:var(--cond); font-weight:900; text-transform:uppercase; font-size:clamp(40px,11.2vw,64px); line-height:.95; margin:0; text-shadow:4px 4px 0 var(--yellow); }
   .hero p { margin:14px 0 0; max-width:34em; }
   .first { margin-top:18px; background:var(--white); border:3px solid var(--ink); }
   .first summary { padding:13px 44px 13px 14px; font-weight:600; }
@@ -100,50 +100,58 @@
   .todo { margin:0 0 14px; padding-left:24px; }
   .todo li { margin-bottom:12px; }
   .owner-more { font-size:15px; margin:0 0 8px; }
-  .lb { margin:0 0 16px; }
-  .lb-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-weight:600; margin:0 0 6px; }
-  .lb-top span { font-weight:400; color:var(--mute); font-size:15px; }
-  .lb-bar { position:relative; height:20px; border:3px solid var(--ink); background:var(--white); }
-  .lb-bar i { display:block; height:100%; background:var(--yellow); }
+
+  .race { padding-top:22px; }
+  .race-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+  .days { flex:none; background:var(--red); color:#fff; border:3px solid var(--ink); padding:3px 9px; font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; line-height:1.15; margin-bottom:6px; transform:rotate(2deg); }
+  .board { background:var(--white); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:16px 14px 14px; min-height:330px; }
+  .tally { display:flex; align-items:baseline; gap:10px; margin:0 0 10px; }
+  .tally b { font-family:var(--cond); font-weight:900; font-size:64px; line-height:.85; text-shadow:3px 3px 0 var(--yellow); }
+  .tally span { font-size:16px; line-height:1.25; }
+  .lb-bar { position:relative; height:22px; border:3px solid var(--ink); background:var(--sky2); }
+  .lb-bar i { display:block; height:100%; background:var(--yellow); border-right:3px solid var(--ink); }
+  .lb-bar i[style="width:0%"] { border:0; }
   .lb-tick { position:absolute; top:-3px; bottom:-3px; width:3px; background:var(--ink); }
-  .lb-ticks { position:relative; height:20px; font-size:13px; font-weight:600; margin:2px 0 4px; }
+  .lb-ticks { position:relative; height:20px; font-size:13px; font-weight:600; margin:3px 0 2px; }
   .lb-ticks b { position:absolute; transform:translateX(-50%); font-weight:600; }
   .lb-ticks b.hit { color:var(--red); }
   .lb-ticks b:last-child { transform:translateX(-100%); }
   .lb-next { font-size:15px; margin:0 0 16px; }
   .lb-tabs { display:grid; grid-template-columns:1fr 1fr; border:3px solid var(--ink); margin:0 0 10px; }
   .lb-tabs button { font:inherit; font-family:var(--cond); font-weight:800; font-size:19px; text-transform:uppercase; border:0; background:var(--white); color:var(--ink); min-height:44px; cursor:pointer; }
+  .lb-tabs button + button { border-left:3px solid var(--ink); }
   .lb-tabs button[aria-pressed="true"] { background:var(--ink); color:var(--yellow); }
-  .lb-prize { font-size:14px; font-weight:600; margin:0 0 8px; }
-  .lb-prize::before { content:""; display:inline-block; width:10px; height:10px; background:var(--yellow); border:2px solid var(--ink); margin-right:6px; vertical-align:-1px; }
-  .lb ol { list-style:none; margin:0; padding:0; }
-  .lb li { display:flex; align-items:center; border:3px solid var(--ink); margin:0 0 6px !important; background:var(--white); }
-  .lb li.r1 { background:var(--yellow); } .lb li.r2 { background:var(--sky); } .lb li.r3 { background:#F6C2A6; }
-  .lb li.me { outline:4px solid var(--red); outline-offset:-1px; }
-  .lb li.gap { border:0; background:none; justify-content:center; color:var(--mute); margin:0 0 6px !important; }
-  .lb .rk { flex:0 0 40px; align-self:stretch; display:flex; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-family:var(--cond); font-weight:900; font-size:20px; }
-  .lb .nm { flex:1; min-width:0; padding:8px 10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .lb .pts { padding:6px 10px; white-space:nowrap; text-align:right; line-height:1.25; }
-  .lb .wk { display:block; color:var(--red); font-weight:600; font-size:13px; }
-  .lb-me { background:var(--sky2); border:3px solid var(--ink); padding:12px; margin:10px 0 0; }
-  .lb-me p { margin:0 0 8px; } .lb-me p:last-child { margin:0; }
-  .lb-me form { display:flex; gap:8px; }
-  .lb-me input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
-  .lb-me button, .lb-link { font:inherit; font-family:var(--cond); font-weight:800; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--yellow); padding:6px 12px; cursor:pointer; }
-  .lb-me .lb-link { background:none; border:0; padding:0; font-size:15px; text-decoration:underline; color:var(--ink); font-family:inherit; font-weight:500; text-transform:none; }
-  .lb-msg { color:var(--mute); font-size:15px; }
-  .mylink { background:var(--yellow); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:14px; margin:0 0 18px; }
-  .mylink h3 { font-family:var(--cond); font-weight:900; font-size:24px; text-transform:uppercase; margin:0 0 4px; }
-  .mylink p { margin:0 0 10px; font-size:15px; }
-  .mylink code { display:block; background:var(--white); border:2px solid var(--ink); padding:8px; font-size:14px; word-break:break-all; margin:0 0 10px; font-family:inherit; }
-  .mylink .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .mylink .row a, .mylink .row button { display:flex; align-items:center; justify-content:center; min-height:46px; font:inherit; font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; text-decoration:none; border:3px solid var(--ink); background:var(--white); color:var(--ink); cursor:pointer; }
-  .mylink .row .go { background:var(--red); color:#fff; }
-  .mylink form { display:flex; gap:8px; }
-  .ml-dupe p { background:var(--white); border:2px solid var(--ink); padding:10px; }
-  .mylink input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
-  .mylink form button { font:inherit; font-family:var(--cond); font-weight:900; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--ink); color:var(--yellow); padding:6px 12px; cursor:pointer; }
-  .mylink .lb-link { background:none; border:0; padding:0; font:inherit; font-size:14px; text-transform:none; text-decoration:underline; color:var(--ink); cursor:pointer; }
+  .lb ol, .board ol { list-style:none; margin:0; padding:0; }
+  .board li { display:flex; align-items:center; border:3px solid var(--ink); margin:0 0 6px !important; background:var(--white); min-height:46px; }
+  .board li.r1 { background:var(--yellow); } .board li.r2 { background:var(--sky); } .board li.r3 { background:#F6C2A6; }
+  .board li.me { outline:4px solid var(--red); outline-offset:-1px; }
+  .board li.gap { border:0; background:none; justify-content:center; color:var(--mute); min-height:0; line-height:1; }
+  .board .rk { flex:0 0 42px; align-self:stretch; display:flex; align-items:center; justify-content:center; background:var(--ink); color:#fff; font-family:var(--cond); font-weight:900; font-size:21px; }
+  .board .nm { flex:1; min-width:0; padding:8px 10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .board .pts { padding:6px 10px; white-space:nowrap; text-align:right; line-height:1.2; }
+  .board .pts b { font-family:var(--cond); font-weight:900; font-size:24px; }
+  .board .wk { display:block; color:var(--red); font-weight:600; font-size:13px; }
+  .lb-more { width:100%; min-height:44px; margin-top:4px; font:inherit; font-weight:600; font-size:15px; background:none; border:3px dashed var(--ink); color:var(--ink); cursor:pointer; }
+  .lb-msg { color:var(--mute); font-size:15px; margin:10px 0 0; }
+  .sk { height:46px; background:var(--sky2); margin:0 0 6px; }
+  .sk-big { height:56px; width:60%; margin-bottom:12px; } .sk-bar { height:22px; margin-bottom:24px; }
+  .you { background:var(--yellow); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:14px; margin:18px 0 0; }
+  .you h3 { font-family:var(--cond); font-weight:900; font-size:26px; line-height:1; text-transform:uppercase; margin:0 0 6px; }
+  .you p { margin:0 0 10px; font-size:15px; }
+  .you .stand { font-size:17px; font-weight:500; background:var(--white); border:3px solid var(--ink); padding:9px 11px; margin:0 0 12px; }
+  .you code { display:block; background:var(--white); border:2px solid var(--ink); padding:8px; font-size:14px; word-break:break-all; margin:0 0 10px; font-family:inherit; }
+  .you .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .you .row a, .you .row button { display:flex; align-items:center; justify-content:center; min-height:48px; font:inherit; font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; text-decoration:none; border:3px solid var(--ink); background:var(--white); color:var(--ink); cursor:pointer; }
+  .you .row .go { background:var(--red); color:#fff; }
+  .you form { display:flex; gap:8px; }
+  .you input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
+  .you form button { font:inherit; font-family:var(--cond); font-weight:900; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--ink); color:var(--yellow); padding:6px 12px; cursor:pointer; white-space:nowrap; }
+  .you .ml-dupe p { background:var(--white); border:2px solid var(--ink); padding:10px; }
+  .you .lb-link { background:none; border:0; padding:0; font:inherit; font-size:14px; text-decoration:underline; color:var(--ink); cursor:pointer; }
+  .prizes { margin-top:14px; background:var(--white); border:3px solid var(--ink); }
+  .prizes summary { padding:12px 44px 12px 14px; font-weight:600; font-size:15px; }
+  .prizes .body { padding:0 14px 14px; font-size:15px; }
+  .prizes ul { list-style:square; }
   .acc h4 { font-family:var(--cond); font-weight:800; font-size:20px; line-height:1.15; margin:16px 0 4px; }
   .acc h4:first-child { margin-top:0; }
   .quote { background:var(--sky2); padding:12px; border-left:6px solid var(--yellow); }
@@ -162,6 +170,41 @@
   .dock .wrap { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .dock .btn { min-height:50px; font-size:20px; white-space:nowrap; padding:8px 6px; }
 
+
+
+  .side { display:none; }
+  @media (min-width:1120px) {
+    .side { display:block; position:fixed; z-index:1; width:210px; text-align:center; pointer-events:none; }
+    .side img { display:block; margin:0 auto 6px; width:184px; height:auto; }
+    .side span { display:inline-block; background:var(--ink); color:var(--yellow); font-family:var(--cond); font-weight:900; font-size:19px; line-height:1.1; text-transform:uppercase; padding:6px 10px; box-shadow:4px 4px 0 var(--red); }
+    .side-l { left:calc((100vw - 680px) / 4 - 105px); bottom:110px; transform:rotate(-4deg); }
+    .side-r { right:calc((100vw - 680px) / 4 - 105px); top:150px; transform:rotate(3deg); }
+    .side-r img { width:196px; }
+  }
+  @media (min-width:1120px) and (max-height:620px) { .side-l { display:none; } }
+  .print-only { display:none; }
+  @media print {
+    @page { margin:14mm 12mm; }
+    body { background:#fff; padding:0; font-size:11.5pt; line-height:1.45; }
+    .bar, .tabs, .dock, .stripe, .sheet, .side, .race, #links, .copy, .first, footer, summary::after { display:none !important; }
+    .print-only { display:block; font-size:10pt; border:2px solid var(--ink); padding:6px 10px; margin:0 0 10px; }
+    .wrap { max-width:none; padding:0; }
+    .hero { padding:0 0 4px; } .hero h1 { font-size:40pt; text-shadow:3px 3px 0 var(--yellow); }
+    section { padding:16px 0 0; }
+    .h2 { font-size:26pt; }
+    .board, .you, .finish, .panel, .acc, .rules, .ask div { box-shadow:none !important; }
+    .ask div, .rules li, .script, .finish, .owner, .acc .body > p, .objection dd { break-inside:avoid; }
+    .h2, .grp, .stop h3, .acc summary, .acc h4, .objection dt { break-after:avoid; }
+    .route::before { display:none; }
+    .stop { margin-bottom:14px; }
+    .acc summary { padding:10px 12px 4px; }
+    .acc .body { padding:2px 12px 12px; }
+    .finish { background:#fff; color:var(--ink); }
+    .finish h3 { color:var(--ink); }
+    .finish .btn { display:none; }
+    a { color:var(--ink); text-decoration:none; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
   @media (max-width:360px) { .links { grid-template-columns:1fr; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:16px; } }
   .sheet { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; background:rgba(28,28,28,.55); }
   .sheet.open { display:flex; }
@@ -169,6 +212,8 @@
   .sheet-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border-bottom:3px solid var(--ink); background:var(--yellow); }
   .sheet-head b { font-family:var(--cond); font-weight:900; font-size:22px; text-transform:uppercase; }
   .sheet-close { font:inherit; font-family:var(--cond); font-weight:800; font-size:18px; text-transform:uppercase; background:var(--ink); color:#fff; border:none; min-height:42px; padding:6px 14px; cursor:pointer; }
+  .sheet-head b { flex:1; line-height:1.05; }
+  .sheet-out { font-size:14px; font-weight:500; color:var(--ink); white-space:nowrap; }
   .sheet iframe { flex:1; width:100%; border:0; background:var(--white); }
   body.locked { overflow:hidden; }
 </style>
@@ -178,34 +223,62 @@
 <header class="bar">
   <div class="wrap">
     <a class="home" href="/"><img src="assets/BSBC-favicon.png?v=2" alt=""><span>&larr; Main site</span></a>
-    <a class="print" href="https://canva.link/bsbc-neighborhood-captain-toolkit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v7h-4v4H6v-4H2v-7a2 2 0 0 1 2-2zm4 7v4h8v-4zm10-4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>Print version</span></a>
+    <button class="print" type="button" id="print-btn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v7h-4v4H6v-4H2v-7a2 2 0 0 1 2-2zm4 7v4h8v-4zm10-4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>Print</span></button>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#visit">The visit</a>
+    <a href="#race">Race</a>
+    <a href="#visit">Visit</a>
     <a href="#rules">Rules</a>
-    <a href="#lookup">Look it up</a>
+    <a href="#lookup">Look up</a>
     <a href="#links">Links</a>
   </div>
 </nav>
 
 <main class="wrap">
+  <p class="print-only">Captain toolkit, Baltimore Small Business Coalition. Open it online for the leaderboard, your sign-up link and the forms: <b>bmoresmallbusinessrights.com/toolkit</b></p>
   <div class="hero">
-    <h1>Captain<br>toolkit</h1>
-    <p>We're 125+ local businesses and neighbors pushing City Council to pass a Small Business Bill of Rights. Captains bring that fight to their own block.</p>
+    <h1>Captain toolkit</h1>
+    <p>Everything you need to bring businesses on your block into the coalition.</p>
     <details class="first">
       <summary>New captain? Do these first</summary>
       <div class="body">
         <ol>
           <li>Fill out the <a href="/join?as=volunteer">captain sign-up form</a> and tell us your neighborhood.</li>
-          <li>Join <a href="https://discord.gg/A3T4F4cBfK">our Discord</a> and ask where to grab a stack of flyers.</li>
+          <li>Join <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">our Discord</a> and ask where to grab a stack of flyers.</li>
           <li>Visit 3 places you already go this week, then post how it went in Discord. After that, aim for 5 a month.</li>
         </ol>
       </div>
     </details>
   </div>
+
+  <section id="race" class="race">
+    <div class="race-head">
+      <h2 class="h2">Race to 200</h2>
+      <span class="days" id="lb-days" hidden></span>
+    </div>
+    <p class="lede">The 3 people who bring in the most businesses by Feb 28 win prizes.</p>
+    <div class="board" id="lb" aria-live="polite">
+      <div class="sk sk-big"></div><div class="sk sk-bar"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+      <p class="lb-msg">Loading the leaderboard…</p>
+    </div>
+    <div class="you" id="you"></div>
+    <details class="prizes">
+      <summary>How points work and what the top 3 win</summary>
+      <div class="body">
+        <p>Each business that signs up with your name on the form counts as one point. It doesn't have to be in your neighborhood. Your barber, your favorite bakery across town, a friend's shop: if they fill out the join form with your name, it counts.</p>
+        <p>The 3 people with the most points on Feb 28 each get:</p>
+        <ul>
+          <li>A spotlight post on our Instagram</li>
+          <li>A shout-out in our email to members and supporters</li>
+          <li>A free limited-print t-shirt you can't buy anywhere</li>
+          <li>A gift card to a local business of your choice</li>
+        </ul>
+      </div>
+    </details>
+  </section>
 
   <section id="visit">
     <h2 class="h2">The visit</h2>
@@ -217,7 +290,7 @@
         <div class="panel">
           <ul>
             <li><b>Go in person when you can.</b> Owners say yes to a face much more than a text.</li>
-            <li>Can't get there? Text or DM them <a href="#mylink">your sign-up link</a>, and ask if you can stop by to chat.</li>
+            <li>Can't get there? Text or DM them <a href="#you">your sign-up link</a>, and ask if you can stop by to chat.</li>
             <li>Places you already go, since owners trust their regulars.</li>
             <li>Owners who've had landlord or permit trouble.</li>
             <li>Skip chains, franchises and big out-of-town landlord groups.</li>
@@ -227,7 +300,7 @@
       <li class="stop">
         <span class="num" aria-hidden="true">2</span>
         <h3>Say hi</h3>
-        <div class="script" id="script">Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent overnight or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 125+ local businesses and neighbors pushing City Council to fix both. Can I pull up the form?</div>
+        <div class="script" id="script">Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent overnight or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 125+ local businesses and neighbors pushing City Council to fix both. Can I show you the sign-up? It takes two minutes.</div>
         <button class="copy" type="button" data-copy="script">Copy the script</button>
       </li>
       <li class="stop">
@@ -261,7 +334,7 @@
             <li>Fill out <a href="/join?as=business">the sign-up form</a> together on your phone.</li>
             <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
-            <li>Not ready today? <a href="#mylink">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
+            <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
         </div>
       </li>
@@ -281,7 +354,7 @@
 
   <section id="rules">
     <h2 class="h2">Ground rules</h2>
-    <p class="lede">The short list that keeps us all on the same page.</p>
+    <p class="lede">Read these once before your first visit.</p>
     <ul class="rules">
       <li><b>We can't take on individual cases.</b> Point owners to the <a href="/resources">Resources page</a> for grants, loans, coaching and lease help.</li>
       <li><b>Stick to our demands.</b> If someone wants something added, say you'll bring it back to the group. <a href="#asks">See the demands</a></li>
@@ -312,9 +385,9 @@
         <summary><b>Talking points</b><span>Open with a place people love, then the problem and the ask</span></summary>
         <div class="body">
           <h4>Our neighborhood spots are at risk because of predatory landlords.</h4>
-          <p>The places that put the charm in Charm City have zero meaningful tenant protections. A landlord can refuse a renewal, spike the rent overnight, stick a tenant with repairs or change the locks with their stuff inside.</p>
+          <p>The places that put the charm in Charm City have zero meaningful tenant protections. A landlord can refuse a renewal, spike the rent overnight, stick a tenant with repairs or change the locks with their stuff inside. And when they try to open or grow, slow permits and red tape at City Hall make it worse.</p>
           <h4>Baltimore already knows it has a vacancy problem.</h4>
-          <p>Count the empty storefronts on any commercial street. Many don't even have a lease sign. We don't have an investment problem; we have a vacancy problem.</p>
+          <p>Count the empty storefronts on any commercial street. Many don't even have a lease sign.</p>
           <h4>Local businesses build generational wealth.</h4>
           <p>For Black, Brown, women and immigrant Baltimoreans, opening a business is one of the main ways to build wealth at home. Every $100 spent locally keeps $48 in our neighborhoods.</p>
           <h4>Empty storefronts drag the whole block down.</h4>
@@ -349,10 +422,10 @@
         <summary><b>Next steps for the business</b><span>Hand them your phone once they sign on</span></summary>
         <div class="body">
           <div class="owner">
-            <p class="owner-hi">Welcome to the coalition! Here's what helps most. Each one takes a few minutes.</p>
+            <p class="owner-hi">Welcome to the coalition! These three things help the most, and each one takes a few minutes.</p>
             <ol class="todo">
-              <li><b>Send a letter to City Council.</b> It goes to Council President Cohen and your councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz">Send the letter</a></li>
-              <li><b>Put up our window sign</b> by the register or in your window, so customers can send a letter too. <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view">Get the sign</a></li>
+              <li><b>Send a letter to City Council.</b> It goes to Council President Cohen and your councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send the letter</a></li>
+              <li><b>Put up our window sign</b> by the register or in your window, so customers can send a letter too. <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view" target="_blank" rel="noopener">Get the sign</a></li>
               <li><b>Post about it.</b> Tell your followers why you joined and tag @bmoresmallbizrights. Once your logo is on our website, we'll email you a graphic to post.</li>
             </ol>
             <p class="owner-more"><b>Need help with your business?</b> Free grants, loans, coaching and lease help are on our <a href="/resources">Resources page</a>.</p>
@@ -360,29 +433,14 @@
           </div>
         </div>
       </details>
-      <details id="race">
-        <summary><b>The Race to 200</b><span>Prizes for bringing in the most businesses by Feb 28</span></summary>
-        <div class="body">
-          <div class="lb" id="lb" aria-live="polite">
-            <p class="lb-msg">Loading the leaderboard…</p>
-          </div>
-          <p>Each business that signs up with your name on the form counts as one point. It doesn't have to be in your neighborhood. Your barber, your favorite bakery across town, a friend's shop: if they fill out the join form with your name, it counts.</p><p>The 3 people with the most points on Feb 28 each get:</p>
-          <ul>
-            <li>A spotlight post on our Instagram</li>
-            <li>A shout-out in our email to members and supporters</li>
-            <li>A free limited-print t-shirt you can't buy anywhere</li>
-            <li>A gift card to a local business of your choice</li>
-          </ul>
-        </div>
-      </details>
     </div>
     <h3 class="grp">Go bigger</h3>
     <div class="acc">
       <details>
-        <summary><b>Spread the word</b><span>Help us hit 500 letters to Council by January 31</span></summary>
+        <summary><b>Spread the word</b><span id="letter-goal">Get more letters to City Council</span></summary>
         <div class="body">
           <p>Most people will send a letter if someone they know asks. Text five friends, drop it in a group chat or listserv, or snap a photo at your favorite shop and tag them and @bmoresmallbizrights.</p>
-          <div class="quote" id="text">Hey! Can you take one minute to tell City Council to protect Baltimore small businesses? Our favorite spots need this. bmoresmallbusinessrights.com</div>
+          <div class="quote" id="text">Hey! Could you send a quick letter to City Council? Our favorite Baltimore shops are getting squeezed by surprise rent hikes and slow city permits. It takes about a minute: bmoresmallbusinessrights.com</div>
           <button class="copy" type="button" data-copy="text">Copy the text</button>
         </div>
       </details>
@@ -394,7 +452,7 @@
           <h4>Make two asks</h4>
           <p>Sign on to the coalition (the <a href="/join?as=business">sign-up form</a> works for associations too) and send a letter of support to their councilmember and Council President Cohen.</p>
           <h4>Close it out</h4>
-          <p>Send them the <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy">fill-in letter</a>, ask them to cc us so we can count it, and post the win in Discord.</p>
+          <p>Send them the <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener">fill-in letter</a>, ask them to cc us so we can count it, and post the win in Discord.</p>
         </div>
       </details>
       <details>
@@ -403,7 +461,7 @@
           <h4>Tell us first</h4>
           <p>Post in Discord or email us before your meeting. We'll help the owners prep and fill you in on where your rep stands.</p>
           <h4>Before</h4>
-          <p>Find your rep at <a href="https://www.baltimorecity.gov/city-council">baltimorecity.gov/city-council</a>, ask their scheduler for 15 to 20 minutes as a constituent, and bring 2 or 3 owners from the district.</p>
+          <p><a href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep">Type in your address</a> to find your rep. Ask their scheduler for 15 to 20 minutes as a constituent, and bring 2 or 3 owners from the district.</p>
           <h4>In the room</h4>
           <p>Say where you live or work and tell one real story about one business. Then ask "Will you support the Small Business Bill of Rights?" and let them answer. Can't answer a question? Say you'll follow up.</p>
           <h4>After</h4>
@@ -417,30 +475,31 @@
   <section id="links">
     <h2 class="h2">Every link</h2>
     <p class="lede">Stuck? Ask in Discord.</p>
-    <div class="mylink" id="mylink"></div>
     <div class="links">
       <a href="/checkin"><b>Log a business visit</b><span>Check-in form</span></a>
       <a href="/join?as=business"><b>Business sign-up</b><span>Sign-up form</span></a>
-      <a href="https://discord.gg/A3T4F4cBfK"><b>Our Discord</b><span>Join the server</span></a>
-      <a href="https://actionnetwork.org/letters/protect-bmore-small-biz"><b>Council letter</b><span>Send the letter</span></a>
-      <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view"><b>Window sign</b><span>Download and print</span></a>
+      <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Join the server</span></a>
+      <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener"><b>Council letter</b><span>Send the letter</span></a>
+      <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view" target="_blank" rel="noopener"><b>Window sign</b><span>Download and print</span></a>
       <a href="/resources"><b>Business resources</b><span>Grants, loans, lease help</span></a>
-      <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy"><b>Association letter</b><span>Make a copy</span></a>
-      <a href="assets/qr-join.png"><b>Sign-up QR code</b><span>Show it on your phone</span></a>
-      <a href="#race"><b>Race to 200</b><span>See the leaderboard</span></a>
-      <a href="https://www.baltimorecity.gov/city-council"><b>Find your council rep</b><span>Look up your district</span></a>
+      <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener"><b>Association letter</b><span>Make a copy</span></a>
+      <a href="assets/qr-join.png" target="_blank" rel="noopener"><b>Sign-up QR code</b><span>Show it on your phone</span></a>
+      <a href="#you"><b>Your sign-up link</b><span>Text it to a business</span></a>
+      <a href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep"><b>Find your council rep</b><span>Type in an address</span></a>
       <a href="/"><b>Our full plan</b><span>What we're asking for</span></a>
-      <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now"><b>Chip in</b><span>Donate on GoFundMe</span></a>
-      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit"><b>Printable toolkit</b><span>Print a copy to bring</span></a>
-      <a href="https://instagram.com/bmoresmallbizrights"><b>Our Instagram</b><span>@bmoresmallbizrights</span></a>
+      <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><b>Chip in</b><span>Donate on GoFundMe</span></a>
+      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Designed toolkit</b><span>The Canva version, opens in a new tab</span></a>
+      <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><b>Our Instagram</b><span>@bmoresmallbizrights</span></a>
     </div>
   </section>
 
   <footer>
     Questions? <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a><br>
-    <a href="https://canva.link/bsbc-neighborhood-captain-toolkit">Printable toolkit</a> or <a href="https://instagram.com/bmoresmallbizrights">@bmoresmallbizrights</a>
+    <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener">Canva version</a> or <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener">@bmoresmallbizrights</a>
   </footer>
 </main>
+<aside class="side side-l" aria-hidden="true"><img src="assets/side-flamingos.png" alt="" width="184" height="131"><span>Save the shops<br>on your block</span></aside>
+<aside class="side side-r" aria-hidden="true"><img src="assets/side-crab.png" alt="" width="196" height="112"><span>Don't be crabby.<br>Just ask.</span></aside>
 <div class="stripe" aria-hidden="true"></div>
 
 <div class="dock">
@@ -452,7 +511,7 @@
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
   <div class="sheet-box">
-    <div class="sheet-head"><b id="sheet-title">Log a visit</b><button class="sheet-close" type="button" id="sheet-close">Back to toolkit</button></div>
+    <div class="sheet-head"><b id="sheet-title">Log a visit</b><a class="sheet-out" id="sheet-out" href="#" target="_blank" rel="noopener" hidden>Open in new tab</a><button class="sheet-close" type="button" id="sheet-close">Back to toolkit</button></div>
     <iframe id="sheet-frame" title="Form" src="about:blank"></iframe>
   </div>
 </div>
@@ -489,6 +548,14 @@
   // Open the check-in and sign-up forms on top of the toolkit instead of leaving the page
   var sheet = document.getElementById('sheet'), frame = document.getElementById('sheet-frame'), stitle = document.getElementById('sheet-title'), opener = null;
   function openSheet(href, label, from) {
+    var out = document.getElementById('sheet-out');
+    if (/^https?:/.test(href)) {
+      // A page from another site (like the city's district lookup): show it here, with a way out if it won't load.
+      frame.src = href; stitle.textContent = label; opener = from; out.href = href; out.hidden = false;
+      sheet.classList.add('open'); document.body.classList.add('locked'); document.getElementById('sheet-close').focus();
+      return;
+    }
+    out.hidden = true;
     var u = new URL(href, location.href); u.searchParams.set('embed', '1');
     // Signing up a business from the toolkit: put the captain's name in "who invited you"
     var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
@@ -504,6 +571,12 @@
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+  document.querySelectorAll('a[data-embed]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); openSheet(a.href, a.getAttribute('data-embed'), a);
+    });
+  });
   document.querySelectorAll('a[href^="/checkin"], a[href^="/join"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -512,15 +585,34 @@
       openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Captain sign-up' : 'Sign-up form'), a);
     });
   });
-  // Live Race to 200 leaderboard. The script sends everyone with credit (first name, last initial);
-  // the page sorts by this week or all time, shares ranks on ties, and finds the visitor's own row.
-  var lbBox = document.getElementById('lb'), lbData = null, lbView = 'week', lbBusy = false;
-  var MILESTONES = [150, 175, 200];
+
+  // Print: open every section so the paper copy has everything, then put them back.
+  var reopened = [];
+  function openAll() { reopened = []; document.querySelectorAll('main details:not([open])').forEach(function (d) { d.open = true; reopened.push(d); }); }
+  function restore() { reopened.forEach(function (d) { d.open = false; }); reopened = []; }
+  window.addEventListener('beforeprint', openAll);
+  window.addEventListener('afterprint', restore);
+  document.getElementById('print-btn').addEventListener('click', function () { openAll(); setTimeout(function () { window.print(); }, 50); });
+
+  // Letter goal under "Spread the word": the live count and the next goal, same as the homepage bar.
+  (function () {
+    var el = document.getElementById('letter-goal'); if (!el) return;
+    function letterGoal(n) { var steps = [500, 750, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000]; for (var i = 0; i < steps.length; i++) if (n < steps[i]) return steps[i]; return Math.ceil((n + 1) / 1000) * 1000; }
+    fetch('https://script.google.com/macros/s/AKfycby-sitgFUVn7AEjZSfjAuqkynbj4SQt5uvbbOAMK7D8rGQAhAwjyMKgqd3jvJgC3_Sh/exec').then(function (r) { return r.json(); }).then(function (d) {
+      var n = Math.max(0, Number(d && d.count) || 0); if (!n) return;
+      el.textContent = n.toLocaleString() + ' letters so far. Help us hit ' + letterGoal(n).toLocaleString() + '.';
+    }).catch(function () {});
+  })();
+  // Race to 200: the live board and the visitor's own card. The script sends everyone with credit
+  // (first name, last initial); the page ranks them, shares ranks on ties and finds the visitor's row.
+  var lbBox = document.getElementById('lb'), youBox = document.getElementById('you'), daysEl = document.getElementById('lb-days');
+  var lbData = null, lbView = 'all', lbAll = false, MILESTONES = [150, 175, 200], TOP = 5;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function short(n) { var p = String(n).trim().split(/\s+/); return p[0] ? p[0].charAt(0).toUpperCase() + p[0].slice(1).toLowerCase() + (p[1] ? ' ' + p[1].charAt(0).toUpperCase() + '.' : '') : ''; }
   function key(n) { return short(n).toLowerCase().replace(/[^a-z ]/g, ''); }
   function nth(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function plural(n) { return n === 1 ? 'business' : 'businesses'; }
   function ranked(view) {
     var f = view === 'week' ? 'week' : 'total';
     var rows = lbData.board.filter(function (b) { return b[f] > 0; }).map(function (b) { return { name: b.name, total: b.total, week: b.week, score: b[f] }; });
@@ -528,84 +620,83 @@
     rows.forEach(function (r, i) { r.rank = i && r.score === rows[i - 1].score ? rows[i - 1].rank : i + 1; });
     return rows;
   }
+  function findMe(rows) {
+    var meName = store('bsbcCaptain'), meKey = meName ? key(meName) : '', mine = null;
+    rows.forEach(function (r) { if (meKey && key(r.name) === meKey) mine = r; });
+    return mine;
+  }
   function row(r, me) {
     return '<li class="' + (r.rank <= 3 ? 'r' + r.rank : '') + (me ? ' me' : '') + '"><span class="rk">' + r.rank + '</span><span class="nm">' + esc(r.name) + (me ? ' (you)' : '') + '</span>' +
-      '<span class="pts">' + r.score + (r.score === 1 ? ' business' : ' businesses') +
+      '<span class="pts"><b>' + r.score + '</b> ' + plural(r.score) +
       (lbView === 'all' && r.week ? '<span class="wk">+' + r.week + ' this week</span>' : '') + '</span></li>';
   }
   function render() {
-    var d = lbData, pct = Math.min(100, d.count / d.goal * 100);
+    var d = lbData, pct = Math.min(100, Math.round(d.count / d.goal * 1000) / 10);
     var next = MILESTONES.filter(function (m) { return d.count < m; })[0];
-    var html = '<div class="lb-top">' + d.count + ' of ' + d.goal + ' businesses<span>' + d.daysLeft + ' days left</span></div>' +
-      '<div class="lb-bar"><i style="width:' + pct + '%"></i>' + MILESTONES.slice(0, -1).map(function (m) { return '<span class="lb-tick" style="left:' + (m / d.goal * 100) + '%"></span>'; }).join('') + '</div>' +
-      '<div class="lb-ticks">' + MILESTONES.map(function (m) { return '<b class="' + (d.count >= m ? 'hit' : '') + '" style="left:' + (m / d.goal * 100) + '%">' + m + '</b>'; }).join('') + '</div>' +
+    if (d.daysLeft > 0) { daysEl.textContent = d.daysLeft + (d.daysLeft === 1 ? ' day left' : ' days left'); daysEl.hidden = false; }
+    var html = '<div class="tally"><b>' + d.count + '</b><span>of ' + d.goal + ' businesses<br>signed on</span></div>' +
+      '<div class="lb-bar" role="img" aria-label="' + d.count + ' of ' + d.goal + '"><i style="width:' + pct + '%"></i>' + MILESTONES.slice(0, -1).map(function (m) { return '<span class="lb-tick" style="left:' + (m / d.goal * 100) + '%"></span>'; }).join('') + '</div>' +
+      '<div class="lb-ticks" aria-hidden="true">' + MILESTONES.map(function (m) { return '<b class="' + (d.count >= m ? 'hit' : '') + '" style="left:' + (m / d.goal * 100) + '%">' + m + '</b>'; }).join('') + '</div>' +
       '<p class="lb-next">' + (next ? '<b>' + (next - d.count) + ' more</b> to reach ' + next + '.' : 'We hit 200! Thank you.') + '</p>' +
-      '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button></div>';
-    var rows = ranked(lbView), meName = store('bsbcCaptain'), meKey = meName ? key(meName) : '', mine = null;
-    rows.forEach(function (r) { if (meKey && key(r.name) === meKey) mine = r; });
-    if (lbView === 'all') html += '<p class="lb-prize">Top 3 on Feb 28 win prizes</p>';
+      '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button></div>';
+    var rows = ranked(lbView), mine = findMe(rows);
     if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'Nobody has brought in a business yet this week. Be first!' : 'Nobody on the board yet. Be first!') + '</p>';
     else {
-      var top = rows.slice(0, 10);
+      var top = lbAll ? rows : rows.slice(0, TOP);
       html += '<ol>' + top.map(function (r) { return row(r, r === mine); }).join('') +
-        (mine && top.indexOf(mine) < 0 ? '<li class="gap">…</li>' + row(mine, true) : '') + '</ol>';
+        (mine && top.indexOf(mine) < 0 ? '<li class="gap" aria-hidden="true">…</li>' + row(mine, true) : '') + '</ol>';
+      if (rows.length > TOP) html += '<button type="button" class="lb-more" id="lb-more" aria-expanded="' + lbAll + '">' + (lbAll ? 'Show top ' + TOP + ' only' : 'Show all ' + rows.length) + '</button>';
     }
-    html += '<div class="lb-me">';
-    if (!meName) {
-      html += '<p><b>Find yourself on the board.</b> Type your full name once. We\'ll also fill it in for you on the check-in and sign-up forms, so you always get credit.</p><form id="lb-find"><input id="lb-name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name"><button type="submit">Find me</button></form>';
-    } else {
-      var msg;
-      if (!mine) msg = lbView === 'week' ? 'You haven\'t brought in a business yet this week. One gets you on the board.' : 'You\'re not on the board yet. Your first business gets you on.';
-      else {
-        var above = rows.filter(function (r) { return r.score > mine.score; }), tied = rows.filter(function (r) { return r.score === mine.score && r !== mine; });
-        if (!above.length) msg = tied.length ? 'You\'re tied for 1st. <b>1 more</b> takes the lead.' : 'You\'re in 1st. Keep it up!';
-        else {
-          var target = above[above.length - 1], gap = target.score - mine.score + 1;
-          msg = (tied.length ? 'You\'re tied for ' : 'You\'re in ') + nth(mine.rank) + '. <b>' + gap + ' more</b> to pass ' + esc(target.name) + (/\.$/.test(target.name) ? '' : '.');
-        }
-      }
-      html += '<p>' + msg + '</p><p><button type="button" class="lb-link" id="lb-forget">Not ' + esc(short(meName)) + '? Change name</button></p>';
-    }
-    html += '</div>';
     lbBox.innerHTML = html;
     lbBox.querySelectorAll('.lb-tabs button').forEach(function (b) { b.addEventListener('click', function () { lbView = b.getAttribute('data-v'); render(); }); });
-    var f = document.getElementById('lb-find');
-    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcCaptain', v); render(); renderMyLink(); } });
-    var fg = document.getElementById('lb-forget');
-    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); store('bsbcCaptainEmail', null); render(); renderMyLink(); });
+    var more = document.getElementById('lb-more');
+    if (more) more.addEventListener('click', function () { lbAll = !lbAll; render(); });
+    renderYou();
+  }
+  function standing() {
+    if (!lbData) return '';
+    var rows = ranked(lbView), mine = findMe(rows);
+    if (!mine) return lbView === 'week' ? 'You haven\'t brought in a business yet this week. One gets you on the board.' : 'You\'re not on the board yet. Your first business gets you on.';
+    var above = rows.filter(function (r) { return r.score > mine.score; }), tied = rows.filter(function (r) { return r.score === mine.score && r !== mine; });
+    if (!above.length) return tied.length ? 'You\'re tied for 1st. <b>1 more</b> takes the lead.' : 'You\'re in 1st place. Keep it up!';
+    var target = above[above.length - 1], gap = target.score - mine.score + 1;
+    return (tied.length ? 'You\'re tied for ' : 'You\'re in ') + nth(mine.rank) + '. <b>' + gap + ' more</b> to pass ' + esc(target.name) + (/\.$/.test(target.name) ? '' : '.');
   }
   function loadBoard() {
-    if (lbData || lbBusy || !window.BSBC_ENDPOINT) return; lbBusy = true;
+    if (!window.BSBC_ENDPOINT) return;
     fetch(window.BSBC_ENDPOINT + '?leaderboard=1').then(function (r) { return r.json(); }).then(function (d) {
       if (!d || !Array.isArray(d.board)) throw new Error('bad');
       lbData = d; render();
     }).catch(function () {
-      lbBox.innerHTML = '<p class="lb-msg">The leaderboard didn\'t load. Check your connection and open this again. It also comes by email every Monday.</p>';
-    }).then(function () { lbBusy = false; });
+      lbBox.innerHTML = '<p class="lb-msg" style="margin:0">The leaderboard didn\'t load. Check your connection and refresh. It also comes by email every Monday.</p>';
+      lbBox.style.minHeight = '0';
+    });
   }
-  var race = document.getElementById('race');
-  race.addEventListener('toggle', function () { if (race.open) loadBoard(); });
-  if (race.open) loadBoard();
-  // Personal sign-up link: anyone who signs up through it is credited to this person
+  loadBoard();
+  // Your card: one name gets you a personal sign-up link, your place on the board,
+  // and your name filled in on the check-in and sign-up forms.
+  // A name that's clearly a test ("test", "asdf", one letter) never becomes someone's link.
+  function realName(v) { v = String(v || '').trim(); return /[a-z]{2}/i.test(v) && !/^(test|testing|tester|asdf|qwerty|na|n\/a|none|me|name|x+|a+|abc|123)( ?\d*)$/i.test(v) && !/\btest\b/i.test(v); }
+  if (store('bsbcCaptain') && !realName(store('bsbcCaptain'))) { store('bsbcCaptain', null); store('bsbcCaptainEmail', null); }
   function inviteLink(name) { return 'https://bmoresmallbusinessrights.com/join?from=' + encodeURIComponent(name.trim().replace(/\s+/g, ' ')).replace(/%20/g, '+'); }
-  function renderMyLink() {
-    var box = document.getElementById('mylink'); if (!box) return;
-    var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
+  function renderYou() {
+    var me = store('bsbcCaptain');
     if (!me) {
-      box.innerHTML = '<h3>Your sign-up link</h3><p>Get a link with your name built in. Text it to any business, and when they sign up it counts for you.</p>' +
+      youBox.innerHTML = '<h3>Get your sign-up link</h3><p>Type your name once. You\'ll get a link to text any business, and every sign-up through it counts for you. We\'ll also show where you stand.</p>' +
         '<form id="ml-form"><input id="ml-name" type="text" autocomplete="name" placeholder="Your full name" aria-label="Your full name"><button type="submit">Get my link</button></form>';
-      var save = function (v) { try { localStorage.setItem('bsbcCaptain', v); } catch (x) {} renderMyLink(); if (window.lbRender) window.lbRender(); };
+      var save = function (v) { store('bsbcCaptain', v); if (lbData) render(); else renderYou(); };
       var norm = function (s) { return String(s).toLowerCase().replace(/[^a-z]+/g, ' ').trim(); };
       document.getElementById('ml-form').addEventListener('submit', function (e) {
         e.preventDefault(); var v = document.getElementById('ml-name').value.trim().replace(/\s+/g, ' ');
         if (!v) return;
+        if (!realName(v)) { var inp = document.getElementById('ml-name'); inp.value = ''; inp.placeholder = 'Use your real name so you get credit'; inp.focus(); return; }
         var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
         // Already have a link under a slightly different name? Point them to it instead of making a second one.
         var check = window.BSBC_ENDPOINT ? fetch(window.BSBC_ENDPOINT + '?whois=' + encodeURIComponent(v)).then(function (r) { return r.json(); }) : Promise.resolve({});
         check.then(function (d) {
           var m = d && d.match;
           if (!m || norm(m) === norm(v)) return save(m || v);
-          box.querySelector('#ml-form').outerHTML = '<div class="ml-dupe"><p><b>Looks like you already have a sign-up link as ' + esc(m) + '.</b> Use that one so all your sign-ups count together.</p>' +
+          youBox.querySelector('#ml-form').outerHTML = '<div class="ml-dupe"><p><b>Looks like you already have a sign-up link as ' + esc(m) + '.</b> Use that one so all your sign-ups count together.</p>' +
             '<div class="row"><button type="button" class="go" id="ml-yes">That\'s me</button><button type="button" id="ml-no">I\'m someone else</button></div></div>';
           document.getElementById('ml-yes').addEventListener('click', function () { save(m); });
           document.getElementById('ml-no').addEventListener('click', function () { save(v); });
@@ -613,24 +704,23 @@
       });
       return;
     }
-    var link = inviteLink(me);
-    var first = me.trim().split(/\s+/)[0];
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 125+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
-    box.innerHTML = '<h3>Your sign-up link</h3><p>For businesses you can\'t visit in person. Text it or paste it in an Instagram DM. When they sign up through it, it counts for you.</p>' +
+    var link = inviteLink(me), first = me.trim().split(/\s+/)[0], first1 = first.charAt(0).toUpperCase() + first.slice(1);
+    var msg = "Hi! It's " + first1 + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 125+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    var st = standing();
+    youBox.innerHTML = '<h3>' + esc(first1) + '\'s sign-up link</h3>' + (st ? '<p class="stand">' + st + '</p>' : '') +
+      '<p>For businesses you can\'t visit in person. Text it or send it in an Instagram DM. Every sign-up through it counts for you.</p>' +
       '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy for a DM</button></div>' +
-      '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
+      '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(first1) + '? Change name</button></p>';
     document.getElementById('ml-copy').addEventListener('click', function () {
-      var b = this;
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy for a DM'; }, 1600); };
+      var b = this, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy for a DM'; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(msg).then(done, function () {});
     });
     document.getElementById('ml-change').addEventListener('click', function () {
-      try { localStorage.removeItem('bsbcCaptain'); localStorage.removeItem('bsbcCaptainEmail'); } catch (x) {}
-      renderMyLink(); if (window.lbRender && lbData) window.lbRender();
+      store('bsbcCaptain', null); store('bsbcCaptainEmail', null);
+      if (lbData) render(); else renderYou();
     });
   }
-  renderMyLink();
-  window.lbRender = function () { if (lbData) render(); };
+  renderYou();
 </script>
 </body>
 </html>
