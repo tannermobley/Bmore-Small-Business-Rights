@@ -166,6 +166,8 @@
   .links a b { font-family:var(--cond); font-weight:900; font-size:21px; line-height:1.02; text-transform:uppercase; }
   .links a span { font-size:14px; color:var(--red); font-weight:500; }
   .links a:active { background:var(--yellow); }
+  .links a:last-child:nth-child(odd) { grid-column:span 2; min-height:0; }
+  #links .grp { margin:22px 0 8px; } #links .lede + .grp { margin-top:4px; }
 
   footer { padding:28px 0 18px; font-size:14px; color:var(--mute); text-align:center; }
   footer a { color:var(--ink); }
@@ -213,7 +215,7 @@
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
   @media (max-width:380px) { .dock .btn { font-size:17px; } }
-  @media (max-width:360px) { .links { grid-template-columns:1fr; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:16px; } }
+  @media (max-width:360px) { .links { grid-template-columns:1fr; } .links a:last-child:nth-child(odd) { grid-column:auto; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:16px; } }
   .sheet { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; background:rgba(28,28,28,.55); }
   .sheet.open { display:flex; }
   .sheet-box { margin-top:auto; height:calc(100% - 28px); background:var(--white); border-top:3px solid var(--ink); display:flex; flex-direction:column; }
@@ -483,23 +485,33 @@
 
   <section id="links">
     <h2 class="h2">Every link</h2>
-    <p class="lede">Stuck? Ask in Discord.</p>
+    <p class="lede">Grouped by when you'll need them. Stuck? Ask in <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Discord</a>.</p>
+    <h3 class="grp">In the shop</h3>
     <div class="links">
-      <a href="/checkin"><b>Log a business visit</b><span>Check-in form</span></a>
-      <a href="/join?as=business"><b>Sign up a business</b><span>The form owners fill out</span></a>
-      <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Captain sign-up form</span></a>
-      <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Join the server</span></a>
-      <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener"><b>Council letter</b><span>Send the letter</span></a>
+      <a href="/join?as=business"><b>Sign up a business</b><span>The form you fill out with the owner</span></a>
+      <a href="/checkin"><b>Log a visit</b><span>Every stop, even a no</span></a>
+      <a href="assets/qr-join.png" data-embed="Sign-up QR code"><b>Sign-up QR code</b><span>Let the owner scan it</span></a>
+      <a href="#you"><b>Your sign-up link</b><span>Text it if they're busy</span></a>
+    </div>
+    <h3 class="grp">For the business after they sign on</h3>
+    <div class="links">
+      <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener"><b>Council letter</b><span>Takes about a minute</span></a>
       <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view" target="_blank" rel="noopener"><b>Window sign</b><span>Download and print</span></a>
-      <a href="/resources"><b>Business resources</b><span>Grants, loans, lease help</span></a>
-      <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener"><b>Association letter</b><span>Make a copy</span></a>
-      <a href="assets/qr-join.png" target="_blank" rel="noopener"><b>Sign-up QR code</b><span>Show it on your phone</span></a>
-      <a href="#you"><b>Your sign-up link</b><span>Text it to a business</span></a>
-      <a href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep"><b>Find your council rep</b><span>Type in an address</span></a>
-      <a href="/"><b>Our full plan</b><span>What we're asking for</span></a>
-      <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><b>Chip in</b><span>Donate on GoFundMe</span></a>
-      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Designed toolkit</b><span>The Canva version, opens in a new tab</span></a>
+      <a href="/resources" target="_blank" rel="noopener"><b>Business resources</b><span>Free grants, loans and lease help</span></a>
+    </div>
+    <h3 class="grp">Associations and City Council</h3>
+    <div class="links">
+      <a href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep"><b>Find your council rep</b><span>Look up any address</span></a>
+      <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener"><b>Association letter</b><span>Make your own copy</span></a>
+      <a href="/" target="_blank" rel="noopener"><b>Our full plan</b><span>What we're asking for</span></a>
+    </div>
+    <h3 class="grp">For captains</h3>
+    <div class="links">
+      <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Questions, flyers, wins</span></a>
+      <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Sign-up form for new captains</span></a>
+      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Designed toolkit</b><span>The Canva version</span></a>
       <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><b>Our Instagram</b><span>@bmoresmallbizrights</span></a>
+      <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><b>Chip in</b><span>Donate on GoFundMe</span></a>
     </div>
   </section>
 
@@ -561,11 +573,19 @@
     var out = document.getElementById('sheet-out');
     if (/^https?:/.test(href)) {
       // A page from another site (like the city's district lookup): show it here, with a way out if it won't load.
-      frame.src = href; stitle.textContent = label; opener = from; out.href = href; out.hidden = false;
+      if (/\.png$/i.test(href)) {
+        // A picture (the QR code): show it big and centered so an owner can scan it off the phone.
+        frame.removeAttribute('src');
+        frame.srcdoc = '<body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#fff">' +
+          '<img src="' + href + '" alt="QR code for the sign-up form" style="width:min(78vw,60vh,420px);height:auto;image-rendering:pixelated">' +
+          '<p style="font-size:17px;margin:16px 20px 0;text-align:center">Have the owner point their phone camera here.</p></body>';
+        out.hidden = true;
+      } else { frame.removeAttribute('srcdoc'); frame.src = href; out.href = href; out.hidden = false; }
+      stitle.textContent = label; opener = from;
       sheet.classList.add('open'); document.body.classList.add('locked'); document.getElementById('sheet-close').focus();
       return;
     }
-    out.hidden = true;
+    out.hidden = true; frame.removeAttribute('srcdoc');
     var u = new URL(href, location.href); u.searchParams.set('embed', '1');
     // Signing up a business from the toolkit: put the captain's name in "who invited you"
     var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
@@ -575,7 +595,7 @@
     document.getElementById('sheet-close').focus();
   }
   function closeSheet() {
-    sheet.classList.remove('open'); document.body.classList.remove('locked'); frame.src = 'about:blank';
+    sheet.classList.remove('open'); document.body.classList.remove('locked'); frame.removeAttribute('srcdoc'); frame.src = 'about:blank';
     if (opener) opener.focus();
   }
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
