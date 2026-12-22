@@ -166,13 +166,10 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
     <section class="card hidden" id="biz">
       <span class="label-box red cond">Your business or group</span>
       <div class="member">
-        <p class="member-h cond">What it means to join</p>
-        <p class="member-p">The more businesses that sign on, the harder it is for City Council to ignore us.</p>
-        <p class="member-sub">What you get</p>
-        <ul>
-          <li>Your logo on our website and member graphics</li>
-          <li>A heads-up before any hearing or vote that affects your business</li>
-                  </ul>
+        <p class="member-h cond">What signing on means</p>
+        <p class="member-p">You're adding your business to the list of local businesses asking City Council to pass the Small Business Bill of Rights. It's about faster city permits, less red tape, and basic protections from landlords.</p>
+        <p class="member-p">There's no cost to sign on. You choose whether your name and logo appear on our website. Even if you stay off the public list, we may share your business name privately with council members so they know our numbers are real.</p>
+        <p class="member-p">We'll email you about hearings, votes and other ways to help. You can unsubscribe anytime, and if you ever want off the list, email us and we'll take you off.</p>
       </div>
       <div class="field"><label for="org">Business or organization name <span class="req">*</span></label><input id="org" name="org" type="text"></div>
       <div class="field"><span class="q">What kind? <span class="req">*</span></span>
@@ -229,7 +226,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="checkbox" name="owners" value="Veteran-owned">Veteran-owned</label>
           <label class="opt"><input type="checkbox" name="owners" value="Prefer not to say">Prefer not to say</label>
         </div></div>
-      <div class="field"><span class="q">What will you do this month?</span><span class="hint">This is what we ask of members. Each one takes a few minutes. Check the ones you'll do.</span>
+      <div class="field"><span class="q">What will you do this month?</span><span class="hint">None of these are required. They're the things that help most, and each takes a few minutes. Check any you'll do.</span>
         <div class="opts">
           <label class="opt"><input type="checkbox" name="bizhelp" value="Send a letter to City Council"><span><b>Send a letter to City Council</b><small>It takes about a minute. You'll get the link right after you sign up, and again in your welcome email.</small></span></label>
           <label class="opt"><input type="checkbox" name="bizhelp" value="Put up a flyer or window sign"><span><b>Hang our window sign</b><small>Print it and put it in your window or by the register so customers know you're part of this. The download is in your welcome email.</small></span></label>
@@ -445,7 +442,7 @@ var LOADED = Date.now();
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
       document.querySelectorAll('.biz-next').forEach(function(a){ a.classList.toggle('hidden', !isBiz); });
-      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'Thanks for signing on!' : isVol && !isBiz ? 'Thanks for signing up to help!' : 'Thanks for signing on and offering to help!';
+      document.getElementById('doneMsg').textContent = isBiz && !isVol ? 'You\'re in. Check your inbox for a welcome email with the window sign and the letter to City Council.' + (val('logo') === 'Yes' ? ' Your logo goes on the website once we\'ve checked it.' : '') : isVol && !isBiz ? 'Thanks for signing up to help!' : 'Thanks for signing on and offering to help!';
       document.getElementById('done').classList.remove('hidden');
       window.scrollTo(0, 0);
       openPop(isBiz, isVol, checked('help').indexOf('Neighborhood Captain') > -1, isBiz && val('signon').indexOf('questions') > -1);
