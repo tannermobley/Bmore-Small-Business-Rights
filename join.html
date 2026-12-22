@@ -146,7 +146,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <div class="field"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="phone">Phone</label><span class="hint">Optional. We only text you to coordinate events you're helping with.</span><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
-      <div class="field"><label for="neighborhood">Neighborhood <span class="req">*</span></label><span class="hint">Where you live, or where your business or group is.</span><input id="neighborhood" name="neighborhood" type="text" required></div>
+      <div class="field"><label for="neighborhood">Neighborhood <span class="req">*</span></label><span class="hint">Where you live, or where your business or group is. Start typing to pick from the list.</span><input id="neighborhood" name="neighborhood" type="text" data-hood required></div>
       <div class="field" id="identityField"><span class="q">Which best describes you? <span class="req">*</span></span><span class="hint">Pick all that apply.</span>
         <div class="opts">
           <label class="opt"><input type="checkbox" name="identity" value="Small business owner">I own a small business</label>
@@ -310,6 +310,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 </footer>
 
 <script src="assets/bsbc-config.js"></script>
+<script src="assets/neighborhoods.js"></script>
 <script>
 // The script URL lives in assets/bsbc-config.js
 var ENDPOINT = window.BSBC_ENDPOINT || "";
