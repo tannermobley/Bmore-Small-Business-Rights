@@ -43,6 +43,7 @@
   .first { margin-top:18px; background:var(--white); border:3px solid var(--ink); }
   .first summary { padding:13px 44px 13px 14px; font-weight:600; }
   .first .body { padding:0 14px 16px; }
+  .first .cap-btn { margin:10px 0 4px; max-width:280px; }
   .first ol { margin:0; padding-left:20px; } .first li { margin-bottom:10px; }
 
   section { padding:30px 0 6px; }
@@ -205,6 +206,7 @@
     a { color:var(--ink); text-decoration:none; }
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
+  @media (max-width:380px) { .dock .btn { font-size:17px; } }
   @media (max-width:360px) { .links { grid-template-columns:1fr; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:16px; } }
   .sheet { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; background:rgba(28,28,28,.55); }
   .sheet.open { display:flex; }
@@ -243,10 +245,10 @@
     <h1>Captain toolkit</h1>
     <p>Everything you need to bring businesses on your block into the coalition.</p>
     <details class="first">
-      <summary>New captain? Do these first</summary>
+      <summary>New captain? Start here</summary>
       <div class="body">
         <ol>
-          <li>Fill out the <a href="/join?as=volunteer">captain sign-up form</a> and tell us your neighborhood.</li>
+          <li>Sign up to be a captain and tell us your neighborhood. <a class="btn red cap-btn" href="/join?as=volunteer">Become a captain</a></li>
           <li>Join <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">our Discord</a> and ask where to grab a stack of flyers.</li>
           <li>Visit 3 places you already go this week, then post how it went in Discord. After that, aim for 5 a month.</li>
         </ol>
@@ -307,7 +309,7 @@
         <span class="num" aria-hidden="true">3</span>
         <h3>Make the ask</h3>
         <div class="ask">
-          <div><span>At minimum</span>Fill out the sign-up form and let us share their logo.</div>
+          <div><span>At minimum</span>Fill out the business sign-up form and let us share their logo.</div>
           <div><span>If they're up for more</span>Share their story, put up the window sign or tell their customers.</div>
         </div>
         <details class="objection">
@@ -331,7 +333,7 @@
         <h3>Sign them up</h3>
         <div class="panel">
           <ul>
-            <li>Fill out <a href="/join?as=business">the sign-up form</a> together on your phone.</li>
+            <li>Fill out <a href="/join?as=business">the business sign-up form</a> together on your phone.</li>
             <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
             <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
@@ -477,7 +479,8 @@
     <p class="lede">Stuck? Ask in Discord.</p>
     <div class="links">
       <a href="/checkin"><b>Log a business visit</b><span>Check-in form</span></a>
-      <a href="/join?as=business"><b>Business sign-up</b><span>Sign-up form</span></a>
+      <a href="/join?as=business"><b>Sign up a business</b><span>The form owners fill out</span></a>
+      <a href="/join?as=volunteer"><b>Become a captain</b><span>Captain sign-up form</span></a>
       <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Join the server</span></a>
       <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener"><b>Council letter</b><span>Send the letter</span></a>
       <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view" target="_blank" rel="noopener"><b>Window sign</b><span>Download and print</span></a>
@@ -505,7 +508,7 @@
 <div class="dock">
   <div class="wrap">
     <a class="btn red" href="/checkin">Log a visit</a>
-    <a class="btn" href="/join?as=business">Sign-up form</a>
+    <a class="btn" href="/join?as=business">Sign up a business</a>
   </div>
 </div>
 
@@ -582,7 +585,7 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       var h = a.getAttribute('href');
-      openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Captain sign-up' : 'Sign-up form'), a);
+      openSheet(h, h.indexOf('/checkin') === 0 ? 'Log a visit' : (h.indexOf('as=volunteer') > -1 ? 'Become a captain' : 'Sign up a business'), a);
     });
   });
 
