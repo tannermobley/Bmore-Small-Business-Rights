@@ -236,7 +236,7 @@
 <header class="bar">
   <div class="wrap">
     <a class="home" href="/"><img src="assets/BSBC-favicon.png?v=2" alt=""><span>&larr; Main site</span></a>
-    <button class="print" type="button" id="print-btn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v7h-4v4H6v-4H2v-7a2 2 0 0 1 2-2zm4 7v4h8v-4zm10-4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>Print</span></button>
+    <a class="print" id="print-btn" href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 2h12v6H6zM4 9h16a2 2 0 0 1 2 2v7h-4v4H6v-4H2v-7a2 2 0 0 1 2-2zm4 7v4h8v-4zm10-4.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>Print</span></a>
   </div>
 </header>
 
@@ -515,7 +515,7 @@
     <div class="links">
       <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Ask in #neighborhood-captains</span></a>
       <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Sign-up form for new captains</span></a>
-      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Designed toolkit</b><span>The Canva version</span></a>
+      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Printable toolkit</b><span>Opens the print version in a new tab</span></a>
       <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><b>Our Instagram</b><span>@bmoresmallbizrights</span></a>
       <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><b>Chip in</b><span>Donate on GoFundMe</span></a>
     </div>
@@ -628,7 +628,6 @@
   function restore() { reopened.forEach(function (d) { d.open = false; }); reopened = []; }
   window.addEventListener('beforeprint', openAll);
   window.addEventListener('afterprint', restore);
-  document.getElementById('print-btn').addEventListener('click', function () { openAll(); setTimeout(function () { window.print(); }, 50); });
 
   // Letter goal under "Spread the word": the live count and the next goal, same as the homepage bar.
   (function () {
