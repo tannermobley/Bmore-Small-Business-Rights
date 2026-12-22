@@ -611,7 +611,7 @@
     }
     var link = inviteLink(me);
     var first = me.trim().split(/\s+/)[0];
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Running a business here means slow city permits and red tape, and a landlord can end your lease or spike your rent with no notice. 125+ local businesses have signed on asking City Council to fix both. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
     box.innerHTML = '<h3>Your sign-up link</h3><p>For businesses you can\'t visit in person. Text it or paste it in an Instagram DM. When they sign up through it, it counts for you.</p>' +
       '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy for a DM</button></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
