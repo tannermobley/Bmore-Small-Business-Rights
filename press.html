@@ -176,6 +176,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 </footer>
 
 <script src="assets/bsbc-config.js"></script>
+<script src="assets/field-check.js"></script>
 <script>
 (function(){
   var ENDPOINT = window.BSBC_ENDPOINT || "";
@@ -185,7 +186,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
     e.preventDefault(); err.classList.add('hidden');
     var miss = [];
     if (!val('name')) miss.push('your name'); if (!val('outlet')) miss.push('your outlet');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) miss.push('your email'); if (!val('story')) miss.push('what you\'re working on');
+    if (!BSBCCheck.email(val('email'))) miss.push('a valid email'); if (!BSBCCheck.phone(val('phone'))) miss.push('a 10-digit phone number (or leave it blank)'); if (!val('story')) miss.push('what you\'re working on');
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
     if (!ENDPOINT) { err.textContent = 'This form isn\'t working right now. Please email bmoresmallbizrights@gmail.com.'; err.classList.remove('hidden'); return; }
     var data = new URLSearchParams({ form: 'press' });

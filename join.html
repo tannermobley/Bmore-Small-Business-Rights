@@ -313,6 +313,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 </footer>
 
 <script src="assets/bsbc-config.js"></script>
+<script src="assets/field-check.js"></script>
 <script src="assets/neighborhoods.js"></script>
 <script>
 // The script URL lives in assets/bsbc-config.js
@@ -400,7 +401,8 @@ var LOADED = Date.now();
   function problems(){
     var p = path(), out = [];
     if (!val('name')) out.push('your name');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) out.push('a valid email');
+    if (!BSBCCheck.email(val('email'))) out.push('a valid email');
+    if (!BSBCCheck.phone(val('phone'))) out.push('a 10-digit phone number (or leave it blank)');
     if (!val('neighborhood')) out.push('your neighborhood');
     if ((p === 'volunteer' || p === 'both') && !checked('identity').length) out.push('what best describes you');
     if (!p) out.push('how you\'ll join');
