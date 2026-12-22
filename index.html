@@ -1655,7 +1655,8 @@ document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
 (function () {
 var saved = null;
 try { saved = localStorage.getItem('bsbc-lang'); } catch (err) {}
-if (saved === 'es') setLang('es');
+var q = (location.search.match(/[?&]lang=(en|es)\b/) || [])[1];
+if (q) setLang(q); else if (saved === 'es') setLang('es');
 })();
 </script>
 
