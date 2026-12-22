@@ -552,7 +552,7 @@
     var f = document.getElementById('lb-find');
     if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcCaptain', v); render(); } });
     var fg = document.getElementById('lb-forget');
-    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); render(); });
+    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); store('bsbcCaptainEmail', null); render(); });
   }
   function loadBoard() {
     if (lbData || lbBusy || !window.BSBC_ENDPOINT) return; lbBusy = true;

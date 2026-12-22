@@ -92,6 +92,9 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 .hero img{width:110px!important;}
 .hero h1{font-size:clamp(40px,10vw,56px)!important;}
 .embed .site-bar, .embed footer.cf, .embed .hero-wrap { display:none !important; }
+.me-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#E6F3FA;border:2px solid #1C1C1C;padding:10px 12px;margin:0 0 18px;font-size:16px;}
+.me-row button{font:inherit;font-weight:600;background:none;border:0;text-decoration:underline;cursor:pointer;color:#1C1C1C;padding:6px 0;white-space:nowrap;}
+.me-row.hidden,#meFields.hidden{display:none;}
 </style>
 </head>
 <body>
@@ -105,7 +108,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <div class="hero">
     <img src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Log a</span>visit</h1>
-    <p>For Neighborhood Captains. Fill this out after each business you talk to, even if they said no. It takes 30 seconds.</p>
+    <p>For captains and volunteers. Fill this out after each business you talk to, even if they said no. It takes 30 seconds.</p>
   </div>
 <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
@@ -114,7 +117,11 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
   <form id="checkin" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <section class="card">
+      <div class="me-row hidden" id="meRow"><span>Logging as <b id="meName"></b></span><button type="button" id="notMe">Not you?</button></div>
+      <div id="meFields">
       <div class="field"><label for="captain">Your name <span class="req">*</span></label><input id="captain" name="captain" type="text" autocomplete="name"></div>
+      <div class="field"><label for="captainEmail">Your email <span class="req">*</span></label><span class="hint">So your visits count toward the leaderboard and you get the weekly update. Your phone remembers it.</span><input id="captainEmail" name="captainEmail" type="email" autocomplete="email" inputmode="email"></div>
+      </div>
       <div class="field"><label for="biz">Business name <span class="req">*</span></label><span class="hint">Start typing. If it pops up, pick it.</span><input id="biz" name="biz" type="text" list="bizList" autocomplete="off"><datalist id="bizList"></datalist></div>
       <div class="field"><label for="neighborhood">Neighborhood</label><input id="neighborhood" name="neighborhood" type="text" data-hood></div>
       <div class="field"><span class="q">How did it go? <span class="req">*</span></span>
@@ -124,7 +131,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="level" value="maybe">Open to it, follow up later</label>
           <label class="opt"><input type="radio" name="level" value="yes">Said they'd sign on, I left the link</label>
         </div></div>
-      <div class="field"><label for="email">Their email</label><span class="hint">Always ask, even if they said no today. It's how we keep them in the loop.</span><input id="email" name="email" type="email" autocomplete="off"></div>
+      <div class="field"><label for="email">The business owner's email</label><span class="hint">Always ask, even if they said no today. It's how we keep them in the loop.</span><input id="email" name="email" type="email" autocomplete="off"></div>
       <div class="field"><label for="notes">Anything we should know?</label><span class="hint">Optional. Who you talked to, landlord trouble, when to follow up.</span><textarea id="notes" name="notes"></textarea></div>
     </section>
     <p class="err hidden" id="err" role="alert"></p>
@@ -175,17 +182,33 @@ var ENDPOINT = window.BSBC_ENDPOINT || "";
       });
     }).catch(function(){});
   }
-  try { var saved = localStorage.getItem('bsbcCaptain'); if (saved) document.getElementById('captain').value = saved; } catch (x) {}
+  // Remember who's logging, with a "Not you?" switch for shared phones
+  var meRow = document.getElementById('meRow'), meFields = document.getElementById('meFields');
+  try {
+    var saved = localStorage.getItem('bsbcCaptain'), savedE = localStorage.getItem('bsbcCaptainEmail');
+    if (saved) document.getElementById('captain').value = saved;
+    if (savedE) document.getElementById('captainEmail').value = savedE;
+    if (saved && savedE) {
+      document.getElementById('meName').textContent = saved;
+      document.getElementById('notMe').textContent = 'Not ' + saved.split(/\s+/)[0] + '?';
+      meRow.classList.remove('hidden'); meFields.classList.add('hidden');
+    }
+  } catch (x) {}
+  document.getElementById('notMe').addEventListener('click', function () {
+    try { localStorage.removeItem('bsbcCaptain'); localStorage.removeItem('bsbcCaptainEmail'); } catch (x) {}
+    document.getElementById('captain').value = ''; document.getElementById('captainEmail').value = '';
+    meRow.classList.add('hidden'); meFields.classList.remove('hidden'); document.getElementById('captain').focus();
+  });
   form.addEventListener('submit', function(e){
     e.preventDefault(); err.classList.add('hidden');
     var miss = [];
-    if (!val('captain')) miss.push('your name'); if (!val('biz')) miss.push('the business name');
+    if (!val('captain')) miss.push('your name'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('captainEmail'))) miss.push('your email'); if (!val('biz')) miss.push('the business name');
     if (!val('level')) miss.push('how it went');
     if (miss.length) { err.textContent = 'Please add ' + miss.join(', ') + '.'; err.classList.remove('hidden'); return; }
     if (!ENDPOINT) { err.textContent = 'This form isn\'t connected yet. Post your visit in Discord for now.'; err.classList.remove('hidden'); return; }
     var data = new URLSearchParams({ form: 'checkin' });
-    ['website','captain','biz','neighborhood','level','email','notes'].forEach(function(n){ data.append(n, val(n)); });
-    try { localStorage.setItem('bsbcCaptain', val('captain')); } catch (x) {}
+    ['website','captain','captainEmail','biz','neighborhood','level','email','notes'].forEach(function(n){ data.append(n, val(n)); });
+    try { localStorage.setItem('bsbcCaptain', val('captain')); localStorage.setItem('bsbcCaptainEmail', val('captainEmail')); } catch (x) {}
     btn.disabled = true; btn.textContent = 'Saving…';
     data.append('t', String(Date.now() - loaded));
     fetch(ENDPOINT, { method: 'POST', body: data }).then(function(res){ return res.json(); }).then(function(r){
