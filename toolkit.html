@@ -94,6 +94,11 @@
   .acc summary b { display:block; font-family:var(--cond); font-weight:900; font-size:23px; line-height:1.05; text-transform:uppercase; }
   .acc summary span { display:block; font-size:14px; color:var(--mute); margin-top:2px; }
   .acc .body { padding:2px 14px 18px; }
+  .owner { background:var(--sky2); border:3px solid var(--ink); border-top:10px solid var(--yellow); padding:14px; }
+  .owner-hi { font-weight:500; margin:0 0 12px; }
+  .todo { margin:0 0 14px; padding-left:24px; }
+  .todo li { margin-bottom:12px; }
+  .owner-more { font-size:15px; margin:0 0 8px; }
   .acc h4 { font-family:var(--cond); font-weight:800; font-size:20px; line-height:1.15; margin:16px 0 4px; }
   .acc h4:first-child { margin-top:0; }
   .quote { background:var(--sky2); padding:12px; border-left:6px solid var(--yellow); }
@@ -208,7 +213,7 @@
           <ul>
             <li>Fill out <a href="/join?as=business">the sign-up form</a> together on your phone.</li>
             <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
-            <li>Leave a flyer and show them the <a href="#members">new member steps</a>.</li>
+            <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
           </ul>
         </div>
       </li>
@@ -293,18 +298,18 @@
     <h3 class="grp">After a visit</h3>
     <div class="acc">
       <details id="members">
-        <summary><b>Show new members</b><span>Pull this up after a business signs on</span></summary>
+        <summary><b>Next steps for the business</b><span>Hand them your phone once they sign on</span></summary>
         <div class="body">
-          <h4>Send a letter to City Council</h4>
-          <p>It goes to Council President Cohen and their councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz">Send the letter</a></p>
-          <h4>Post about it</h4>
-          <p>Tell followers why they joined and tag @bmoresmallbizrights. Once their logo is on our website, we'll email them a graphic to post.</p>
-          <h4>Put up the window sign</h4>
-          <p>By the register or in the window, so customers can send a letter too. <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view">Get the sign</a></p>
-          <h4>Need help?</h4>
-          <p>Free grants, loans, coaching and lease help are on our <a href="/resources">Resources page</a>.</p>
-          <h4>Share your story</h4>
-          <p>Trouble with a landlord or the city? Email <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</p>
+          <div class="owner">
+            <p class="owner-hi">Welcome to the coalition! Here's what helps most. Each one takes a few minutes.</p>
+            <ol class="todo">
+              <li><b>Send a letter to City Council.</b> It goes to Council President Cohen and your councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz">Send the letter</a></li>
+              <li><b>Put up our window sign</b> by the register or in your window, so customers can send a letter too. <a href="https://drive.google.com/file/d/11OgXeqT4mvjoxo4dt3Yv6WGHxxDDHLyL/view">Get the sign</a></li>
+              <li><b>Post about it.</b> Tell your followers why you joined and tag @bmoresmallbizrights. Once your logo is on our website, we'll email you a graphic to post.</li>
+            </ol>
+            <p class="owner-more"><b>Need help with your business?</b> Free grants, loans, coaching and lease help are on our <a href="/resources">Resources page</a>.</p>
+            <p class="owner-more"><b>Trouble with a landlord or the city?</b> Share your story at <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</p>
+          </div>
         </div>
       </details>
       <details id="race">
