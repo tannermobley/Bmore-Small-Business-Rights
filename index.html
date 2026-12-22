@@ -964,7 +964,7 @@ html { scroll-padding-top: 84px; }
 <strong id="sig-count">—</strong> <span data-lang="en">letters sent to City Council</span><span data-lang="es" lang="es">cartas enviadas al Concejo Municipal</span>
 &nbsp;&nbsp;<span class="live-badge"><span class="live-dot"></span> Live</span>
 </div>
-<div class="togo" id="togo" hidden><span data-lang="en"><b id="togo-n">0</b> to go</span><span data-lang="es" lang="es">Faltan <b id="togo-n-es">0</b></span></div>
+<div class="togo" id="togo" hidden><span data-lang="en"><b id="togo-n">0</b> to go to our goal of <span class="goal-n">750</span></span><span data-lang="es" lang="es">Faltan <b id="togo-n-es">0</b> para la meta de <span class="goal-n">750</span></span></div>
 </div>
 <div class="progress-wrap" role="progressbar" aria-label="Letters sent toward the goal of 750" aria-valuemin="0" aria-valuemax="750" aria-valuenow="0" id="progress-wrap">
 <span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span>
@@ -1420,7 +1420,7 @@ const el = document.getElementById('sig-count');
 document.getElementById('counter-bar').hidden = false;
 var fp = document.getElementById('form-proof'); if (fp) { fp.hidden = false; document.getElementById('form-proof-n').textContent = target.toLocaleString(); }
 var left = Math.max(GOAL - target, 0);
-document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0;
+document.getElementById('togo-n').textContent = left.toLocaleString(); document.getElementById('togo-n-es').textContent = left.toLocaleString(); document.getElementById('togo').hidden = left === 0; document.querySelectorAll('.goal-n').forEach(function(x) { x.textContent = GOAL.toLocaleString(); });
 document.getElementById('progress-wrap').setAttribute('aria-valuenow', target);
 const fill = document.getElementById('progress-fill');
 const from = shownCount, dur = from ? 600 : 900, startTime = performance.now();
