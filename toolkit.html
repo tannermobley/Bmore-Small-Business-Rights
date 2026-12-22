@@ -470,6 +470,9 @@
   var sheet = document.getElementById('sheet'), frame = document.getElementById('sheet-frame'), stitle = document.getElementById('sheet-title'), opener = null;
   function openSheet(href, label, from) {
     var u = new URL(href, location.href); u.searchParams.set('embed', '1');
+    // Signing up a business from the toolkit: put the captain's name in "who invited you"
+    var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
+    if (me && u.pathname.indexOf('/join') === 0 && u.searchParams.get('as') !== 'volunteer') u.searchParams.set('invited', me);
     frame.src = u.pathname + u.search; stitle.textContent = label; opener = from;
     sheet.classList.add('open'); document.body.classList.add('locked');
     document.getElementById('sheet-close').focus();
@@ -518,7 +521,7 @@
       '<div class="lb-ticks">' + MILESTONES.map(function (m) { return '<b class="' + (d.count >= m ? 'hit' : '') + '" style="left:' + (m / d.goal * 100) + '%">' + m + '</b>'; }).join('') + '</div>' +
       '<p class="lb-next">' + (next ? '<b>' + (next - d.count) + ' more</b> to reach ' + next + '.' : 'We hit 200! Thank you.') + '</p>' +
       '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button></div>';
-    var rows = ranked(lbView), meName = store('bsbcMe'), meKey = meName ? key(meName) : '', mine = null;
+    var rows = ranked(lbView), meName = store('bsbcCaptain'), meKey = meName ? key(meName) : '', mine = null;
     rows.forEach(function (r) { if (meKey && key(r.name) === meKey) mine = r; });
     if (lbView === 'all') html += '<p class="lb-prize">Top 3 on Feb 28 win prizes</p>';
     if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'Nobody has brought in a business yet this week. Be first!' : 'Nobody on the board yet. Be first!') + '</p>';
@@ -529,7 +532,7 @@
     }
     html += '<div class="lb-me">';
     if (!meName) {
-      html += '<p><b>Find yourself on the board.</b> Type the name businesses put on the form.</p><form id="lb-find"><input id="lb-name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name"><button type="submit">Find me</button></form>';
+      html += '<p><b>Find yourself on the board.</b> Type your full name once. We\'ll also fill it in for you on the check-in and sign-up forms, so you always get credit.</p><form id="lb-find"><input id="lb-name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name"><button type="submit">Find me</button></form>';
     } else {
       var msg;
       if (!mine) msg = lbView === 'week' ? 'You haven\'t brought in a business yet this week. One gets you on the board.' : 'You\'re not on the board yet. Your first business gets you on.';
@@ -547,9 +550,9 @@
     lbBox.innerHTML = html;
     lbBox.querySelectorAll('.lb-tabs button').forEach(function (b) { b.addEventListener('click', function () { lbView = b.getAttribute('data-v'); render(); }); });
     var f = document.getElementById('lb-find');
-    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcMe', v); render(); } });
+    if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = document.getElementById('lb-name').value.trim(); if (v) { store('bsbcCaptain', v); render(); } });
     var fg = document.getElementById('lb-forget');
-    if (fg) fg.addEventListener('click', function () { store('bsbcMe', null); render(); });
+    if (fg) fg.addEventListener('click', function () { store('bsbcCaptain', null); render(); });
   }
   function loadBoard() {
     if (lbData || lbBusy || !window.BSBC_ENDPOINT) return; lbBusy = true;

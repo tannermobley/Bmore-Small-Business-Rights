@@ -266,7 +266,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 
     <section class="card hidden" id="last">
       <span class="label-box cond">Last thing</span>
-      <div class="field"><label for="invited">Did a captain or volunteer invite you? Add their name.</label><span class="hint">So they get credit for bringing you in.</span><input id="invited" name="invited" type="text"></div>
+      <div class="field"><label for="invited">Did a captain or volunteer invite you? Add their name.</label><span class="hint">So they get credit for bringing you in. Start typing to pick their name.</span><input id="invited" name="invited" type="text"></div>
     </section>
 
     <p class="err hidden" id="err" role="alert"></p>
@@ -341,6 +341,17 @@ var LOADED = Date.now();
   // Opened inside the campaign page's sidebar: drop the site header/footer and pre-pick the path.
   var qp = new URLSearchParams(location.search);
   if (qp.get('embed')) document.documentElement.classList.add('embed');
+  // Credit for whoever brought them in: filled in when a captain opens the form from the toolkit,
+  // and suggestions from the captain list so names come in spelled the same way.
+  var inv = document.getElementById('invited');
+  if (inv) {
+    if (qp.get('invited') && !inv.value) inv.value = qp.get('invited');
+    inv.setAttribute('list', 'recruiterList'); inv.setAttribute('autocomplete', 'off');
+    var rl = document.createElement('datalist'); rl.id = 'recruiterList'; document.body.appendChild(rl);
+    if (window.BSBC_ENDPOINT && window.fetch) fetch(window.BSBC_ENDPOINT + '?recruiters=1').then(function (r) { return r.json(); }).then(function (list) {
+      if (Array.isArray(list)) list.forEach(function (n) { var o = document.createElement('option'); o.value = n; rl.appendChild(o); });
+    }).catch(function () {});
+  }
   var as = qp.get('as');
   if (as === 'business' || as === 'volunteer') {
     var box = form.querySelector('input[name="doing"][value="' + as + '"]');
