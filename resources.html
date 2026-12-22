@@ -284,8 +284,38 @@
   .nav-links a[aria-current="page"] { background: #FAB829; }
   .nav-end { margin-left: auto; gap: 8px; }
   .nav-menu { display: inline-flex; }
-  .site-bar .a11y-btn { display: none; }
 }
+
+.nl-short { display: none; }
+@media (max-width: 760px) {
+  .nav-links { display: flex !important; position: static; flex-direction: row; background: none; border: 0; margin-left: auto; }
+  .nav-links li { border: 0; }
+  .nav-links a { padding: 8px 8px; font-size: 17px; border-bottom: 3px solid transparent; background: none !important; }
+  .nav-links a[aria-current="page"] { border-bottom-color: #FAB829; }
+  .nl-long { display: none; } .nl-short { display: inline; }
+  .nav-end { margin-left: 0; }
+  .site-bar-inner { gap: 6px; }
+  .site-bar .a11y-btn { margin-left: 6px; }
+}
+@media (max-width: 370px) { .nav-links a { padding: 8px 5px; font-size: 16px; } .lang button { padding-left: 8px; padding-right: 8px; } }
+
+/* resources header, matching the homepage */
+header { padding: 48px 24px 44px; }
+.hero { max-width: 1060px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
+.home-back { display: none !important; }
+header h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: .92; text-shadow: 4px 4px 0 var(--yellow); margin-bottom: 18px; }
+.hero p.kicker { display: inline-block; background: #FFFFFF; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 5px 12px; font-size: 1rem; margin-bottom: 16px; }
+.hero p { font-size: 1.1rem; line-height: 1.55; }
+.hero p.join-pointer { margin-top: 16px; }
+.hero-art { width: 100%; max-width: 400px; justify-self: center; filter: drop-shadow(6px 6px 0 rgba(28,28,28,.12)); }
+@media (max-width: 760px) {
+  header { padding: 28px 20px 30px; }
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .hero-art { display: none; }
+  header h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+  .hero p.kicker { font-size: .95rem; }
+}
+@media print { .hero-art { display: none; } }
 </style>
 </head>
 <body>
@@ -307,27 +337,29 @@
   <div class="site-bar-inner">
     <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
     <ul class="nav-links" id="nav-links">
-      <li><a href="/#asks" data-same="" data-t="navDemands">Our demands</a></li>
-      <li><a href="/resources" data-same="" data-t="navResources" aria-current="page">Business resources</a></li>
+      <li><a href="/#asks" data-same=""><span class="nl-long" data-t="navDemands">Our demands</span><span class="nl-short" data-t="navDemandsS">Demands</span></a></li>
+      <li><a href="/resources" data-same="" aria-current="page"><span class="nl-long" data-t="navResources">Business resources</span><span class="nl-short" data-t="navResourcesS">Resources</span></a></li>
     </ul>
     <div class="nav-end">
       <div class="lang" role="group" aria-label="Language / Idioma">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
-      <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span data-t="navMenu">Menu</span></button>
-    </div>
+          </div>
   </div>
 </nav>
 
 <header>
   <div class="hero">
+    <div class="hero-text">
     <a class="back-btn home-back" href="/" data-same="" data-t="backSite" onclick="try{var r=document.referrer&&new URL(document.referrer);if(r&&r.host===location.host&&history.length>1){history.back();return false;}}catch(e){}">← Back to home</a>
     <h1 data-t="title">Baltimore Small Business Resources</h1>
     <p class="kicker" data-t="kicker">Resources compiled by and for small business owners.</p>
     <p data-t="intro">Running a small business in Baltimore is hard enough without hunting for help. Pick a topic below, or search, and we'll show you where to start.</p>
     <p class="join-pointer"><a href="#join" data-same="" data-t="joinPointer">Own a Baltimore small business? Join the coalition ↓</a></p>
     <p class="last-checked" data-t="updated">Last updated December 14, 2026</p>
+    </div>
+    <img class="hero-art" src="assets/rowhouses.png" alt="" width="545" height="362">
   </div>
 </header>
 
@@ -489,7 +521,7 @@ var T = {
     countAud: function (f, n) { return f ? f + " match your filter, plus " + n + " more open to everyone" : n + (n === 1 ? " resource" : " resources") + " open to everyone"; },
     contactLabel: "Contact us:",
     backSite: "\u2190 Back to home",
-    navDemands: "Our demands", navResources: "Business resources", navJoin: "Join", navMenu: "Menu",
+    navDemands: "Our demands", navResources: "Business resources", navDemandsS: "Demands", navResourcesS: "Resources", navJoin: "Join", navMenu: "Menu",
     suggestText: "Don't see what you need, or had trouble finding something?",
     suggestBtn: "Let us know",
     suggestSubject: "Suggestion for the Resources page",
@@ -561,7 +593,7 @@ var T = {
     countAud: function (f, n) { return f ? f + " coinciden con su filtro, y " + n + " más abiertos para todos" : n + (n === 1 ? " recurso abierto" : " recursos abiertos") + " para todos"; },
     contactLabel: "Contáctenos:",
     backSite: "\u2190 Volver al inicio",
-    navDemands: "Lo que pedimos", navResources: "Recursos para negocios", navJoin: "Únete", navMenu: "Menú",
+    navDemands: "Lo que pedimos", navResources: "Recursos para negocios", navDemandsS: "Lo que pedimos", navResourcesS: "Recursos", navJoin: "Únete", navMenu: "Menú",
     suggestText: "¿No encuentra lo que necesita, o le costó encontrar algo?",
     suggestBtn: "Avísenos",
     suggestSubject: "Sugerencia para la página de Recursos",

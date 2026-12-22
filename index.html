@@ -797,7 +797,6 @@ html { scroll-padding-top: 84px; }
 .nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; align-items: center; gap: 4px; }
 .nav-links a { display: block; white-space: nowrap; padding: 8px 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #1C1C1C; text-decoration: none; border-bottom: 3px solid transparent; }
 .nav-links a:hover { border-bottom-color: #D94F3D; }
-.nav-links a[href="/resources"] { border-bottom-color: #FAB829; }
 .nav-links a[href="/resources"]:hover { border-bottom-color: #D94F3D; }
 .nav-only-menu { display: none; }
 .nav-end { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
@@ -885,6 +884,26 @@ html { scroll-padding-top: 84px; }
   .hero2-ask { font-size: 22px; }
 }
 
+
+/* two links only: keep them in the bar on every screen */
+@media (max-width: 1080px) {
+  .nav2 .nav-links { display: flex !important; position: static; flex-direction: row; background: none; border: 0; box-shadow: none; margin-left: auto; }
+  .nav2 .nav-links li { border: 0; }
+  .nav2 .nav-links a { padding: 8px 8px; font-size: 17px; border-bottom: 3px solid transparent; background: none !important; }
+  .nav2   .nav-menu { display: none !important; }
+  .nav-end { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .nl-long { display: none; }
+  .nav2 .lang-toggle { display: flex !important; }
+  .nav2 .a11y-right { display: flex !important; }
+  .nav2 .a11y-btn { margin-left: 6px; }
+}
+@media (max-width: 370px) {
+  .nav2 .nav-links a { padding: 8px 5px; font-size: 16px; }
+  .nav2 .lang-btn { padding-left: 8px; padding-right: 8px; }
+  .nav2 .site-bar-inner { gap: 6px; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -907,16 +926,14 @@ html { scroll-padding-top: 84px; }
 <div class="site-bar-inner">
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
 <ul class="nav-links" id="nav-links">
-<li><a href="#asks"><span data-lang="en">Our demands</span><span data-lang="es" lang="es">Lo que pedimos</span></a></li>
-<li><a href="/resources"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a></li>
-<li class="nav-only-menu"><button type="button" class="nav-lang" onclick="setLang(document.body.classList.contains('es')?'en':'es');document.getElementById('nav-menu').click()"><span data-lang="en">Español</span><span data-lang="es" lang="es">English</span></button></li>
+<li><a href="#asks"><span data-lang="en"><span class="nl-long">Our </span>demands</span><span data-lang="es" lang="es">Lo que pedimos</span></a></li>
+<li><a href="/resources"><span data-lang="en"><span class="nl-long">Business </span>resources</span><span data-lang="es" lang="es">Recursos<span class="nl-long"> para negocios</span></span></a></li>
 </ul>
 <div class="nav-end">
 <div class="lang-toggle">
 <button class="lang-btn active" onclick="setLang('en')" id="btn-en" aria-pressed="true">EN</button>
 <button class="lang-btn" onclick="setLang('es')" id="btn-es" aria-pressed="false" lang="es">ES</button>
 </div>
-<button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span data-lang="en">Menu</span><span data-lang="es" lang="es">Menú</span></button>
 </div>
 </div>
 </nav>
