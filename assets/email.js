@@ -10,11 +10,12 @@
     '.em-toast .em-row{display:flex;gap:10px;flex-wrap:wrap;}' +
     '.em-toast a,.em-toast button{font:700 15px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:9px 12px;border:2px solid #FFFFFF;background:transparent;color:#FFFFFF;text-decoration:none;cursor:pointer;}' +
     '.em-toast a{background:#FFFFFF;color:#1C1C1C;}' +
+    '.em-copied{background:#FAB829 !important;color:#1C1C1C !important;text-align:center;}' +
     '@media (min-width:761px){.em-toast{bottom:28px;}}';
   var es = function () { return (document.documentElement.lang || '').indexOf('es') === 0; };
   var T = {
-    en: { copied: 'Email address copied', manual: 'Email address', open: 'Open email app', close: 'Close' },
-    es: { copied: 'Correo copiado', manual: 'Correo electrónico', open: 'Abrir app de correo', close: 'Cerrar' }
+    en: { copied: '\u2713 Copied! Paste it into any email', manual: 'Our email address', open: 'Open email app', close: 'Close', tap: '\u2713 Copied' },
+    es: { copied: '\u2713 \u00a1Copiado! P\u00e9galo en cualquier correo', manual: 'Nuestro correo', open: 'Abrir app de correo', close: 'Cerrar', tap: '\u2713 Copiado' }
   };
   var toast, timer;
   function build() {
@@ -41,7 +42,15 @@
     e.preventDefault();
     var href = link.getAttribute('href');
     var addr = decodeURIComponent(href.slice(7).split('?')[0]);
-    var done = function (ok) { show(addr, href, ok); };
+    var done = function (ok) {
+      show(addr, href, ok);
+      if (!ok || link.dataset.emBusy) return;
+      // Show it on the button they tapped too, so it's obvious something happened
+      var t = es() ? T.es : T.en, w = link.offsetWidth;
+      link.dataset.emBusy = '1'; link.dataset.emHtml = link.innerHTML;
+      link.style.minWidth = w + 'px'; link.classList.add('em-copied'); link.textContent = t.tap;
+      setTimeout(function () { link.innerHTML = link.dataset.emHtml; link.classList.remove('em-copied'); link.style.minWidth = ''; delete link.dataset.emBusy; }, 2500);
+    };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(addr).then(function () { done(true); }, function () { done(false); });
     else done(false);
   });
