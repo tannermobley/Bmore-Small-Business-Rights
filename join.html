@@ -184,7 +184,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
           <label class="opt"><input type="radio" name="signon" value="Yes, sign us on">Yes, sign us on</label>
           <label class="opt"><input type="radio" name="signon" value="Yes, but I have questions">Yes, but I have questions</label>
         </div></div>
-      <div class="field hidden" id="questionsField"><label for="questions">What are your questions?</label><span class="hint">Optional. Tell us what you'd like to know.</span><textarea id="questions" name="questions"></textarea></div>
+      <div class="field hidden" id="questionsField"><label for="questions">Questions or concerns?</label><span class="hint">Optional. Ask us anything, or tell us what you want the city to fix.</span><textarea id="questions" name="questions"></textarea></div>
       <div class="field"><span class="q">Can we show your name and logo on our website and graphics? <span class="req">*</span></span>
         <span class="hint">You can sign on without being listed publicly.</span>
         <div class="opts">
@@ -335,7 +335,7 @@ var LOADED = Date.now();
     document.getElementById('identityField').classList.toggle('hidden', !(p === 'volunteer' || p === 'both'));
     document.getElementById('identityOther').classList.toggle('hidden', !document.getElementById('idOther').checked);
     document.getElementById('logoField').classList.toggle('hidden', val('logo').indexOf('No') === 0);
-    document.getElementById('questionsField').classList.toggle('hidden', val('signon').indexOf('questions') === -1);
+    document.getElementById('questionsField').classList.toggle('hidden', !val('signon'));
   }
 
   // Opened inside the campaign page's sidebar: drop the site header/footer and pre-pick the path.
