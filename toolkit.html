@@ -642,11 +642,31 @@
   // Your sign-up QR: the owner scans it and lands on the form with your name already in it.
   window.bsbcOpenForm = function () { openSheet('/join?as=business', 'Owner sign-up', null); };
   window.bsbcGoLink = function () { closeSheet(); var y = document.getElementById('you'); if (y) y.scrollIntoView({ behavior: 'smooth' }); };
+  window.bsbcSetName = function (v) {
+    v = String(v || '').trim().replace(/\s+/g, ' ');
+    if (!realName(v)) return false;
+    store('bsbcCaptain', v); if (typeof lbData !== 'undefined' && lbData) render(); else renderYou();
+    openQR(opener); return true;
+  };
   function openQR(from) {
     var me = null; try { me = localStorage.getItem('bsbcCaptain'); } catch (e) {}
-    var link = me ? inviteLink(me) : 'https://bmoresmallbusinessrights.com/join';
-    var note = me ? 'Have the owner point their phone camera here. Your name is built in, so it counts for you.'
-      : 'This works, but it won\'t know it was you. <a href="#" onclick="parent.bsbcGoLink();return false">Add your name first</a> so sign-ups count for you.';
+    if (!me) {
+      // No name yet: ask for it right here, then show the QR with their name built in
+      document.getElementById('sheet-out').hidden = true;
+      frame.removeAttribute('src');
+      frame.srcdoc = '<!DOCTYPE html><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#fff;color:#1C1C1C;text-align:center;padding:0 22px;box-sizing:border-box">' +
+        '<p style="font-size:22px;font-weight:bold;margin:0 0 8px">What\'s your name?</p>' +
+        '<p style="font-size:17px;margin:0 0 16px;max-width:26em">We\'ll put it in your QR code, so every business that signs up with it counts for you.</p>' +
+        '<form onsubmit="var ok=parent.bsbcSetName(document.getElementById(\'n\').value);if(!ok){document.getElementById(\'e\').style.display=\'block\';}return false" style="width:100%;max-width:360px">' +
+        '<input id="n" autocomplete="name" placeholder="First and last name" style="width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:3px solid #1C1C1C;margin:0 0 10px">' +
+        '<p id="e" style="display:none;background:#D94F3D;color:#fff;font-weight:bold;padding:8px;margin:0 0 10px">Use your real first and last name.</p>' +
+        '<button style="width:100%;font-size:19px;font-weight:bold;padding:12px;background:#D94F3D;color:#fff;border:3px solid #1C1C1C;cursor:pointer">Show my QR code</button></form></body>';
+      stitle.textContent = 'Your sign-up QR'; opener = from;
+      sheet.classList.add('open'); document.body.classList.add('locked');
+      return;
+    }
+    var link = inviteLink(me);
+    var note = 'Have the owner point their phone camera here. Your name is built in, so it counts for you.';
     var out = document.getElementById('sheet-out'); out.hidden = true;
     frame.removeAttribute('src');
     frame.srcdoc = '<!DOCTYPE html><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;background:#fff;color:#1C1C1C;text-align:center">' +
