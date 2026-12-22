@@ -305,7 +305,7 @@
           <p>A public vacancy database, a commercial vacancy tax and support for tenant buildouts.</p>
           <h4>Cut red tape</h4>
           <p>Faster permits, dedicated help at City Hall and easier access to financing.</p>
-          <p>Council President Zeke Cohen has endorsed the vacancy tax, and Councilmember Zac Blanchard was an early champion. <a href="/campaign">Read the full plan</a></p>
+          <p>Council President Zeke Cohen has endorsed the vacancy tax, and Councilmember Zac Blanchard was an early champion. <a href="/">Read the full plan</a></p>
         </div>
       </details>
       <details>
@@ -427,7 +427,7 @@
       <a href="/resources"><b>Business resources</b><span>Grants, loans, lease help</span></a>
       <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy"><b>Association letter</b><span>Make a copy</span></a>
       <a href="https://www.baltimorecity.gov/city-council"><b>Find your council rep</b><span>Look up your district</span></a>
-      <a href="/campaign"><b>Our full plan</b><span>What we're asking for</span></a>
+      <a href="/"><b>Our full plan</b><span>What we're asking for</span></a>
       <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now"><b>Chip in</b><span>Donate on GoFundMe</span></a>
     </div>
   </section>
@@ -611,7 +611,7 @@
     }
     var link = inviteLink(me);
     var first = me.trim().split(/\s+/)[0];
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Running a business here means slow city permits and red tape, and a landlord can end your lease or spike your rent with no notice. 125+ local businesses have signed on asking City Council to fix both. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 125+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
     box.innerHTML = '<h3>Your sign-up link</h3><p>For businesses you can\'t visit in person. Text it or paste it in an Instagram DM. When they sign up through it, it counts for you.</p>' +
       '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy for a DM</button></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
