@@ -216,6 +216,8 @@
         <h3>Pick a place</h3>
         <div class="panel">
           <ul>
+            <li><b>Go in person when you can.</b> Owners say yes to a face much more than a text.</li>
+            <li>Can't get there? Text or DM them <a href="#mylink">your sign-up link</a>, and ask if you can stop by to chat.</li>
             <li>Places you already go, since owners trust their regulars.</li>
             <li>Owners who've had landlord or permit trouble.</li>
             <li>Skip chains, franchises and big out-of-town landlord groups.</li>
@@ -259,7 +261,7 @@
             <li>Fill out <a href="/join?as=business">the sign-up form</a> together on your phone.</li>
             <li>Ask them to put your name on the form. That's how you get credit in the <a href="#race">Race to 200</a>.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
-            <li>Not ready today? <a href="#mylink">Text them your sign-up link</a> so they can do it later and it still counts for you.</li>
+            <li>Not ready today? <a href="#mylink">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
         </div>
       </li>
@@ -609,14 +611,14 @@
     }
     var link = inviteLink(me);
     var first = me.trim().split(/\s+/)[0];
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link;
-    box.innerHTML = '<h3>Your sign-up link</h3><p>Text it to any business, in any neighborhood. When they sign up through it, it counts for you.</p>' +
-      '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy link</button></div>' +
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    box.innerHTML = '<h3>Your sign-up link</h3><p>For businesses you can\'t visit in person. Text it or paste it in an Instagram DM. When they sign up through it, it counts for you.</p>' +
+      '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy for a DM</button></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
     document.getElementById('ml-copy').addEventListener('click', function () {
       var b = this;
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () {});
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy for a DM'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).then(done, function () {});
     });
     document.getElementById('ml-change').addEventListener('click', function () {
       try { localStorage.removeItem('bsbcCaptain'); localStorage.removeItem('bsbcCaptainEmail'); } catch (x) {}

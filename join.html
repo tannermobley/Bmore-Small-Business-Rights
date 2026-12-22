@@ -462,7 +462,7 @@ var LOADED = Date.now();
   }
   function share(){
     var first = val('name').trim().split(/\s+/)[0], link = myLink();
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link;
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
     location.href = 'sms:?&body=' + encodeURIComponent(msg);
   }
   function openPop(isBiz, isVol, isCaptain, hasQ){
