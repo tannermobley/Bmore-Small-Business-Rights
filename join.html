@@ -455,10 +455,15 @@ var LOADED = Date.now();
       TOOLKIT = 'https://bmoresmallbusinessrights.com/toolkit',
       JOIN = 'https://bmoresmallbusinessrights.com/join',
       IG = 'https://www.instagram.com/bmoresmallbizrights/';
+  // Volunteers get a sign-up link with their own name built in, so businesses they send it to count for them
+  function myLink(){
+    var n = val('name').replace(/\s+/g, ' ').trim();
+    return JOIN + (n ? '?from=' + encodeURIComponent(n).replace(/%20/g, '+') : '');
+  }
   function share(){
-    var msg = 'I just joined the Baltimore Small Business Coalition. We\'re pushing City Council to protect local shops. Join us: ' + JOIN;
-    if (navigator.share) { navigator.share({ title: 'Baltimore Small Business Coalition', text: msg, url: JOIN }).catch(function(){}); }
-    else { location.href = 'sms:?&body=' + encodeURIComponent(msg); }
+    var first = val('name').trim().split(/\s+/)[0], link = myLink();
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link;
+    location.href = 'sms:?&body=' + encodeURIComponent(msg);
   }
   function openPop(isBiz, isVol, isCaptain, hasQ){
     var steps = [];
@@ -468,7 +473,9 @@ var LOADED = Date.now();
       steps.push({ t: 'Follow us on Instagram', d: 'We post hearing dates there and shout out our members.', l: 'Follow @bmoresmallbizrights', h: IG });
       steps.push({ t: 'Tell your customers you joined', d: 'Post a story that you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
-    steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: share });
+    if (isVol) steps.unshift({ t: 'Text your sign-up link to a business', d: 'It has your name built in, so when they sign up it counts for you. We wrote the message.', l: 'Text it', fn: share });
+    else steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: function(){ location.href = 'sms:?&body=' + encodeURIComponent('I just joined the Baltimore Small Business Coalition, 125+ local businesses asking City Council to protect shops like ours. Sign on here: ' + JOIN); } });
+    if (isVol) { try { localStorage.setItem('bsbcCaptain', val('name').trim()); localStorage.setItem('bsbcCaptainEmail', val('email').trim()); } catch (x) {} }
     steps = steps.slice(0, 2);
     document.getElementById('popLead').textContent = hasQ
       ? 'One more thing while you\'re here. It takes a minute and helps more than anything else.'

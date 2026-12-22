@@ -140,6 +140,7 @@
   .mylink .row a, .mylink .row button { display:flex; align-items:center; justify-content:center; min-height:46px; font:inherit; font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; text-decoration:none; border:3px solid var(--ink); background:var(--white); color:var(--ink); cursor:pointer; }
   .mylink .row .go { background:var(--red); color:#fff; }
   .mylink form { display:flex; gap:8px; }
+  .ml-dupe p { background:var(--white); border:2px solid var(--ink); padding:10px; }
   .mylink input { flex:1; min-width:0; font:inherit; font-size:16px; border:3px solid var(--ink); padding:8px; }
   .mylink form button { font:inherit; font-family:var(--cond); font-weight:900; font-size:18px; text-transform:uppercase; border:3px solid var(--ink); background:var(--ink); color:var(--yellow); padding:6px 12px; cursor:pointer; }
   .mylink .lb-link { background:none; border:0; padding:0; font:inherit; font-size:14px; text-transform:none; text-decoration:underline; color:var(--ink); cursor:pointer; }
@@ -587,14 +588,28 @@
     if (!me) {
       box.innerHTML = '<h3>Your sign-up link</h3><p>Get a link with your name built in. Text it to any business, and when they sign up it counts for you.</p>' +
         '<form id="ml-form"><input id="ml-name" type="text" autocomplete="name" placeholder="Your full name" aria-label="Your full name"><button type="submit">Get my link</button></form>';
+      var save = function (v) { try { localStorage.setItem('bsbcCaptain', v); } catch (x) {} renderMyLink(); if (window.lbRender) window.lbRender(); };
+      var norm = function (s) { return String(s).toLowerCase().replace(/[^a-z]+/g, ' ').trim(); };
       document.getElementById('ml-form').addEventListener('submit', function (e) {
-        e.preventDefault(); var v = document.getElementById('ml-name').value.trim();
-        if (v) { try { localStorage.setItem('bsbcCaptain', v); } catch (x) {} renderMyLink(); if (window.lbRender) window.lbRender(); }
+        e.preventDefault(); var v = document.getElementById('ml-name').value.trim().replace(/\s+/g, ' ');
+        if (!v) return;
+        var btn = this.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
+        // Already have a link under a slightly different name? Point them to it instead of making a second one.
+        var check = window.BSBC_ENDPOINT ? fetch(window.BSBC_ENDPOINT + '?whois=' + encodeURIComponent(v)).then(function (r) { return r.json(); }) : Promise.resolve({});
+        check.then(function (d) {
+          var m = d && d.match;
+          if (!m || norm(m) === norm(v)) return save(m || v);
+          box.querySelector('#ml-form').outerHTML = '<div class="ml-dupe"><p><b>Looks like you already have a sign-up link as ' + esc(m) + '.</b> Use that one so all your sign-ups count together.</p>' +
+            '<div class="row"><button type="button" class="go" id="ml-yes">That\'s me</button><button type="button" id="ml-no">I\'m someone else</button></div></div>';
+          document.getElementById('ml-yes').addEventListener('click', function () { save(m); });
+          document.getElementById('ml-no').addEventListener('click', function () { save(v); });
+        }).catch(function () { save(v); });
       });
       return;
     }
     var link = inviteLink(me);
-    var msg = "Hi! I'm with the Baltimore Small Business Coalition. We're 125+ local businesses pushing City Council for a Small Business Bill of Rights. Here's the 2-minute form to sign on: " + link;
+    var first = me.trim().split(/\s+/)[0];
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. In Baltimore, a landlord can refuse to renew a lease for no reason or spike the rent with no notice, and it's legal. 125+ local businesses have signed on asking City Council to change that. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link;
     box.innerHTML = '<h3>Your sign-up link</h3><p>Text it to any business, in any neighborhood. When they sign up through it, it counts for you.</p>' +
       '<code>' + esc(link) + '</code><div class="row"><a class="go" href="sms:?&body=' + encodeURIComponent(msg) + '">Text it</a><button type="button" id="ml-copy">Copy link</button></div>' +
       '<p style="margin:10px 0 0"><button type="button" class="lb-link" id="ml-change">Not ' + esc(me.split(/\s+/)[0]) + '? Change name</button></p>';
