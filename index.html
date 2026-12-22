@@ -885,26 +885,6 @@ html { scroll-padding-top: 84px; }
   .hero2-ask { font-size: 22px; }
 }
 
-/* resources panel: the second front door */
-.hero2-in { grid-template-columns: 1.1fr 1fr; align-items: start; }
-.help-panel { background: #FFFFFF; border: 3px solid #1C1C1C; box-shadow: 8px 8px 0 #1C1C1C; padding: 22px 22px 18px; }
-.hp-label { margin: 0 0 8px; display: inline-block; background: #FAB829; border: 2px solid #1C1C1C; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: .05em; padding: 3px 9px 2px; }
-.help-panel h2 { margin: 4px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 36px; line-height: .95; color: #1C1C1C; }
-.hp-sub { margin: 8px 0 14px; font-size: 15.5px; color: #3D3D3D; line-height: 1.45; }
-.hp-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid #1C1C1C; }
-.hp-list li { border-bottom: 2px solid #1C1C1C; }
-.hp-list a { display: flex; align-items: center; gap: 12px; padding: 11px 4px; text-decoration: none; color: #1C1C1C; font-weight: 500; font-size: 16.5px; }
-.hp-list a:hover { background: #FFF2A8; }
-.hp-list .tico { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: #1C1C1C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.hp-list b { margin-left: auto; color: #D94F3D; font-size: 18px; }
-.hp-all { display: inline-block; margin-top: 14px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 20px; color: #FFFFFF; background: #1C1C1C; text-decoration: none; padding: 9px 14px; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #FAB829; }
-.hp-all:hover { background: #D94F3D; }
-@media (max-width: 760px) {
-  .hero2-in { grid-template-columns: 1fr; gap: 30px; }
-  .help-panel { box-shadow: 5px 5px 0 #1C1C1C; padding: 18px 16px 16px; }
-  .help-panel h2 { font-size: 32px; }
-  .hp-all { display: block; text-align: center; }
-}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -928,7 +908,6 @@ html { scroll-padding-top: 84px; }
 <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
 <ul class="nav-links" id="nav-links">
 <li><a href="#asks"><span data-lang="en">Our demands</span><span data-lang="es" lang="es">Lo que pedimos</span></a></li>
-<li><a href="#news"><span data-lang="en">In the news</span><span data-lang="es" lang="es">Noticias</span></a></li>
 <li><a href="/resources"><span data-lang="en">Business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a></li>
 <li class="nav-only-menu"><button type="button" class="nav-lang" onclick="setLang(document.body.classList.contains('es')?'en':'es');document.getElementById('nav-menu').click()"><span data-lang="en">Español</span><span data-lang="es" lang="es">English</span></button></li>
 </ul>
@@ -955,14 +934,9 @@ html { scroll-padding-top: 84px; }
 <button class="h2-btn h2-primary" onclick="openDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg><span data-lang="en">Send a letter</span><span data-lang="es" lang="es">Envía tu carta</span></button>
 <button class="h2-btn h2-secondary" onclick="openBizDrawer()"><svg class="ico" aria-hidden="true"><use href="#i-shop"/></svg><span data-lang="en">Own a business? Sign on</span><span data-lang="es" lang="es">¿Tienes un negocio? Únete</span></button>
 </div>
+<a class="help-line" href="/resources"><span data-lang="en">Need help with your business now? See free resources</span><span data-lang="es" lang="es">¿Necesitas ayuda con tu negocio ya? Mira los recursos gratis</span> &rarr;</a>
 </div>
-<aside class="help-panel" aria-labelledby="hp-title">
-<p class="hp-label"><span data-lang="en">For business owners</span><span data-lang="es" lang="es">Para dueños de negocios</span></p>
-<h2 id="hp-title"><span data-lang="en">Free help for your business</span><span data-lang="es" lang="es">Ayuda gratis para tu negocio</span></h2>
-<p class="hp-sub"><span data-lang="en">Grants, lease help, permits and more for Baltimore businesses, all in one place. What do you need?</span><span data-lang="es" lang="es">Subvenciones, ayuda con tu contrato, permisos y más para negocios de Baltimore, en un solo lugar. ¿Qué necesitas?</span></p>
-<ul class="hp-list"><li><a href="/resources?need=lease"><svg class="tico" aria-hidden="true"><use href="#t-lease"/></svg><span data-lang="en">Lease or landlord problem</span><span data-lang="es" lang="es">Problema con el contrato o arrendador</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=money"><svg class="tico" aria-hidden="true"><use href="#t-money"/></svg><span data-lang="en">Grants, loans and co-ops</span><span data-lang="es" lang="es">Subvenciones, préstamos y cooperativas</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=taxes"><svg class="tico" aria-hidden="true"><use href="#t-taxes"/></svg><span data-lang="en">Permits, licenses and taxes</span><span data-lang="es" lang="es">Permisos, licencias e impuestos</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=breakin"><svg class="tico" aria-hidden="true"><use href="#t-breakin"/></svg><span data-lang="en">Break-in, fire or flood</span><span data-lang="es" lang="es">Robo, incendio o inundación</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=start"><svg class="tico" aria-hidden="true"><use href="#t-start"/></svg><span data-lang="en">Just getting started</span><span data-lang="es" lang="es">Estoy empezando</span><b aria-hidden="true">&rarr;</b></a></li><li><a href="/resources?need=skills"><svg class="tico" aria-hidden="true"><use href="#t-skills"/></svg><span data-lang="en">Marketing and business skills</span><span data-lang="es" lang="es">Mercadeo y habilidades de negocio</span><b aria-hidden="true">&rarr;</b></a></li></ul>
-<a class="hp-all" href="/resources"><span data-lang="en">See all business resources</span><span data-lang="es" lang="es">Ver todos los recursos</span> &rarr;</a>
-</aside>
+<img class="hero2-art" src="assets/rowhouses.png" alt="" width="560" height="405">
 </div>
 
 </section>

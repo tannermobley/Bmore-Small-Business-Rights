@@ -261,6 +261,31 @@
   .jl-tile img { position: absolute; top: var(--pad); left: var(--pad); width: calc(100% - 2 * var(--pad)); height: calc(100% - 2 * var(--pad)); object-fit: contain; }
   @media (max-width: 700px) { .jl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .jl-tile:nth-child(n+9) { display: none; } .jl-tile { --pad: 5px; } .jl-label span { display: block; } .jl-label a { display: inline-block; margin: 4px 0 0; } }
   @media print { .join-logos { display: none; } }
+
+/* shared top bar (matches the homepage) */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700 800; src: url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-display: swap; }
+.site-bar-inner { gap: 18px; }
+.nav-links { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; align-items: center; gap: 4px; }
+.nav-links a { display: block; white-space: nowrap; padding: 8px 10px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #1C1C1C; text-decoration: none; border-bottom: 3px solid transparent; }
+.nav-links a:hover { border-bottom-color: #D94F3D; }
+.nav-links a[aria-current="page"] { border-bottom-color: #FAB829; }
+.nav-end { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-cta { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; color: #FFFFFF; background: #D94F3D; text-decoration: none; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 16px; }
+.nav-menu { display: none; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 16px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; padding: 6px 10px; cursor: pointer; }
+.nav-menu .bars, .nav-menu .bars::before, .nav-menu .bars::after { display: block; width: 16px; height: 2px; background: #1C1C1C; position: relative; content: ''; }
+.nav-menu .bars::before { position: absolute; top: -5px; } .nav-menu .bars::after { position: absolute; top: 5px; }
+@media (max-width: 760px) {
+  .site-bar-inner { position: relative; }
+  .site-bar .site-brand > span { display: none; }
+  .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; background: #FFFFFF; border-bottom: 3px solid #1C1C1C; }
+  .nav-links.open { display: flex; }
+  .nav-links li { border-top: 1px solid #DDD; }
+  .nav-links a { padding: 14px 20px; font-size: 20px; border-bottom: 0; }
+  .nav-links a[aria-current="page"] { background: #FAB829; }
+  .nav-end { margin-left: auto; gap: 8px; }
+  .nav-menu { display: inline-flex; }
+  .site-bar .a11y-btn { display: none; }
+}
 </style>
 </head>
 <body>
@@ -281,9 +306,17 @@
 <nav class="site-bar" aria-label="Site">
   <div class="site-bar-inner">
     <a class="site-brand" href="/" data-same=""><img src="assets/BSBC-favicon.png" alt=""><span><span class="sb-l">Baltimore Small</span> <span class="sb-l">Business Coalition</span></span></a>
-    <div class="lang" role="group" aria-label="Language / Idioma">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/#asks" data-same="" data-t="navDemands">Our demands</a></li>
+      <li><a href="/resources" data-same="" data-t="navResources" aria-current="page">Business resources</a></li>
+    </ul>
+    <div class="nav-end">
+      <a class="nav-cta" href="/join" data-same="" data-t="navJoin">Join</a>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button type="button" class="nav-menu" id="nav-menu" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span data-t="navMenu">Menu</span></button>
     </div>
   </div>
 </nav>
@@ -457,6 +490,7 @@ var T = {
     countAud: function (f, n) { return f ? f + " match your filter, plus " + n + " more open to everyone" : n + (n === 1 ? " resource" : " resources") + " open to everyone"; },
     contactLabel: "Contact us:",
     backSite: "\u2190 Back to home",
+    navDemands: "Our demands", navResources: "Business resources", navJoin: "Join", navMenu: "Menu",
     suggestText: "Don't see what you need, or had trouble finding something?",
     suggestBtn: "Let us know",
     suggestSubject: "Suggestion for the Resources page",
@@ -528,6 +562,7 @@ var T = {
     countAud: function (f, n) { return f ? f + " coinciden con su filtro, y " + n + " más abiertos para todos" : n + (n === 1 ? " recurso abierto" : " recursos abiertos") + " para todos"; },
     contactLabel: "Contáctenos:",
     backSite: "\u2190 Volver al inicio",
+    navDemands: "Lo que pedimos", navResources: "Recursos para negocios", navJoin: "Únete", navMenu: "Menú",
     suggestText: "¿No encuentra lo que necesita, o le costó encontrar algo?",
     suggestBtn: "Avísenos",
     suggestSubject: "Sugerencia para la página de Recursos",
@@ -1674,5 +1709,12 @@ window.addEventListener("beforeprint", function () {
 <script src="assets/members.js"></script>
 <script src="assets/tidy-text.js"></script>
 <script src="assets/email.js"></script>
+<script>
+(function () {
+  var b = document.getElementById('nav-menu'), l = document.getElementById('nav-links');
+  if (!b || !l) return;
+  b.addEventListener('click', function () { var o = l.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+})();
+</script>
 </body>
 </html>
