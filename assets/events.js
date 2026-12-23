@@ -10,22 +10,23 @@
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
-      link: '', photo: '/assets/events/potluck-2026.jpg', ours: true, recap: '' }
+      link: '', photo: '/assets/events/potluck-2026.jpg', ours: true, recap: '/recaps/holiday-potluck-2026' }
   ];
   var T = {
     en: { title: 'Events', intro: 'Coalition events plus workshops and hearings worth your time.', upcoming: 'Coming up', past: 'Past events',
           ours: 'BSBC event', partner: 'Partner event', more: 'Show {n} more', morePast: 'More past events', none: 'Nothing on the calendar right now. Get updates below so you hear about the next one.',
-          details: 'Details and RSVP', soon: 'Date TBA', tbaDay: 'TBA', notify: 'Notify me', ph: 'Email for the date', got: "You're on the list. We'll email you the date.", recap: 'See photos', next: 'Next BSBC event', see: 'See details' },
+          details: 'Details and RSVP', soon: 'Date TBA', tbaDay: 'TBA', notify: 'Notify me', ph: 'Email for the date', got: "You're on the list. We'll email you the date.", recap: 'Read the recap', next: 'Next BSBC event', see: 'See details' },
     es: { title: 'Eventos', intro: 'Eventos de la coalición y talleres y audiencias que valen la pena.', upcoming: 'Próximamente', past: 'Eventos pasados',
           ours: 'Evento de BSBC', partner: 'Evento aliado', more: 'Ver {n} más', morePast: 'Más eventos pasados', none: 'No hay nada en el calendario por ahora. Recibe noticias abajo para enterarte del próximo.',
-          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Avísenme', ph: 'Correo para la fecha', got: 'Listo. Te enviaremos la fecha por correo.', recap: 'Ver fotos', next: 'Próximo evento de BSBC', see: 'Ver detalles' }
+          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Avísenme', ph: 'Correo para la fecha', got: 'Listo. Te enviaremos la fecha por correo.', recap: 'Leer el resumen', next: 'Próximo evento de BSBC', see: 'Ver detalles' }
   };
   var events = SEED, sec = document.getElementById('events'), banner = document.getElementById('next-event');
   if (!sec) return;
 
   function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function safe(u) { return /^(https:\/\/|\/assets\/)/.test(u || '') ? u : ''; }
+  function safe(u) { return /^(https:\/\/|\/assets\/|\/recaps\/)/.test(u || '') ? u : ''; }
+  function ext(u) { return /^https:\/\//.test(u) && u.indexOf(location.host) < 0; }
   function day(e) { var p = String(e.date).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function when(e, l) {
     if (e.tba) { var m = day(e).toLocaleDateString(l === 'es' ? 'es-US' : 'en-US', { month: 'long' }); return m.charAt(0).toUpperCase() + m.slice(1) + ' · ' + T[l].soon; }
@@ -49,7 +50,7 @@
       '<h3>' + (link && !e.ours && !e.partner ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(title) + ' &rarr;</a>' : esc(title)) + '</h3><p class="ev-when">' + esc(when(e, l)) + (e.where ? ' · ' + esc(e.where) : '') + '</p>' +
       (blurb && (e.ours || e.partner) ? '<p class="ev-blurb">' + esc(blurb) + '</p>' : '') +
       (!past && e.tba && !link ? '<div class="ev-signup" data-ev="' + esc(e.title) + '"></div>' : '') +
-      (link && (e.ours || e.partner) ? '<a class="ev-link" href="' + esc(link) + '" target="_blank" rel="noopener" data-goatcounter-click="event-' + (past ? 'recap' : 'details') + '">' + esc(label) + ' &rarr;</a>' : '') +
+      (link && (e.ours || e.partner) ? '<a class="ev-link" href="' + esc(link) + '"' + (ext(link) ? ' target="_blank" rel="noopener"' : '') + ' data-goatcounter-click="event-' + (past ? 'recap' : 'details') + '">' + esc(label) + ' &rarr;</a>' : '') +
       '</div></div></article>';
   }
 
