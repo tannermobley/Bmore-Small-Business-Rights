@@ -10,7 +10,7 @@
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
-      link: '', photo: '/assets/events/potluck-2026.jpg', ours: true, recap: 'https://lightroom.adobe.com/shares/6bd36e8f504d47268e23e10bfde9e621' }
+      link: '', photo: '/assets/events/potluck-2026.jpg', ours: true, recap: '' }
   ];
   var T = {
     en: { title: 'Events', intro: 'Coalition events plus workshops and hearings worth your time.', upcoming: 'Coming up', past: 'Past events',
