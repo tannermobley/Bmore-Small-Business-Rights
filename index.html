@@ -449,6 +449,10 @@ flex-direction: column;
 .drawer-close:hover { color: #1C1C1C; }
 .sign-drawer h3 { font-size: 36px; color: #1C1C1C; margin-bottom: 6px; margin-top: 8px; line-height: .98; }
 .sign-drawer .form-sub-small { font-size: 13px; font-weight: 300; color: #666; margin-bottom: 20px; line-height: 1.55; }
+.sign-drawer .drawer-lede { font-size: 14px; color: #3D3D3D; margin-bottom: 12px; }
+.sign-drawer .drawer-proof { font-size: 14px; color: #1C1C1C; margin: 0 0 12px; padding: 6px 10px; background: #FFE7A8; border: 2px solid #1C1C1C; display: inline-block; }
+.sign-drawer .drawer-proof[hidden] { display: none; }
+.sign-drawer .drawer-proof b { font-weight: 700; }
 .sign-drawer label, .sidebar-form label { font-size: 12px; letter-spacing: .16em; color: #666; display: block; margin-bottom: 5px; margin-top: 12px; }
 .sign-drawer label:first-of-type, .sidebar-form label:first-of-type { margin-top: 0; }
 .sign-drawer input[type="text"], .sign-drawer input[type="email"],
@@ -1434,6 +1438,7 @@ function animateCount(target) {
 if (target <= 0 || target === shownCount) return;
 const el = document.getElementById('sig-count');
 document.getElementById('counter-bar').hidden = false;
+var dp = document.getElementById('drawer-proof'); if (dp) { dp.hidden = false; dp.querySelectorAll('.drawer-n').forEach(function (x) { x.textContent = target.toLocaleString(); }); }
 var fp = document.getElementById('form-proof'); if (fp) { fp.hidden = false; document.getElementById('form-proof-n').textContent = target.toLocaleString(); }
 GOAL = letterGoal(target);
 var pw = document.getElementById('progress-wrap'); pw.setAttribute('aria-valuemax', GOAL); pw.setAttribute('aria-label', 'Letters sent toward the goal of ' + GOAL);
@@ -1541,7 +1546,7 @@ if (cs.display === 'table-cell') { el.style.setProperty('display', 'block', 'imp
 });
 root.querySelectorAll('h1, h2, h3, h4').forEach(function (h) {
 var t = h.textContent.trim().toLowerCase();
-if (t === 'take action' || t.indexOf('tell baltimore city council') === 0) h.classList.add('an-hide');
+if (t === 'take action' || t.indexOf('tell baltimore city council') === 0 || t.indexOf('save baltimore') === 0) h.classList.add('an-hide');
 });
 }
 (function waitForTidy(tries) {
@@ -1692,7 +1697,9 @@ if (q) setLang(q); else if (saved === 'es') setLang('es');
 <div class="sign-drawer" id="sign-drawer" role="dialog" aria-modal="true" aria-label="Write Your Councilmember" inert>
 <button class="drawer-close" aria-label="Close" onclick="closeDrawer()">✕</button>
 <h3><span data-lang="en">Write Your Councilmember</span><span data-lang="es" lang="es">Escríbele a tu Concejal</span></h3>
-<p class="form-sub-small"><span data-lang="en">Your letter goes straight to your own Baltimore City Council member.</span><span data-lang="es" lang="es">Tu carta llega directamente a tu concejal de Baltimore. El formulario está en inglés.</span></p>
+<p class="form-sub-small drawer-lede"><span data-lang="en">Shops across Baltimore are getting squeezed by surprise rent hikes and slow city permits. Your letter asks your own council member to back the Small Business Bill of Rights, and council members notice when people from their district write in.</span><span data-lang="es" lang="es">Los negocios de Baltimore están sufriendo por aumentos sorpresa de renta y permisos lentos de la ciudad. Tu carta le pide a tu concejal que apoye la Carta de Derechos para Pequeños Negocios, y los concejales prestan atención cuando les escribe gente de su propio distrito.</span></p>
+<p class="drawer-proof" id="drawer-proof" hidden><span data-lang="en"><b class="drawer-n"></b> neighbors have already sent theirs.</span><span data-lang="es" lang="es"><b class="drawer-n"></b> vecinos ya enviaron la suya.</span></p>
+<p class="form-sub-small drawer-ease"><span data-lang="en">The letter is already written, so it takes about 2 minutes. We ask for your address only so it reaches the right council member.</span><span data-lang="es" lang="es">La carta ya está escrita, así que toma unos 2 minutos. Solo pedimos tu dirección para que llegue a tu concejal. El formulario está en inglés.</span></p>
 <div id="drawer-an-slot"></div>
 </div>
 <div class="gfm-overlay" id="gfm-overlay" onclick="closeGfm(event)">
