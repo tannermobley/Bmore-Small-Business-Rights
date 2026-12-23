@@ -34,7 +34,7 @@
   .bar .print:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
   .tabs { position:sticky; top:var(--bar); z-index:49; background:var(--ink); height:var(--tabs); }
   .tabs .wrap { display:grid; grid-template-columns:repeat(5,1fr); height:100%; padding:0; }
-  .tabs a { display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-family:var(--cond); font-weight:800; font-size:18px; border-bottom:4px solid transparent; }
+  .tabs a { display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-family:var(--cond); font-weight:800; font-size:19px; line-height:1.05; text-align:center; padding:0 4px; border-bottom:4px solid transparent; }
   .tabs a[aria-current="true"] { color:var(--yellow); border-bottom-color:var(--yellow); }
 
   .hero { padding:22px 0 4px; }
@@ -225,7 +225,7 @@
     * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
   @media (max-width:380px) { .dock .btn { font-size:17px; } }
-  @media (max-width:360px) { .links { grid-template-columns:1fr; } .links a:last-child:nth-child(odd) { grid-column:auto; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:16px; } }
+  @media (max-width:360px) { .links { grid-template-columns:1fr; } .links a:last-child:nth-child(odd) { grid-column:auto; } .finish { grid-template-columns:1fr; } .finish img { display:none; } .tabs a { font-size:17px; } }
   .sheet { position:fixed; inset:0; z-index:100; display:none; flex-direction:column; background:rgba(28,28,28,.55); }
   .sheet.open { display:flex; }
   .sheet-box { margin-top:auto; height:calc(100% - 28px); background:var(--white); border-top:3px solid var(--ink); display:flex; flex-direction:column; }
@@ -249,10 +249,10 @@
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#prep">Prep</a>
+    <a href="#prep">Before</a>
     <a href="#visit">Visit</a>
-    <a href="#race">Race</a>
-    <a href="#next">Next</a>
+    <a href="#race">Goal</a>
+    <a href="#next">After</a>
     <a href="#links">Links</a>
   </div>
 </nav>
@@ -439,8 +439,8 @@
   </section>
 
   <section id="next">
-    <h2 class="h2">Next steps</h2>
-    <p class="lede">What to show an owner after they sign on, and ways to go further. Tap a topic.</p>
+    <h2 class="h2">After the visit</h2>
+    <p class="lede">What to show an owner once they sign on, plus ways to go further. Tap a topic.</p>
     <div class="acc">
       <details id="members">
         <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5z"/><path d="M6 13v7h12v-7M10 20v-4h4v4"/></svg></span><b>For the business</b><span>Show the owner once they sign up</span></summary>
