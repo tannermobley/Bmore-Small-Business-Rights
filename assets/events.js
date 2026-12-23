@@ -7,7 +7,7 @@
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
-      link: '', photo: '', ours: true, recap: '' }
+      link: '', photo: '/assets/events/potluck-2026.jpg', ours: true, recap: '' }
   ];
   var T = {
     en: { title: 'Events', intro: 'Coalition events plus workshops and hearings worth your time.', upcoming: 'Coming up', past: 'Past events',
@@ -22,7 +22,7 @@
 
   function lang() { return document.documentElement.lang === 'es' ? 'es' : 'en'; }
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function safe(u) { return /^https:\/\//.test(u || '') ? u : ''; }
+  function safe(u) { return /^(https:\/\/|\/assets\/)/.test(u || '') ? u : ''; }
   function day(e) { var p = String(e.date).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function when(e, l) {
     var d = day(e), s = d.toLocaleDateString(l === 'es' ? 'es-US' : 'en-US', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -34,14 +34,17 @@
     var t = T[l], title = (l === 'es' && e.title_es) || e.title, blurb = (l === 'es' && e.blurb_es) || e.blurb;
     var link = past ? safe(e.recap) : safe(e.link), label = past ? t.recap : t.details, d = day(e);
     var photo = safe(e.photo);
-    return '<article class="ev' + (e.ours ? ' ev-ours' : '') + (past ? ' ev-past' : '') + '">' +
-      (photo ? '<img class="ev-photo" src="' + esc(photo) + '" alt="" loading="lazy">' :
+    var wide = photo && e.ours, alt = l === 'es' ? 'Fotos de ' + title : 'Photo from ' + title;
+    return '<article class="ev' + (e.ours ? ' ev-ours' : '') + (past ? ' ev-past' : '') + (wide ? ' ev-wide' : '') + '">' +
+      (wide ? '<img class="ev-hero" src="' + esc(photo) + '" alt="' + esc(alt) + '" loading="lazy">' : '') +
+      '<div class="ev-row">' +
+      (photo && !wide ? '<img class="ev-photo" src="' + esc(photo) + '" alt="" loading="lazy">' :
         '<div class="ev-date" aria-hidden="true"><span>' + esc(d.toLocaleDateString(l === 'es' ? 'es-US' : 'en-US', { month: 'short' })) + '</span><b>' + d.getDate() + '</b></div>') +
       '<div class="ev-body">' + (e.ours ? '<span class="ev-tag">' + esc(t.ours) + '</span>' : '') +
       '<h3>' + esc(title) + '</h3><p class="ev-when">' + esc(when(e, l)) + (e.where ? ' · ' + esc(e.where) : '') + '</p>' +
       (blurb ? '<p class="ev-blurb">' + esc(blurb) + '</p>' : '') +
       (link ? '<a class="ev-link" href="' + esc(link) + '" target="_blank" rel="noopener" data-goatcounter-click="event-' + (past ? 'recap' : 'details') + '">' + esc(label) + ' &rarr;</a>' : '') +
-      '</div></article>';
+      '</div></div></article>';
   }
 
   function render() {

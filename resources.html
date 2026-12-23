@@ -327,19 +327,20 @@ header h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: .92; text-shadow
 .events h2{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;margin:0 0 6px;text-shadow:3px 3px 0 var(--yellow);}
 .ev-intro{margin:0 0 14px;}
 .ev-head{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:1.2rem;margin:20px 0 10px;}
-.ev{display:flex;gap:14px;background:#fff;border:2px solid var(--ink);padding:14px;margin-bottom:12px;}
+.ev{display:block;background:#fff;border:2px solid var(--ink);padding:14px;margin-bottom:12px;}
 .ev-ours{background:#FFF4D6;border-width:3px;box-shadow:6px 6px 0 var(--red);}
 .ev-date{flex:0 0 64px;height:68px;background:var(--sky);border:2px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--cond);text-transform:uppercase;font-weight:800;line-height:1;}
 .ev-ours .ev-date{background:var(--red);color:#fff;}
 .ev-date span{font-size:15px;}.ev-date b{font-size:30px;}
 .ev-photo{flex:0 0 96px;width:96px;height:96px;object-fit:cover;border:2px solid var(--ink);}
-.ev-body{min-width:0;}
+.ev-row{display:flex;gap:14px;}.ev-body{min-width:0;}
+.ev-hero{display:block;width:calc(100% + 28px);margin:-14px -14px 14px;aspect-ratio:3/2;object-fit:cover;border-bottom:3px solid var(--ink);}
 .ev-tag{display:inline-block;font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.04em;background:var(--red);color:#fff;padding:2px 8px;margin-bottom:6px;}
 .ev h3{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:1.35rem;line-height:1.05;margin:0 0 4px;}
 .ev-when{margin:0 0 6px;font-weight:600;font-size:15px;}
 .ev-blurb{margin:0 0 8px;font-size:15px;}
 .ev-link{display:inline-block;font-weight:700;color:var(--ink);min-height:44px;line-height:44px;}
-.ev-past{opacity:.92;}
+
 .ev-past.ev-ours{box-shadow:4px 4px 0 var(--ink);}
 .ev-none{background:#fff;border:2px dashed var(--ink);padding:14px;margin:0 0 12px;}
 @media print{#next-event,.events{display:none;}}
