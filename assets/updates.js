@@ -11,7 +11,10 @@
       btn: 'Sign me up', one: 'Yes, send me updates',
       to: 'We\'ll send them to {e}.',
       done: "You're on the list. Thanks!", bad: 'Enter a valid email.',
-      err: "That didn't go through. Try again, or email bmoresmallbizrights@gmail.com."
+      err: "That didn't go through. Try again, or email bmoresmallbizrights@gmail.com.",
+      cell: 'Cell (optional)', txt: 'Text me campaign updates too',
+      legal: 'I agree to get recurring texts from the Baltimore Small Business Coalition about hearings, votes and ways to help. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Not required to sign up.',
+      needcell: 'Add your cell number to get texts.', badcell: 'Enter a 10-digit cell number.'
     },
     es: {
       h: 'Recibe noticias de la campaña',
@@ -21,7 +24,10 @@
       btn: 'Inscríbeme', one: 'Sí, envíenme noticias',
       to: 'Las enviaremos a {e}.',
       done: '¡Listo! Ya estás en la lista.', bad: 'Escribe un correo válido.',
-      err: 'No se pudo enviar. Inténtalo de nuevo o escribe a bmoresmallbizrights@gmail.com.'
+      err: 'No se pudo enviar. Inténtalo de nuevo o escribe a bmoresmallbizrights@gmail.com.',
+      cell: 'Celular (opcional)', txt: 'También envíenme mensajes de texto',
+      legal: 'Acepto recibir mensajes de texto recurrentes de Baltimore Small Business Coalition sobre audiencias, votaciones y formas de ayudar. La frecuencia varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar o HELP para ayuda. No es obligatorio para inscribirte.',
+      needcell: 'Escribe tu celular para recibir mensajes de texto.', badcell: 'Escribe un número de celular de 10 dígitos.'
     }
   };
   var css =
@@ -34,9 +40,14 @@
     '.upd input:focus{outline:3px solid #FAB829;outline-offset:1px;}' +
     '.upd button{font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:10px 18px;min-height:44px;border:2px solid #1C1C1C;background:#D94F3D;color:#FFFFFF;cursor:pointer;flex:0 0 auto;}' +
     '.upd button:hover{background:#B83D2D;}.upd button:disabled{opacity:.6;cursor:default;}' +
-    '.upd .upd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}' +
+    'div.upd label,div.upd input{margin:0;}.upd .upd-chk input{margin-top:2px;}.upd .upd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}' +
     '.upd .upd-msg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:1.2em;}' +
     '.upd .upd-to{font-size:13px;color:#3D3D3D;margin:8px 0 0;}' +
+    '.upd .upd-sms label{flex:none;}.upd .upd-sms{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;margin-top:4px;}' +
+    '.upd .upd-sms .upd-cellwrap{display:flex;flex-direction:column;gap:4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;max-width:260px;}' +
+    '.upd .upd-chk{display:flex;flex-direction:row;align-items:flex-start;gap:8px;font:600 14px Lexend,sans-serif;text-transform:none;letter-spacing:0;flex:none;}' +
+    '.upd .upd-chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#D94F3D;}' +
+    'div.upd p.upd-legal{font-size:11px;line-height:1.4;color:#3D3D3D;margin:0;}' +
     '.upd.compact{box-shadow:none;padding:14px 16px;background:#FFF6DC;}.upd.compact h4{font-size:20px;}.upd.compact p{font-size:14px;}';
   var styled = false;
   function lang() { return (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 || (document.body && document.body.classList.contains('es')) ? 'es' : 'en'; }
@@ -55,7 +66,9 @@
         '<label for="' + id + 'f"><span class="upd-lf"></span><input id="' + id + 'f" name="first" type="text" autocomplete="given-name" maxlength="60"></label>' +
         '<label for="' + id + 'e"><span class="upd-le"></span><input id="' + id + 'e" name="email" type="email" autocomplete="email" required></label>') +
       '<span class="upd-hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></span>' +
-      '<button type="submit"></button></form>' +
+      '<div class="upd-sms"><label class="upd-cellwrap" for="' + id + 'c"><span class="upd-lc"></span><input id="' + id + 'c" name="phone" type="tel" autocomplete="tel" maxlength="20"></label>' +
+      '<label class="upd-chk" for="' + id + 'x"><input id="' + id + 'x" name="textok" type="checkbox"><span class="upd-lt"></span></label>' +
+      '<p class="upd-legal"></p></div><button type="submit"></button></form>' +
       (email ? '<p class="upd-to"></p>' : '') +
       '<p class="upd-msg" aria-live="polite"></p>';
     var m = { el: el, opts: opts, email: email, done: false };
@@ -65,6 +78,7 @@
       var lf = el.querySelector('.upd-lf'); if (lf) lf.textContent = t('first');
       var le = el.querySelector('.upd-le'); if (le) le.textContent = t('email');
       var to = el.querySelector('.upd-to'); if (to) to.textContent = t('to').replace('{e}', email);
+      el.querySelector('.upd-lc').textContent = t('cell'); el.querySelector('.upd-lt').textContent = t('txt'); el.querySelector('.upd-legal').textContent = t('legal');
       if (!m.done) el.querySelector('button').textContent = email ? t('one') : t('btn');
       else el.querySelector('.upd-msg').textContent = t('done');
     }
@@ -75,9 +89,13 @@
       var f = e.target, msg = el.querySelector('.upd-msg'), btn = f.querySelector('button');
       var addr = email || (f.email.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)) { msg.textContent = t('bad'); if (f.email) f.email.focus(); return; }
+      var ph = (f.phone.value || '').replace(/\D/g, ''); if (ph.length === 11 && ph[0] === '1') ph = ph.slice(1);
+      if (f.textok.checked && !ph) { msg.textContent = t('needcell'); f.phone.focus(); return; }
+      if (f.textok.checked && ph.length !== 10) { msg.textContent = t('badcell'); f.phone.focus(); return; }
       if (!endpoint()) { msg.textContent = t('err'); return; }
       btn.disabled = true; msg.textContent = '';
       var data = new URLSearchParams({ form: 'updates', email: addr, first: (f.first && f.first.value) || opts.first || '', source: opts.source || 'site', website: f.website.value, t: String(Math.round(performance.now())) });
+      if (f.textok.checked) { data.append('phone', ph); data.append('textok', 'Yes'); data.append('consent', t('txt') + '. ' + t('legal')); }
       fetch(endpoint(), { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
         if (!r || !r.ok) throw new Error('failed');
         m.done = true; f.hidden = true; var to = el.querySelector('.upd-to'); if (to) to.hidden = true;

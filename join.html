@@ -156,7 +156,8 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
       <span class="label-box cond">About you</span>
       <div class="field"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="phone">Phone</label><span class="hint">Optional. We only text you to coordinate events you're helping with.</span><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="phone">Phone</label><span class="hint">Optional. We only use it to coordinate things you're helping with, unless you check the box below.</span><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label class="check" style="display:flex;gap:8px;align-items:flex-start;font-weight:600;text-transform:none;letter-spacing:0"><input type="checkbox" id="textok" style="width:20px;height:20px;margin-top:2px;flex:none"> <span id="textokLabel">Text me campaign updates too</span></label><span class="hint" id="textokLegal">I agree to get recurring texts from the Baltimore Small Business Coalition about hearings, votes and ways to help. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Not required to sign up.</span></div>
       <div class="field"><label for="neighborhood">Neighborhood <span class="req">*</span></label><span class="hint">Where you live, or where your business or group is. Start typing to pick from the list.</span><input id="neighborhood" name="neighborhood" type="text" data-hood required></div>
       <div class="field" id="identityField"><span class="q">Which best describes you? <span class="req">*</span></span><span class="hint">Pick all that apply.</span>
         <div class="opts">
@@ -456,6 +457,7 @@ var LOADED = Date.now();
     var p = path();
     var ids = checked('identity').filter(function(v){ return v !== 'Other'; });
     if (document.getElementById('idOther').checked) ids.push('Other: ' + (val('identityOther') || 'not specified'));
+    if (document.getElementById('textok').checked && val('phone').replace(/\D/g, '').length < 10) { err.textContent = 'Add your cell number to get texts, or uncheck the box.'; err.classList.remove('hidden'); document.getElementById('phone').focus(); return; }
     btn.disabled = true; btn.textContent = 'Sending…';
     readLogo().then(function(logo){
       var data = new URLSearchParams({
@@ -467,6 +469,7 @@ var LOADED = Date.now();
         heard: val('heard'), invited: val('invited'),
         logoData: logo ? logo.data : '', logoName: logo ? logo.name : '', logoType: logo ? logo.type : ''
       });
+      if (document.getElementById('textok').checked) { data.append('textok', 'Yes'); data.append('consent', document.getElementById('textokLabel').textContent + '. ' + document.getElementById('textokLegal').textContent); }
       data.append('t', String(Date.now() - LOADED));
       return fetch(ENDPOINT, { method: 'POST', body: data });
     }).then(function(res){ return res.json(); }).then(function(r){
