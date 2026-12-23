@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Share to your story | Baltimore Small Business Coalition</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="assets/BSBC-favicon.png?v=2">
+<meta name="description" content="Make a story graphic to share the Baltimore Small Business Coalition.">
+<link rel="icon" type="image/png" href="assets/bsbc-icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
 @font-face{font-family:'BSBC Condensed';src:url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype');font-weight:800;}
 :root{--sky:#C8E6F5;--amber:#FAB829;--coral:#E8895F;--red:#D94F3D;--ink:#1C1C1C;}
@@ -21,9 +23,11 @@ button,a.btn{display:block;width:100%;max-width:360px;margin:0 auto 12px;padding
 .tip{font-size:15px;background:#FFF2A8;border:2px solid var(--ink);padding:10px 12px;max-width:360px;margin:16px auto 0;text-align:left;}
 .hidden{display:none!important;}
 </style>
+<style>.skip-link{position:absolute;left:8px;top:-60px;z-index:3000;background:#FAB829;color:#1C1C1C;border:2px solid #1C1C1C;padding:10px 14px;font:700 16px/1 Arial,sans-serif;text-decoration:none;}.skip-link:focus{top:8px;}</style>
 </head>
 <body>
-<main>
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main">
   <h1>Share it to your story</h1>
   <p id="msg">Making your graphic…</p>
   <img id="preview" class="preview hidden" alt="Your story graphic">
@@ -168,6 +172,7 @@ var MEMBERS = [["assets/businesses/blue%20moon.png", "Blue Moon Cafe", ""], ["as
   }
 })();
 </script>
+<script>window.goatcounter={path:function(p){var u=p.split('?'),q=(u[1]||'').split('&').filter(function(x){return x&&!/^(ref|letter|utm_[a-z]+)=/.test(x);});return u[0]+(q.length?'?'+q.join('&'):'');}};</script>
 <script data-goatcounter="https://bsbc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

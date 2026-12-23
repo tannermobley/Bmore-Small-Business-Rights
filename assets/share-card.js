@@ -139,6 +139,8 @@
     '.sc-share{background:#D94F3D;color:#FFFFFF;}' +
     '.sc-dl{background:#FFFFFF;color:#1C1C1C;}' +
     '.sc-note{font-size:14px;font-weight:600;min-height:1.2em;}' +
+    '.sc-gfm{margin-top:18px;border-top:2px solid #1C1C1C;padding-top:14px;}.sc-gfm[hidden]{display:none;}.sc-gfm p{margin:0 0 10px;}' +
+    'a.sc-gfm-b{background:#FAB829;color:#1C1C1C;text-decoration:none;box-sizing:border-box;}' +
     '.sc-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border:2px solid #1C1C1C;background:#FFFFFF;font-size:20px;line-height:1;cursor:pointer;}' +
     '.sc-open{display:inline-block;margin-top:14px;background:none;border:none;color:#FAB829;font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 0;}' +
     '@media (max-width:640px){.sc-modal{grid-template-columns:1fr;padding:18px;gap:14px;}.sc-modal canvas{width:58%;margin:0 auto;}.sc-modal h3{font-size:28px;}}';
@@ -151,7 +153,7 @@
       '<canvas width="' + W + '" height="' + H + '" role="img"></canvas>' +
       '<div><button type="button" class="sc-x"></button><h3 id="sc-title"></h3><p class="sc-lead"></p>' +
       '<label for="sc-hood"></label><input id="sc-hood" type="text" maxlength="32" autocomplete="off">' +
-      '<button type="button" class="sc-btn sc-share"></button><button type="button" class="sc-btn sc-dl"></button><p class="sc-note" aria-live="polite"></p><div class="sc-upd" hidden></div></div></div>';
+      '<button type="button" class="sc-btn sc-share"></button><button type="button" class="sc-btn sc-dl"></button><p class="sc-note" aria-live="polite"></p><div class="sc-upd" hidden></div><div class="sc-gfm" hidden><p class="sc-gfm-t"></p><a class="sc-btn sc-gfm-b" target="_blank" rel="noopener" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" data-goatcounter-click="donate-after-letter"></a></div></div></div>';
     document.body.appendChild(overlay);
     canvas = overlay.querySelector('canvas');
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
@@ -182,6 +184,8 @@
     overlay.querySelector('#sc-hood').placeholder = t.ph;
     overlay.querySelector('.sc-dl').textContent = t.dl;
     overlay.querySelector('.sc-share').textContent = t.share;
+    overlay.querySelector('.sc-gfm-t').textContent = es() ? 'Somos voluntarios. ¿Puedes aportar $10 para imprimir letreros y llevar a más dueños a la alcaldía?' : 'We\'re all volunteers. Can you chip in $10 to print window signs and get more owners to City Hall?';
+    overlay.querySelector('.sc-gfm-b').textContent = es() ? 'Contribuir en GoFundMe' : 'Chip in on GoFundMe';
     overlay.querySelector('.sc-x').setAttribute('aria-label', t.close); overlay.querySelector('.sc-x').textContent = '✕';
     canvas.setAttribute('aria-label', t.alt);
     var b = document.querySelector('.sc-open'); if (b) b.textContent = t.open;
@@ -200,6 +204,8 @@
       up.hidden = false; up.setAttribute('data-done', '1'); up.style.marginTop = '16px';
       window.BSBC_updates.mount(up, { source: 'letter thank-you', email: who.email, first: who.first, compact: true });
     }
+    var g = overlay.querySelector('.sc-gfm');
+    if (state.letterNo) { g.hidden = false; try { sessionStorage.setItem('gfmSeen', '1'); } catch (e) {} }
     setTimeout(function () { overlay.querySelector('#sc-hood').focus(); }, 50);
   }
   function close() { overlay.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }

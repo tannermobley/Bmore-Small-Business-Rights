@@ -46,8 +46,8 @@
     '.upd .upd-sms label{flex:none;}.upd .upd-sms{flex:1 1 100%;display:flex;flex-direction:column;gap:6px;margin-top:4px;}' +
     '.upd .upd-sms .upd-cellwrap{display:flex;flex-direction:column;gap:4px;font:700 13px "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;max-width:260px;}' +
     '.upd .upd-chk{display:flex;flex-direction:row;align-items:flex-start;gap:8px;font:600 14px Lexend,sans-serif;text-transform:none;letter-spacing:0;flex:none;}' +
-    '.upd .upd-chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#D94F3D;}' +
-    'div.upd p.upd-legal{font-size:11px;line-height:1.4;color:#3D3D3D;margin:0;}' +
+    '.upd .upd-chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;padding:0;flex:none;accent-color:#D94F3D;}' +
+    'div.upd p.upd-legal{font-size:12.5px;line-height:1.4;color:#3D3D3D;margin:0;}' +
     '.upd.compact{box-shadow:none;padding:14px 16px;background:#FFF6DC;}.upd.compact h4{font-size:20px;}.upd.compact p{font-size:14px;}';
   var styled = false;
   function lang() { return (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 || (document.body && document.body.classList.contains('es')) ? 'es' : 'en'; }

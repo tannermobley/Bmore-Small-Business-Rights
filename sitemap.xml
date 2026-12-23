@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bmoresmallbusinessrights.com/</loc><lastmod>2026-12-21</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://bmoresmallbusinessrights.com/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bmoresmallbusinessrights.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bmoresmallbusinessrights.com/?lang=es"/></url>
+  <url><loc>https://bmoresmallbusinessrights.com/?lang=es</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bmoresmallbusinessrights.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bmoresmallbusinessrights.com/?lang=es"/></url>
+  <url><loc>https://bmoresmallbusinessrights.com/join</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://bmoresmallbusinessrights.com/resources</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://bmoresmallbusinessrights.com/links</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://bmoresmallbusinessrights.com/press</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://bmoresmallbusinessrights.com/privacy</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

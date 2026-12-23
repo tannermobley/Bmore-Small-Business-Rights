@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://bmoresmallbusinessrights.com/join">
 <meta property="og:image" content="https://bmoresmallbusinessrights.com/assets/og-campaign.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="assets/BSBC-favicon.png?v=2">
+<link rel="icon" type="image/png" href="assets/bsbc-icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lexend:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--sky:#C8E6F5;--sky-deep:#A8D4EC;--amber:#FAB829;--coral:#E8895F;--red:#D94F3D;--ink:#1C1C1C;--white:#FFFFFF;--hl:#FFF2A8;}
@@ -123,13 +124,13 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <body>
 <nav class="site-bar" aria-label="Site">
   <div class="site-bar-inner">
-    <a class="site-brand" href="/"><img src="assets/BSBC-favicon.png?v=2" alt=""><span>Baltimore Small Business Coalition</span></a>
+    <a class="site-brand" href="/"><img src="assets/bsbc-logo-256.png" alt=""><span>Baltimore Small Business Coalition</span></a>
   </div>
 </nav>
 
 <header class="hero-wrap">
 <div class="hero">
-    <img src="assets/BSBC-favicon.png?v=2" alt="Baltimore Small Business Coalition logo">
+    <img src="assets/bsbc-logo-256.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Join the</span>coalition</h1>
     <p class="hero-about">We're 125+ Baltimore small businesses pushing City Council to pass a Small Business Bill of Rights. Slow city permits make it hard to open a shop, and landlords can lock one out overnight. We want both fixed so neighborhood businesses can open and stay open. <a href="/#asks">Read our demands</a></p>
     <p>Sign on your business or group, volunteer, or both. It takes about two minutes.</p>
@@ -138,7 +139,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <div class="cf-stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
-<main>
+<main id="main">
 
   <form id="join" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -474,6 +475,7 @@ var LOADED = Date.now();
       return fetch(ENDPOINT, { method: 'POST', body: data });
     }).then(function(res){ return res.json(); }).then(function(r){
       if (!r || !r.ok) throw new Error(r && r.error || 'failed');
+      try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'join-sent',title:'join-sent',event:true});}catch(e){}
       form.classList.add('hidden');
       var isVol = p === 'volunteer' || p === 'both', isBiz = p === 'business' || p === 'both';
       document.querySelectorAll('.vol-next').forEach(function(a){ a.classList.toggle('hidden', !isVol); });
@@ -550,6 +552,7 @@ var LOADED = Date.now();
 </script>
 <script src="assets/members.js"></script>
 <script src="assets/tidy-text.js"></script>
+<script>window.goatcounter={path:function(p){var u=p.split('?'),q=(u[1]||'').split('&').filter(function(x){return x&&!/^(ref|letter|utm_[a-z]+)=/.test(x);});return u[0]+(q.length?'?'+q.join('&'):'');}};</script>
 <script data-goatcounter="https://bsbc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
