@@ -14,7 +14,7 @@
       err: "That didn't go through. Try again, or email bmoresmallbizrights@gmail.com.",
       cell: 'Cell (optional)', txt: 'Text me campaign updates too',
       legal: 'I agree to get recurring texts from the Baltimore Small Business Coalition about hearings, votes and ways to help. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. Not required to sign up.',
-      needcell: 'Add your cell number to get texts.', badcell: 'Enter a 10-digit cell number.'
+      priv: 'Privacy policy', needcell: 'Add your cell number to get texts.', badcell: 'Enter a 10-digit cell number.'
     },
     es: {
       h: 'Recibe noticias de la campaña',
@@ -27,7 +27,7 @@
       err: 'No se pudo enviar. Inténtalo de nuevo o escribe a bmoresmallbizrights@gmail.com.',
       cell: 'Celular (opcional)', txt: 'También envíenme mensajes de texto',
       legal: 'Acepto recibir mensajes de texto recurrentes de Baltimore Small Business Coalition sobre audiencias, votaciones y formas de ayudar. La frecuencia varía. Pueden aplicarse tarifas de mensajes y datos. Responde STOP para cancelar o HELP para ayuda. No es obligatorio para inscribirte.',
-      needcell: 'Escribe tu celular para recibir mensajes de texto.', badcell: 'Escribe un número de celular de 10 dígitos.'
+      priv: 'Política de privacidad', needcell: 'Escribe tu celular para recibir mensajes de texto.', badcell: 'Escribe un número de celular de 10 dígitos.'
     }
   };
   var css =
@@ -78,7 +78,7 @@
       var lf = el.querySelector('.upd-lf'); if (lf) lf.textContent = t('first');
       var le = el.querySelector('.upd-le'); if (le) le.textContent = t('email');
       var to = el.querySelector('.upd-to'); if (to) to.textContent = t('to').replace('{e}', email);
-      el.querySelector('.upd-lc').textContent = t('cell'); el.querySelector('.upd-lt').textContent = t('txt'); el.querySelector('.upd-legal').textContent = t('legal');
+      el.querySelector('.upd-lc').textContent = t('cell'); el.querySelector('.upd-lt').textContent = t('txt'); var lg = el.querySelector('.upd-legal'); lg.textContent = t('legal') + ' '; var pl = document.createElement('a'); pl.href = '/privacy'; pl.target = '_blank'; pl.style.color = 'inherit'; pl.textContent = t('priv'); lg.appendChild(pl);
       if (!m.done) el.querySelector('button').textContent = email ? t('one') : t('btn');
       else el.querySelector('.upd-msg').textContent = t('done');
     }
