@@ -151,7 +151,7 @@
       '<canvas width="' + W + '" height="' + H + '" role="img"></canvas>' +
       '<div><button type="button" class="sc-x"></button><h3 id="sc-title"></h3><p class="sc-lead"></p>' +
       '<label for="sc-hood"></label><input id="sc-hood" type="text" maxlength="32" autocomplete="off">' +
-      '<button type="button" class="sc-btn sc-share"></button><button type="button" class="sc-btn sc-dl"></button><p class="sc-note" aria-live="polite"></p></div></div>';
+      '<button type="button" class="sc-btn sc-share"></button><button type="button" class="sc-btn sc-dl"></button><p class="sc-note" aria-live="polite"></p><div class="sc-upd" hidden></div></div></div>';
     document.body.appendChild(overlay);
     canvas = overlay.querySelector('canvas');
     overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
@@ -195,6 +195,11 @@
     overlay.hidden = false; document.body.style.overflow = 'hidden';
     overlay.querySelector('.sc-note').textContent = '';
     draw(canvas);
+    var up = overlay.querySelector('.sc-upd'), who = window.__letterWho || {};
+    if (who.optin !== 'Yes' && window.BSBC_updates && !up.getAttribute('data-done')) {
+      up.hidden = false; up.setAttribute('data-done', '1'); up.style.marginTop = '16px';
+      window.BSBC_updates.mount(up, { source: 'letter thank-you', email: who.email, first: who.first, compact: true });
+    }
     setTimeout(function () { overlay.querySelector('#sc-hood').focus(); }, 50);
   }
   function close() { overlay.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
