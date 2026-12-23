@@ -445,14 +445,21 @@ display: flex;
 flex-direction: column;
 }
 .sign-drawer.open { right: 0; }
-.drawer-close { position: absolute; top: 14px; right: 14px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666; padding: 8px; line-height: 1; }
-.drawer-close:hover { color: #1C1C1C; }
+.drawer-close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; background: #FFFFFF; border: 2px solid #1C1C1C; font-size: 20px; cursor: pointer; color: #1C1C1C; padding: 0; line-height: 1; }
+.drawer-close:hover { background: #FAB829; }
 .sign-drawer h3 { font-size: 36px; color: #1C1C1C; margin-bottom: 6px; margin-top: 8px; line-height: .98; }
 .sign-drawer .form-sub-small { font-size: 13px; font-weight: 300; color: #666; margin-bottom: 20px; line-height: 1.55; }
-.sign-drawer .drawer-lede { font-size: 14px; color: #3D3D3D; margin-bottom: 12px; }
-.sign-drawer .drawer-proof { font-size: 14px; color: #1C1C1C; margin: 0 0 12px; padding: 6px 10px; background: #FFE7A8; border: 2px solid #1C1C1C; display: inline-block; }
+.sign-drawer .drawer-head { margin: -40px -32px 18px; padding: 48px 32px 22px; background: #CAECFF; border-bottom: 3px solid #1C1C1C; }
+.sign-drawer .drawer-head h3 { margin-top: 0; margin-bottom: 12px; text-shadow: 3px 3px 0 #FAB829; }
+.sign-drawer .drawer-lede { font-size: 15px; font-weight: 400; color: #1C1C1C; line-height: 1.5; margin: 0; }
+.sign-drawer .drawer-proof { align-self: flex-start; font-size: 15px; color: #1C1C1C; margin: 0 0 14px; padding: 6px 12px; background: #FAB829; border: 2px solid #1C1C1C; box-shadow: 3px 3px 0 #1C1C1C; }
 .sign-drawer .drawer-proof[hidden] { display: none; }
 .sign-drawer .drawer-proof b { font-weight: 700; }
+.sign-drawer .drawer-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; }
+.sign-drawer .drawer-facts li { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; padding: 4px 10px; border: 2px solid #1C1C1C; background: #FFFFFF; }
+.sign-drawer .drawer-tip { font-size: 14px; color: #1C1C1C; line-height: 1.5; margin: 0 0 8px; }
+.sign-drawer .drawer-tip b { font-weight: 600; }
+.sign-drawer .drawer-note { font-size: 12px; color: #666; line-height: 1.45; margin: 0 0 18px; }
 .sign-drawer label, .sidebar-form label { font-size: 12px; letter-spacing: .16em; color: #666; display: block; margin-bottom: 5px; margin-top: 12px; }
 .sign-drawer label:first-of-type, .sidebar-form label:first-of-type { margin-top: 0; }
 .sign-drawer input[type="text"], .sign-drawer input[type="email"],
@@ -1696,10 +1703,17 @@ if (q) setLang(q); else if (saved === 'es') setLang('es');
 <div class="drawer-overlay" aria-hidden="true" id="drawer-overlay" onclick="closeDrawer()"></div>
 <div class="sign-drawer" id="sign-drawer" role="dialog" aria-modal="true" aria-label="Write Your Councilmember" inert>
 <button class="drawer-close" aria-label="Close" onclick="closeDrawer()">✕</button>
+<div class="drawer-head">
 <h3><span data-lang="en">Write Your Councilmember</span><span data-lang="es" lang="es">Escríbele a tu Concejal</span></h3>
-<p class="form-sub-small drawer-lede"><span data-lang="en">Shops across Baltimore are getting squeezed by surprise rent hikes and slow city permits. Your letter asks your own council member to back the Small Business Bill of Rights, and council members notice when people from their district write in.</span><span data-lang="es" lang="es">Los negocios de Baltimore están sufriendo por aumentos sorpresa de renta y permisos lentos de la ciudad. Tu carta le pide a tu concejal que apoye la Carta de Derechos para Pequeños Negocios, y los concejales prestan atención cuando les escribe gente de su propio distrito.</span></p>
+<p class="drawer-lede"><span data-lang="en">Shops across Baltimore are getting squeezed by surprise rent hikes and slow city permits. Your letter asks your own council member to back the Small Business Bill of Rights, and council members notice when people from their district write in.</span><span data-lang="es" lang="es">Los negocios de Baltimore están sufriendo por aumentos sorpresa de renta y permisos lentos de la ciudad. Tu carta le pide a tu concejal que apoye la Carta de Derechos para Pequeños Negocios, y los concejales prestan atención cuando les escribe gente de su propio distrito.</span></p>
+</div>
 <p class="drawer-proof" id="drawer-proof" hidden><span data-lang="en"><b class="drawer-n"></b> neighbors have already sent theirs.</span><span data-lang="es" lang="es"><b class="drawer-n"></b> vecinos ya enviaron la suya.</span></p>
-<p class="form-sub-small drawer-ease"><span data-lang="en">The letter is already written, so it takes about 2 minutes. Got one more minute? Add a sentence about a local shop you love, since personal letters get more attention. We ask for your address only so it reaches the right council member.</span><span data-lang="es" lang="es">La carta ya está escrita, así que toma unos 2 minutos. ¿Tienes un minuto más? Agrega una frase sobre un negocio local que te guste, porque las cartas personales llaman más la atención. Solo pedimos tu dirección para que llegue a tu concejal. El formulario está en inglés.</span></p>
+<ul class="drawer-facts">
+<li><span data-lang="en">About 2 minutes</span><span data-lang="es" lang="es">Unos 2 minutos</span></li>
+<li><span data-lang="en">Letter already written</span><span data-lang="es" lang="es">Carta ya escrita</span></li>
+</ul>
+<p class="drawer-tip"><span data-lang="en"><b>Got one more minute?</b> Add a sentence about a local shop you love. Personal letters get more attention.</span><span data-lang="es" lang="es"><b>¿Tienes un minuto más?</b> Agrega una frase sobre un negocio local que te guste. Las cartas personales llaman más la atención.</span></p>
+<p class="drawer-note"><span data-lang="en">We ask for your address only so your letter reaches the right council member.</span><span data-lang="es" lang="es">Solo pedimos tu dirección para que la carta llegue a tu concejal. El formulario está en inglés.</span></p>
 <div id="drawer-an-slot"></div>
 </div>
 <div class="gfm-overlay" id="gfm-overlay" onclick="closeGfm(event)">
