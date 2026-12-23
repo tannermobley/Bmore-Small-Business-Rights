@@ -51,6 +51,7 @@
     '.upd .upd-more{flex:1 1 100%;align-self:flex-start;background:none;border:0;padding:6px 0;min-height:40px;font:600 14px Lexend,sans-serif;color:#1C1C1C;text-decoration:underline;cursor:pointer;text-align:left;}' +
     '.upd .upd-sms[hidden]{display:none;}.upd h4{font-size:22px;}.upd{padding:16px 18px;}.upd p{margin-bottom:10px;}' +
     '.upd.compact .upd-go{flex:1 1 100%;}' +
+    '.upd.bare{border:0;box-shadow:none;padding:0;background:none;max-width:none;margin:8px 0 0;}.upd.bare h4,.upd.bare .upd-p,.upd.bare .upd-more,.upd.bare .upd-sms,.upd.bare .upd-le{display:none;}.upd.bare label{flex:1 1 150px;}.upd.bare .upd-go{font-size:17px;padding:8px 14px;}.upd.bare .upd-msg{margin-top:6px;}' +
     '.upd.compact{box-shadow:none;padding:14px 16px;background:#FFF6DC;}.upd.compact h4{font-size:20px;}.upd.compact p{font-size:14px;}';
   var styled = false;
   function lang() { return (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0 || (document.body && document.body.classList.contains('es')) ? 'es' : 'en'; }
@@ -63,7 +64,7 @@
     if (!styled) { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); styled = true; }
     var id = 'upd' + Math.random().toString(36).slice(2, 8);
     var email = String(opts.email || '').trim();
-    el.classList.add('upd'); if (opts.compact) el.classList.add('compact');
+    el.classList.add('upd'); if (opts.compact) el.classList.add('compact'); if (opts.bare) el.classList.add('bare');
     el.innerHTML = '<h4></h4><p class="upd-p"></p><form novalidate>' +
       (email ? '' :
         '<label for="' + id + 'e"><span class="upd-le"></span><input id="' + id + 'e" name="email" type="email" autocomplete="email" required></label>') +
@@ -84,8 +85,9 @@
       var to = el.querySelector('.upd-to'); if (to) to.textContent = t('to').replace('{e}', email);
       el.querySelector('.upd-lc').textContent = t('cell'); el.querySelector('.upd-lt').textContent = t('txt'); var lg = el.querySelector('.upd-legal'); lg.textContent = t('legal') + ' '; var pl = document.createElement('a'); pl.href = '/privacy'; pl.target = '_blank'; pl.style.color = 'inherit'; pl.textContent = t('priv'); lg.appendChild(pl);
       el.querySelector('.upd-more').textContent = t('more') + (el.querySelector('.upd-sms').hidden ? ' +' : ' \u2212');
-      if (!m.done) el.querySelector('.upd-go').textContent = email ? t('one') : t('btn');
-      else el.querySelector('.upd-msg').textContent = t('done');
+      var ei = el.querySelector('input[type=email]'); if (ei && opts.placeholder) { ei.placeholder = opts.placeholder; ei.setAttribute('aria-label', opts.placeholder); }
+      if (!m.done) el.querySelector('.upd-go').textContent = opts.btn || (email ? t('one') : t('btn'));
+      else el.querySelector('.upd-msg').textContent = opts.done || t('done');
     }
     m.labels = labels; labels(); mounted.push(m);
     el.querySelector('.upd-more').addEventListener('click', function () {
@@ -110,7 +112,7 @@
       fetch(endpoint(), { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (r) {
         if (!r || !r.ok) throw new Error('failed');
         m.done = true; f.hidden = true; var to = el.querySelector('.upd-to'); if (to) to.hidden = true;
-        msg.textContent = t('done');
+        msg.textContent = opts.done || t('done');
       }).catch(function () { btn.disabled = false; msg.textContent = t('err'); });
     });
     return el;

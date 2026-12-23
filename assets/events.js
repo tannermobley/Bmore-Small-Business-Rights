@@ -6,7 +6,7 @@
   var SEED = [
     { date: '2027-01-31', tba: true, title: 'Neighborhood Captain Training', title_es: 'Capacitación para Capitanes de Vecindario',
       where: '', blurb: 'Learn how to bring the businesses on your block into the campaign.',
-      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña.', link: '', photo: '', ours: true, recap: '' },
+      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña.', link: '', photo: '/assets/events/captain-training.jpg', ours: true, recap: '' },
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
@@ -15,10 +15,10 @@
   var T = {
     en: { title: 'Events', intro: 'Coalition events plus workshops and hearings worth your time.', upcoming: 'Coming up', past: 'Past events',
           ours: 'BSBC event', partner: 'Partner event', more: 'Show {n} more', morePast: 'More past events', none: 'Nothing on the calendar right now. Get updates below so you hear about the next one.',
-          details: 'Details and RSVP', soon: 'Date coming soon', tbaDay: 'TBA', notify: 'Email me the details', notifyH: 'Get the details', notifyP: "We'll email you the date and place as soon as they're set.", recap: 'See photos', next: 'Next BSBC event', see: 'See details' },
+          details: 'Details and RSVP', soon: 'Date TBA', tbaDay: 'TBA', notify: 'Notify me', ph: 'Email for the date', got: "You're on the list. We'll email you the date.", recap: 'See photos', next: 'Next BSBC event', see: 'See details' },
     es: { title: 'Eventos', intro: 'Eventos de la coalición y talleres y audiencias que valen la pena.', upcoming: 'Próximamente', past: 'Eventos pasados',
           ours: 'Evento de BSBC', partner: 'Evento aliado', more: 'Ver {n} más', morePast: 'Más eventos pasados', none: 'No hay nada en el calendario por ahora. Recibe noticias abajo para enterarte del próximo.',
-          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Envíenme los detalles', notifyH: 'Recibe los detalles', notifyP: 'Te enviaremos la fecha y el lugar en cuanto los tengamos.', recap: 'Ver fotos', next: 'Próximo evento de BSBC', see: 'Ver detalles' }
+          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Avísenme', ph: 'Correo para la fecha', got: 'Listo. Te enviaremos la fecha por correo.', recap: 'Ver fotos', next: 'Próximo evento de BSBC', see: 'Ver detalles' }
   };
   var events = SEED, sec = document.getElementById('events'), banner = document.getElementById('next-event');
   if (!sec) return;
@@ -48,7 +48,7 @@
       '<div class="ev-body">' + (e.ours ? '<span class="ev-tag">' + esc(t.ours) + '</span>' : e.partner ? '<span class="ev-tag ev-tag-p">' + esc(t.partner) + '</span>' : '') +
       '<h3>' + (link && !e.ours && !e.partner ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(title) + ' &rarr;</a>' : esc(title)) + '</h3><p class="ev-when">' + esc(when(e, l)) + (e.where ? ' · ' + esc(e.where) : '') + '</p>' +
       (blurb && (e.ours || e.partner) ? '<p class="ev-blurb">' + esc(blurb) + '</p>' : '') +
-      (!past && e.tba && !link ? '<button type="button" class="ev-notify" data-ev="' + esc(e.title) + '">' + esc(t.notify) + '</button><div class="ev-signup" hidden></div>' : '') +
+      (!past && e.tba && !link ? '<div class="ev-signup" data-ev="' + esc(e.title) + '"></div>' : '') +
       (link && (e.ours || e.partner) ? '<a class="ev-link" href="' + esc(link) + '" target="_blank" rel="noopener" data-goatcounter-click="event-' + (past ? 'recap' : 'details') + '">' + esc(label) + ' &rarr;</a>' : '') +
       '</div></div></article>';
   }
@@ -71,6 +71,9 @@
       '<h3 class="ev-head">' + esc(t.upcoming) + '</h3>' +
       (up.length ? list(up, false, t.more) : '<p class="ev-none">' + esc(t.none) + '</p>') +
       (past.length ? '<h3 class="ev-head">' + esc(t.past) + '</h3>' + list(past, true, t.morePast) : '');
+    if (window.BSBC_updates) sec.querySelectorAll('.ev-signup').forEach(function (box) {
+      window.BSBC_updates.mount(box, { source: 'event: ' + box.getAttribute('data-ev'), bare: true, btn: t.notify, placeholder: t.ph, done: t.got });
+    });
     if (banner) {
       var next = up.filter(function (e) { return e.ours; })[0];
       banner.hidden = !next;
@@ -78,13 +81,6 @@
     }
   }
 
-  sec.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.ev-notify'); if (!b) return;
-    var box = b.nextElementSibling, t = T[lang()];
-    if (!box.hasChildNodes() && window.BSBC_updates) window.BSBC_updates.mount(box, { source: 'event: ' + b.getAttribute('data-ev'), compact: true, title: t.notifyH, text: t.notifyP });
-    box.hidden = !box.hidden; b.hidden = !box.hidden;
-    if (!box.hidden) { var i = box.querySelector('input[type=email]'); if (i) i.focus(); }
-  });
   render();
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   var ep = window.BSBC_ENDPOINT;
