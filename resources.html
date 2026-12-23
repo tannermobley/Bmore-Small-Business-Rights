@@ -343,6 +343,31 @@ header h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: .92; text-shadow
 
 .ev-past.ev-ours{box-shadow:4px 4px 0 var(--ink);}
 .ev-none{background:#fff;border:2px dashed var(--ink);padding:14px;margin:0 0 12px;}
+.ev-partner{box-shadow:4px 4px 0 var(--yellow);}
+.ev-partner .ev-date{background:var(--yellow);}
+.ev-tag-p{background:var(--yellow);color:var(--ink);}
+.ev-other{padding:10px 12px;}
+.ev-other .ev-date{flex-basis:48px;height:50px;}.ev-other .ev-date b{font-size:22px;}.ev-other .ev-date span{font-size:12px;}
+.ev-other h3{font-size:1.1rem;}.ev-date b.ev-tba{font-size:14px;letter-spacing:.02em;}
+.ev-notify{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:17px;background:var(--red);color:#fff;border:2px solid var(--ink);padding:8px 14px;min-height:44px;cursor:pointer;margin-top:4px;}
+.ev-signup{margin-top:10px;}.ev-signup .upd{max-width:none;}.ev h3 a{color:var(--ink);}.ev-other .ev-when{margin:0;}
+.ev-more>summary{cursor:pointer;font-weight:700;min-height:44px;line-height:44px;list-style:none;text-decoration:underline;}
+.ev-more>summary::-webkit-details-marker{display:none;}
+.ev-more[open]>summary{margin-bottom:8px;}
+@media (max-width:600px){
+ .events{margin-top:28px;}
+ .ev-intro{display:none;}
+ .ev-head{margin:14px 0 8px;}
+ .ev{padding:12px;margin-bottom:10px;}
+ .ev-hero{width:calc(100% + 24px);margin:-12px -12px 12px;aspect-ratio:2/1;}
+ .ev-date{flex-basis:52px;height:56px;}.ev-date b{font-size:24px;}.ev-date span{font-size:13px;}
+ .ev-row{gap:12px;}
+ .ev h3{font-size:1.2rem;}
+ .ev-when,.ev-blurb{font-size:14px;}
+ .ev-blurb{margin-bottom:4px;}
+ .ev-link{min-height:40px;line-height:40px;}
+ .ev-none{padding:10px 12px;font-size:14px;}
+}
 @media print{#next-event,.events{display:none;}}
 </style>
 </head>
@@ -1769,6 +1794,7 @@ window.addEventListener("beforeprint", function () {
 </script>
 <script src="assets/bsbc-config.js"></script>
 <script src="assets/members.js"></script>
+<script src="assets/updates.js"></script>
 <script src="assets/events.js"></script>
 <script src="assets/tidy-text.js"></script>
 <script src="assets/email.js"></script>

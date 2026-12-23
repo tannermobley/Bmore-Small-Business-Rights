@@ -77,8 +77,8 @@
       '<p class="upd-msg" aria-live="polite"></p>';
     var m = { el: el, opts: opts, email: email, done: false };
     function labels() {
-      el.querySelector('h4').textContent = t('h');
-      el.querySelector('.upd-p').textContent = opts.compact ? t('cp') : t('p');
+      el.querySelector('h4').textContent = opts.title || t('h');
+      el.querySelector('.upd-p').textContent = opts.text || (opts.compact ? t('cp') : t('p'));
       var lf = el.querySelector('.upd-lf'); if (lf) lf.textContent = t('first');
       var le = el.querySelector('.upd-le'); if (le) le.textContent = t('email');
       var to = el.querySelector('.upd-to'); if (to) to.textContent = t('to').replace('{e}', email);
