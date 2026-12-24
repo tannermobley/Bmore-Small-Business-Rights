@@ -975,6 +975,14 @@ html { scroll-padding-top: 84px; }
   .ask-why > summary::after { content: '\25BE'; font-size: 18px; }
   .ask-why[open] > summary::after { content: '\25B4'; }
 }
+@media (max-width: 760px) {
+  .ft-houses { width: 140px; margin-bottom: 10px; }
+  .ft-tag { font-size: 30px; line-height: 1; margin-bottom: 22px; }
+  .ft-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 360px; margin: 0 auto 20px; border-top: 2px solid #1C1C1C; }
+  .ft-links a { background: none; border: none; box-shadow: none; padding: 14px 6px; justify-content: center; border-bottom: 2px solid #1C1C1C; font-size: 18px; }
+  .ft-links a:nth-child(odd):not(:last-child) { border-right: 2px solid #1C1C1C; }
+  .ft-links a:last-child { grid-column: 1 / -1; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -1465,7 +1473,7 @@ so this one form is moved into the side drawer when the floating button is used.
 <p class="ft-tag"><span data-lang="en">Let’s keep the charm in Charm City.</span><span data-lang="es" lang="es">Mantengamos el encanto de Charm City.</span></p>
 <nav class="ft-links">
 <a href="mailto:bmoresmallbizrights@gmail.com"><span data-lang="en">Email us</span><span data-lang="es" lang="es">Escríbenos</span></a>
-<a href="/resources"><span data-lang="en">Small business resources</span><span data-lang="es" lang="es">Recursos para negocios</span></a>
+<a href="/resources"><span data-lang="en">Resources</span><span data-lang="es" lang="es">Recursos</span></a>
 <a href="/press"><span data-lang="en">Press</span><span data-lang="es" lang="es">Prensa</span></a>
 <a href="/privacy"><span data-lang="en">Privacy</span><span data-lang="es" lang="es">Privacidad</span></a>
 <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg>@bmoresmallbizrights</a>
