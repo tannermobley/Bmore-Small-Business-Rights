@@ -132,7 +132,7 @@ footer.cf{background:var(--sky-deep);border-top:3px solid var(--ink);}
 <div class="hero">
     <img src="assets/bsbc-logo-256.png" alt="Baltimore Small Business Coalition logo">
     <h1 class="cond"><span>Join the</span>coalition</h1>
-    <p class="hero-about">We're 125+ Baltimore small businesses pushing City Council to pass a Small Business Bill of Rights. Slow city permits make it hard to open a shop, and landlords can lock one out overnight. We want both fixed so neighborhood businesses can open and stay open. <a href="/#asks">Read our demands</a></p>
+    <p class="hero-about">We're 130+ Baltimore small businesses pushing City Council to pass a Small Business Bill of Rights. Slow city permits make it hard to open a shop, and landlords can lock one out overnight. We want both fixed so neighborhood businesses can open and stay open. <a href="/#asks">Read our demands</a></p>
     <p>Sign on your business or group, volunteer, or both. It takes about two minutes.</p>
   </div>
 <div class="ctx" id="ctx" hidden></div>
@@ -502,7 +502,7 @@ var LOADED = Date.now();
   }
   function share(){
     var first = val('name').trim().split(/\s+/)[0], link = myLink();
-    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 125+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    var msg = "Hi! It's " + first + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 130+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
     location.href = 'sms:?&body=' + encodeURIComponent(msg);
   }
   function openPop(isBiz, isVol, isCaptain, hasQ){
@@ -514,7 +514,7 @@ var LOADED = Date.now();
       steps.push({ t: 'Tell your customers you joined', d: 'Post a story that you signed on and tag @bmoresmallbizrights. We\'ll reshare it.', l: 'Open Instagram', h: IG });
     }
     if (isVol) steps.unshift({ t: 'Text your sign-up link to a business', d: 'It has your name built in, so when they sign up it counts for you. We wrote the message.', l: 'Text it', fn: share });
-    else steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: function(){ location.href = 'sms:?&body=' + encodeURIComponent('I just joined the Baltimore Small Business Coalition, 125+ local businesses asking City Council to protect shops like ours. Sign on here: ' + JOIN); } });
+    else steps.push({ t: 'Invite a friend', d: 'Know someone who\'d want in? Send them this form.', l: 'Share the link', fn: function(){ location.href = 'sms:?&body=' + encodeURIComponent('I just joined the Baltimore Small Business Coalition, 130+ local businesses asking City Council to protect shops like ours. Sign on here: ' + JOIN); } });
     if (isVol) { try { localStorage.setItem('bsbcCaptain', val('name').trim()); localStorage.setItem('bsbcCaptainEmail', val('email').trim()); } catch (x) {} }
     steps = steps.slice(0, 2);
     document.getElementById('popLead').textContent = hasQ
@@ -550,7 +550,7 @@ var LOADED = Date.now();
   show();
 })();
 </script>
-<script src="assets/members.js"></script>
+<script src="assets/members.js?v=2"></script>
 <script src="assets/tidy-text.js"></script>
 <script>window.goatcounter={path:function(p){var u=p.split('?'),q=(u[1]||'').split('&').filter(function(x){return x&&!/^(ref|letter|utm_[a-z]+)=/.test(x);});return u[0]+(q.length?'?'+q.join('&'):'');}};</script>
 <script data-goatcounter="https://bsbc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

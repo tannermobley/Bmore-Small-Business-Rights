@@ -7,14 +7,23 @@
     return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ')
       .replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|llc|inc|co|company|ltd|corp)\b/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  var BASE = 130;
+  function apply(n) {
+    if (!(n > BASE)) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), node, list = [];
+    var re = new RegExp('\\b' + BASE + '\\+|(más de |Más de )' + BASE + '\\b');
+    while ((node = walker.nextNode())) if (re.test(node.nodeValue)) list.push(node);
+    list.forEach(function (t) {
+      t.nodeValue = t.nodeValue.replace(new RegExp('\\b' + BASE + '\\+', 'g'), n + '+').replace(new RegExp('(más de |Más de )' + BASE + '\\b', 'g'), '$1' + n);
+    });
+    BASE = n;
+  }
+  try { apply(Number(localStorage.getItem('bsbcCount'))); } catch (e) {}
   fetch(E + '?members=1').then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.ok) return;
     var n = Math.floor((Number(d.count) || 0) / 5) * 5;
-    if (n > 125) {
-      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), node, list = [];
-      while ((node = walker.nextNode())) if (/125\+|más de 125|Más de 125/.test(node.nodeValue)) list.push(node);
-      list.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/125\+/g, n + '+').replace(/(más de |Más de )125/g, '$1' + n); });
-    }
+    try { localStorage.setItem('bsbcCount', String(n)); } catch (e) {}
+    apply(n);
     var wall = document.getElementById('logo-wall');
     if (wall && d.members && d.members.length) {
       var have = {};
