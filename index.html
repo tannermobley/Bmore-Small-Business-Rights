@@ -533,6 +533,18 @@ flex-direction: column;
 .ask-why[open] > summary::after { content: '\2212'; }
 .ask-why[open] > summary { margin-bottom: 6px; }
 @media (min-width: 761px) { .ask-why > summary { display: none; } }
+@media (max-width: 760px) {
+  .ask { display: flex; flex-direction: column; }
+  .ask-why { order: 5; }
+  .ask-why > summary { background: none; color: #1C1C1C; border: none; box-shadow: none; padding: 0; margin: 14px 0 0; font-size: 17px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .ask-why[open] > summary { margin-bottom: 10px; }
+  .ask-why .ask-problem { margin-bottom: 4px; }
+  .ask-list { gap: 9px; }
+  .ask-list li { font-size: 14px; line-height: 1.45; color: #3D3D3D; }
+  .ask-2 .ask-list li, .ask-3 .ask-list li { color: #2B2B2B; }
+  .ask-list strong { font-size: 15.5px; }
+  .ask h3 { margin-bottom: 12px; }
+}
 .ask-intro { font-size: 16px; font-weight: 400; color: #2B2B2B; margin-bottom: 12px; }
 .ask-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .ask-list.two-col { grid-template-columns: 1fr 1fr; column-gap: 26px; }
