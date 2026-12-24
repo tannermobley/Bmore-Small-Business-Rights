@@ -622,10 +622,12 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function () { openTarget(a.getAttribute('href').slice(1)); });
   });
-  // "Has anyone reached out?" search
+  // "Has anyone reached out?" search. Loads the whole list once, then searches on the phone,
+  // so results show as you type instead of waiting on the server for every letter.
   (function () {
     var box = document.getElementById('check'); if (!box) return;
     var q = document.getElementById('check-q'), out = box.querySelector('.check-out'), timer = null, seq = 0;
+    var LIST = null, loading = null, CODES = { m: 'member', i: 'in_touch', r: 'recent', s: 'skip', o: 'ok' };
     var SAY = {
       member: ['Skip: already signed on', 'They\'re already in the coalition. No visit needed.'],
       in_touch: ['Skip: already in touch', 'Our team is already working with them. No visit needed.'],
@@ -633,32 +635,83 @@
       skip: ['Don\'t visit', 'They asked us not to reach out.'],
       ok: ['Go for it', 'They\'re on our list, but nobody has reached out in the last month.']
     };
+    var BROKEN = '<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>';
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function show(html) { out.innerHTML = html; }
+    function norm(t) {
+      return String(t || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ')
+        .replace(/\b(the|llc|inc|co|company|ltd|corp)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function dist(a, b) {
+      if (a === b) return 0; if (Math.abs(a.length - b.length) > 3) return 9;
+      var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[a.length][b.length];
+    }
+    function score(key, words, k) {
+      if (k === key) return 5; if (k.indexOf(key) > -1) return 4; if (!words.length) return 0;
+      var names = k.split(' ');
+      if (words.every(function (w, i) { return names.some(function (n) { return n === w || (i === words.length - 1 ? n.indexOf(w) === 0 : n.indexOf(w) > -1); }); })) return 3;
+      var ok = function (w) { return w.length >= 8 ? 2 : w.length >= 4 ? 1 : 0; };
+      if (words.every(function (w) { return names.some(function (n) { var cut = n.length > w.length + 1 ? n.slice(0, w.length) : n; return dist(w, n) <= ok(w) || dist(w, cut) <= ok(w); }); })) return 2;
+      var a = key.replace(/ /g, ''), b = k.replace(/ /g, '');
+      return a.length >= 5 && dist(a, b) <= Math.max(2, Math.floor(b.length * 0.2)) ? 1 : 0;
+    }
+    function load() {
+      if (loading) return loading;
+      if (!window.BSBC_ENDPOINT || !window.fetch) return (loading = Promise.reject());
+      loading = fetch(window.BSBC_ENDPOINT + '?checklist=1').then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.list) throw 0;
+        LIST = d.list.map(function (r) { return { name: r[0], hood: r[1], status: CODES[r[2]] || 'ok', when: r[3], k: norm(r[0]) }; });
+      });
+      loading.catch(function () { loading = null; });
+      return loading;
+    }
+    function find(v) {
+      var key = norm(v), words = key.split(' ').filter(function (w) { return w.length > 1; }), hits = [];
+      LIST.forEach(function (m) { var sc = score(key, words, m.k); if (sc) hits.push({ m: m, sc: sc }); });
+      hits.sort(function (a, b) { return b.sc - a.sc || a.m.name.localeCompare(b.m.name); });
+      if (hits.length && hits[0].sc >= 3) hits = hits.filter(function (h) { return h.sc >= 3; });
+      if (hits.length && hits[0].sc === 5) hits = hits.filter(function (h) { return h.sc === 5; });
+      return hits.slice(0, 6).map(function (h) { var m = h.m; return { name: m.name, hood: m.hood, status: m.status, when: m.when, close: h.sc < 3 }; });
+    }
+    function draw(list) {
+      if (!list.length) { show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div>'); return; }
+      var close = list.every(function (m) { return m.close; });
+      var head = close ? '<p class="msg"><b>No exact match. Did you mean' + (list.length > 1 ? ' one of these' : '') + '?</b></p>'
+        : list.length > 1 ? '<p class="msg">' + list.length + ' businesses match. Find yours:</p>' : '';
+      show(head + list.map(function (m) {
+        var s = SAY[m.status] || SAY.ok;
+        return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
+          '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</p></div>';
+      }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
+        : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
+    }
     function run() {
       var v = q.value.trim(), my = ++seq;
       if (!v) { show(''); return; }
       if (v.length < 3) { show('<p class="msg">Keep typing…</p>'); return; }
-      if (!window.BSBC_ENDPOINT) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
-      show('<p class="msg">Checking…</p>');
-      fetch(window.BSBC_ENDPOINT + '?check=' + encodeURIComponent(v)).then(function (r) { return r.json(); }).then(function (d) {
-        if (my !== seq) return;
-        if (!d || !d.checked) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
-        if (!d.matches.length) { show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div>'); return; }
-        var exact = d.matches.filter(function (m) { return m.name.toLowerCase().replace(/[^a-z0-9]/g, '') === v.toLowerCase().replace(/[^a-z0-9]/g, ''); });
-        var list = exact.length ? exact : d.matches;
-        var close = list.every(function (m) { return m.close; });
-        var head = close ? '<p class="msg"><b>No exact match. Did you mean' + (list.length > 1 ? ' one of these' : '') + '?</b></p>'
-          : list.length > 1 ? '<p class="msg">' + list.length + ' businesses match. Find yours:</p>' : '';
-        show(head + list.map(function (m) {
-          var s = SAY[m.status] || SAY.ok;
-          return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
-            '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</p></div>';
-        }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
-          : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
-      }).catch(function () { if (my === seq) show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); });
+      if (LIST) { draw(find(v)); return; }
+      show('<p class="msg">Loading the list, one second…</p>');
+      load().then(function () { if (my === seq) draw(find(q.value.trim())); }, function () {
+        // Older script without the full list: ask the server for this one name instead
+        if (!window.BSBC_ENDPOINT) { show(BROKEN); return; }
+        fetch(window.BSBC_ENDPOINT + '?check=' + encodeURIComponent(v)).then(function (r) { return r.json(); }).then(function (d) {
+          if (my !== seq) return; if (!d || !d.checked) { show(BROKEN); return; } draw(d.matches);
+        }).catch(function () { if (my === seq) show(BROKEN); });
+      });
     }
-    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 450); });
+    q.addEventListener('focus', function () { load().catch(function () {}); });
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, LIST ? 120 : 300); });
+    // Start loading as soon as the search box gets close to the screen
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { load().catch(function () {}); io.disconnect(); } }, { rootMargin: '600px' });
+      io.observe(box);
+    }
+    if (location.hash === '#check') load().catch(function () {});
   })();
   var tabs = document.querySelectorAll('.tabs a');
   var secs = Array.prototype.map.call(tabs, function (a) { return document.querySelector(a.getAttribute('href')); });
