@@ -23,7 +23,7 @@
 <style>
   @font-face { font-family:'Barlow Condensed'; src:url('assets/fonts/BarlowCondensed-ExtraBold.ttf') format('truetype'); font-weight:600 900; font-display:swap; }
   :root { --sky:#C8E6F5; --sky2:#E6F3FA; --red:#D94F3D; --ink:#1C1C1C; --yellow:#FAB829; --orange:#E8895A; --white:#fff; --mute:#555;
-          --cond:'Barlow Condensed','Arial Narrow',sans-serif; --bar:52px; --tabs:46px; }
+          --cond:'Barlow Condensed','Arial Narrow',sans-serif; --bar:52px; --tabs:54px; }
   * { box-sizing:border-box; border-radius:0; }
   html { scroll-padding-top:calc(var(--bar) + var(--tabs) + 12px); -webkit-text-size-adjust:100%; }
   body { margin:0; font-family:Lexend,Arial,sans-serif; font-weight:300; font-size:17px; line-height:1.55; color:var(--ink); background:var(--sky); padding-bottom:calc(76px + env(safe-area-inset-bottom)); }
@@ -45,6 +45,8 @@
   .tabs .wrap { display:grid; grid-template-columns:repeat(5,1fr); height:100%; padding:0; }
   .tabs a { display:flex; align-items:center; justify-content:center; color:#fff; text-decoration:none; font-family:var(--cond); font-weight:800; font-size:19px; line-height:1.05; text-align:center; padding:0 4px; border-bottom:4px solid transparent; }
   .tabs a[aria-current="true"] { color:var(--yellow); border-bottom-color:var(--yellow); }
+  .tabs a { flex-direction:column; gap:1px; white-space:nowrap; }
+  .tabs a small { display:block; font-family:'Lexend',sans-serif; font-weight:400; font-size:11px; letter-spacing:.02em; text-transform:none; opacity:.75; }
 
   .hero { padding:22px 0 4px; }
   .hero h1 { font-family:var(--cond); font-weight:900; text-transform:uppercase; font-size:clamp(40px,11.2vw,64px); line-height:.95; margin:0; text-shadow:4px 4px 0 var(--yellow); }
@@ -260,11 +262,11 @@
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#prep">Before</a>
-    <a href="#visit">Visit</a>
-    <a href="#race">Goal</a>
-    <a href="#next">After</a>
-    <a href="#links">Links</a>
+    <a href="#prep"><small>Step 1</small>Prep</a>
+    <a href="#visit"><small>Step 2</small>Visit</a>
+    <a href="#next"><small>Step 3</small>Follow up</a>
+    <a href="#race"><small>Race to</small>200</a>
+    <a href="#links"><small>Forms &amp;</small>Links</a>
   </div>
 </nav>
 
@@ -586,7 +588,8 @@
   var secs = Array.prototype.map.call(tabs, function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
     var y = window.scrollY + 130, cur = 0;
-    secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    var best = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y && s.offsetTop > best) { best = s.offsetTop; cur = i; } });
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs.length - 1;
     tabs.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
   }
