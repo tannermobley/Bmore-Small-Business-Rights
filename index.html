@@ -236,6 +236,15 @@ border-top: 2px solid #1C1C1C;
 .city-card:nth-child(3) { border-top-color: #E8895A; }
 .city-name { font-size: 26px; letter-spacing: .015em; margin-bottom: 10px; color: #1C1C1C; line-height: 1; }
 .city-card p { font-size: 15px; font-weight: 400; color: #2B2B2B; line-height: 1.6; }
+.city-dots { display: none; gap: 8px; justify-content: center; margin-top: 2px; }
+@media (max-width: 760px) {
+  .city-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px 8px; padding: 4px 20px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .city-cards::-webkit-scrollbar { display: none; }
+  .city-card { flex: 0 0 82%; scroll-snap-align: start; }
+  .city-dots { display: flex; }
+}
+.city-dots span { width: 10px; height: 10px; border: 2px solid #1C1C1C; background: #FFFFFF; }
+.city-dots span.on { background: #1C1C1C; }
 .mamdani-note { background: #E8A838; padding: 22px 24px; font-size: 14px; font-weight: 300; line-height: 1.65; color: #1C1C1C; border: 2px solid #1C1C1C; box-shadow: 5px 5px 0 #1C1C1C; }
 .mamdani-note strong { font-weight: 500; }
 
@@ -1104,6 +1113,7 @@ html { scroll-padding-top: 84px; }
 <span data-lang="es" lang="es"><a href="https://www.oaklandca.gov/Business/For-Landlords/Vacant-Property-Tax-VPT" target="_blank" style="color:#3D3D3D; text-decoration:underline;">En 2018, los votantes aprobaron un impuesto a las propiedades desocupadas por <strong>una mayoría del 70%</strong></a>, de hasta 6.000 dólares anuales por parcela, incluidos los locales comerciales vacíos en planta baja. Desde 2020 ha recaudado unos <strong>30 millones de dólares</strong>.</span></p>
 </div>
 </div>
+<div class="city-dots" id="city-dots" aria-hidden="true"></div>
 </div>
 
 <div class="supporters" id="members">
@@ -1808,5 +1818,6 @@ t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize'
 </script>
 <script>window.goatcounter={path:function(p){var u=p.split('?'),q=(u[1]||'').split('&').filter(function(x){return x&&!/^(ref|letter|utm_[a-z]+)=/.test(x);});return u[0]+(q.length?'?'+q.join('&'):'');}};</script>
 <script data-goatcounter="https://bsbc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>(function(){var t=document.querySelector('.city-cards'),d=document.getElementById('city-dots');if(!t||!d)return;var c=t.querySelectorAll('.city-card');for(var i=0;i<c.length;i++)d.appendChild(document.createElement('span'));function u(){var w=c[0].getBoundingClientRect().width+14,k=Math.min(c.length-1,Math.round(t.scrollLeft/w));[].forEach.call(d.children,function(x,j){x.className=j===k?'on':'';});}t.addEventListener('scroll',u,{passive:true});u();})();</script>
 </body>
 </html>
