@@ -58,6 +58,8 @@
   .first summary { padding:13px 44px 13px 14px; font-weight:600; }
   .first .body { padding:0 14px 16px; }
   .first .cap-btn { margin:10px 0 4px; max-width:280px; min-height:46px; font-size:20px; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 2px; }
+  .acts .btn { flex:1 1 110px; max-width:260px; min-height:46px; font-size:18px; padding:6px 10px; }
   .first summary span { display:block; font-size:14px; font-weight:400; color:var(--mute); margin-top:2px; }
   .first .steps li { margin-bottom:14px; } .first .steps li b { display:block; }
   .first ol { margin:0; padding-left:20px; } .first li { margin-bottom:10px; }
@@ -240,7 +242,7 @@
   @media print {
     @page { margin:14mm 12mm; }
     body { background:#fff; padding:0; font-size:11.5pt; line-height:1.45; }
-    .bar, .tabs, .dock, .stripe, .sheet, .side, .race, #links, .copy, .first, footer, summary::after { display:none !important; }
+    .bar, .tabs, .dock, .stripe, .sheet, .side, .race, #links, .copy, .first, footer, summary::after, .acts, .check { display:none !important; }
     .print-only { display:block; font-size:10pt; border:2px solid var(--ink); padding:6px 10px; margin:0 0 10px; }
     .wrap { max-width:none; padding:0; }
     .hero { padding:0 0 4px; } .hero h1 { font-size:40pt; text-shadow:3px 3px 0 var(--yellow); }
@@ -305,9 +307,9 @@
         <p class="first-note">No experience needed. Most captains start with shops they already go to.</p>
         <ol class="steps">
           <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
-          <li><b>Get flyers and join our Discord.</b> <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers at home</a> (one page, print double-sided), or ask in #neighborhood-captains where to pick some up. Post questions there anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
-          <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you. <a href="#you">Make my link</a></li>
-          <li><b>Visit 3 places you already go this week.</b> Read <a href="#prep">Before you go</a>, then follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
+          <li><b>Get flyers and join our Discord.</b> Print flyers at home (one page, double-sided), or ask in #neighborhood-captains where to pick some up. Post questions there anytime.<span class="acts"><a class="btn" href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers</a><a class="btn" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></span></li>
+          <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you.<span class="acts"><a class="btn red" href="#you">Make my link</a></span></li>
+          <li><b>Visit 3 places you already go this week.</b> Read Before you go once, then follow the five steps in The visit. It takes a few minutes per shop.<span class="acts"><a class="btn" href="#prep">Before you go</a><a class="btn" href="#visit">The visit</a></span></li>
           <li><b>Log the visits that don't end in a sign-up,</b> including the ones where they said no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
         </ol>
         <p class="first-note" style="margin:12px 0 0">After your first week, aim for 5 visits a month and post how it went in #neighborhood-captains on Discord.</p>
@@ -399,8 +401,9 @@
             <li>Places you already go, since owners trust their regulars.</li>
             <li>Owners who've had landlord or permit trouble.</li>
             <li>Skip national chains, corporate-run locations and big out-of-town landlord groups. A franchise is fine if it's owned by someone local.</li>
-            <li>Can't get there? Text or DM them <a href="#you">your sign-up link</a>, and ask if you can stop by to chat.</li>
+            <li>Can't get there? Text or DM them your sign-up link, and ask if you can stop by to chat.</li>
           </ul>
+          <span class="acts"><a class="btn" href="#you">Text my link</a></span>
         </div>
       </li>
       <li class="stop">
@@ -437,11 +440,12 @@
         <h3>Get them signed up</h3>
         <div class="panel">
           <ul>
-            <li>Show the owner <a href="#qr">your sign-up QR code</a> so they can fill out the form on their own phone. Don't fill it out for them. It's their business signing on, so they need to submit it themselves.</li>
+            <li>Show the owner your sign-up QR code so they can fill out the form on their own phone. Don't fill it out for them. It's their business signing on, so they need to submit it themselves.</li>
             <li>Your name is built in, so it counts toward the <a href="#race">Race to 200</a>.</li>
-            <li>Leave a <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">flyer</a> and show them the <a href="#members">next steps for their business</a>.</li>
-            <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
+            <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
+            <li>Not ready today? Text them your sign-up link so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
+          <span class="acts"><a class="btn red" href="#qr">Show my QR</a><a class="btn" href="#you">Text my link</a></span>
         </div>
       </li>
       <li class="stop">
@@ -494,8 +498,8 @@
           <div class="owner">
             <p class="owner-hi">Welcome to the coalition! These three things help the most, and each one takes a few minutes.</p>
             <ol class="todo">
-              <li><b>Send a letter to City Council.</b> It goes to Council President Cohen and your councilmember. <a href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send the letter</a></li>
-              <li><b>Put up our window sign</b> by the register or in your window, so customers can send a letter too. <a href="https://drive.google.com/file/d/1LM6rXEiYW1T9miswulV0D9S59IkJaiZn/view" target="_blank" rel="noopener">Get the sign</a></li>
+              <li><b>Send a letter to City Council.</b> It goes to Council President Cohen and your councilmember.<span class="acts"><a class="btn red" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">Send the letter</a></span></li>
+              <li><b>Put up our window sign</b> by the register or in your window, so customers can send a letter too.<span class="acts"><a class="btn" href="https://drive.google.com/file/d/1LM6rXEiYW1T9miswulV0D9S59IkJaiZn/view" target="_blank" rel="noopener">Get the sign</a><a class="btn" href="https://drive.google.com/file/d/1ihrFtpxJdrO3Rfu9DaX7FQ8UQ8yZxXm7/view" target="_blank" rel="noopener">En español</a></span></li>
               <li><b>Post about it.</b> Tell your followers why you joined and tag @bmoresmallbizrights. Once your logo is on our website, we'll email you a graphic to post.</li>
             </ol>
             <p class="owner-more"><b>Need help with your business?</b> Free grants, loans, coaching and lease help are on our <a href="/resources" target="_blank" rel="noopener">Resources page</a>.</p>
@@ -519,7 +523,8 @@
           <h4>Make two asks</h4>
           <p>Sign on to the coalition (the <a href="/join?as=business">sign-up form</a> works for associations too) and send a letter of support to their councilmember and Council President Cohen.</p>
           <h4>Close it out</h4>
-          <p>Send them the <a href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener">fill-in letter</a>, ask them to cc us so we can count it, and post the win in #neighborhood-captains on Discord.</p>
+          <p>Send them the fill-in letter, ask them to cc us so we can count it, and post the win in #neighborhood-captains on Discord.</p>
+          <span class="acts"><a class="btn" href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener">Copy the letter</a></span>
         </div>
       </details>
       <details>
@@ -528,7 +533,8 @@
           <h4>Tell us first</h4>
           <p>Post in #neighborhood-captains on Discord or email us before your meeting. We'll help the owners prep and fill you in on where your rep stands.</p>
           <h4>Before</h4>
-          <p><a href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep">Type in your address</a> to find your rep. Ask their scheduler for 15 to 20 minutes as a constituent, and bring 2 or 3 owners from the district.</p>
+          <p>Look up your rep by address. Ask their scheduler for 15 to 20 minutes as a constituent, and bring 2 or 3 owners from the district.</p>
+          <span class="acts"><a class="btn" href="https://gis311.baltimorecity.gov/CDlookup/" data-embed="Find your council rep">Find my council rep</a></span>
           <h4>In the room</h4>
           <p>Say where you live or work and tell one real story about one business. Then ask "Will you support the Small Business Bill of Rights?" and let them answer. Can't answer a question? Say you'll follow up.</p>
           <h4>After</h4>
