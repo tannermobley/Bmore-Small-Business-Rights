@@ -75,13 +75,21 @@
   .panel ul, .acc ul { list-style:square; }
   .panel { background:var(--white); border:3px solid var(--ink); padding:14px; }
   .check { background:var(--yellow); border:3px solid var(--ink); padding:12px 14px 14px; margin-bottom:12px; }
-  .check label { display:block; margin-bottom:8px; font-size:16px; }
+  .check label { display:block; margin-bottom:4px; font-size:17px; }
+  .check-help { font-size:14px; line-height:1.45; margin:0 0 10px; }
   .check input { width:100%; font:16px Lexend,sans-serif; padding:10px 12px; border:2px solid var(--ink); border-radius:0; background:#fff; min-height:46px; }
   .check-out:empty { display:none; }
   .check-out { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
-  .check-out .hit { background:#fff; border:2px solid var(--ink); padding:9px 11px; font-size:14.5px; line-height:1.4; }
-  .check-out .hit b { display:block; font-size:15.5px; }
-  .check-out .tag { display:inline-block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:14px; padding:1px 7px; margin:3px 6px 2px 0; color:#fff; background:var(--ink); }
+  .check-out .hit { background:#fff; border:2px solid var(--ink); border-left-width:10px; padding:10px 12px; font-size:14.5px; line-height:1.4; }
+  .check-out .hit b { display:block; font-size:16px; margin-top:4px; }
+  .check-out .hit .hood { display:block; color:var(--mute); font-size:13.5px; }
+  .check-out .hit p { margin:4px 0 0; }
+  .check-out .hit .small { font-size:13px; color:var(--mute); }
+  .check-out .h-member, .check-out .h-in_touch { border-left-color:#1E6B35; }
+  .check-out .h-recent { border-left-color:var(--orange); }
+  .check-out .h-skip { border-left-color:var(--red); }
+  .check-out .h-ok, .check-out .h-new { border-left-color:#2C6E98; }
+  .check-out .tag { display:inline-block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:16px; padding:2px 8px; color:#fff; background:var(--ink); }
   .check-out .t-member, .check-out .t-in_touch { background:#1E6B35; }
   .check-out .t-recent { background:var(--orange); }
   .check-out .t-skip { background:var(--red); }
@@ -294,7 +302,7 @@
         <p class="first-note">No experience needed. Most captains start with shops they already go to.</p>
         <ol class="steps">
           <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
-          <li><b>Get flyers and join our Discord.</b> <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers at home</a> (double-sided, then fold), or ask in #neighborhood-captains where to pick some up. Post questions there anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
+          <li><b>Get flyers and join our Discord.</b> <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers at home</a> (one page, print double-sided), or ask in #neighborhood-captains where to pick some up. Post questions there anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
           <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you. <a href="#you">Make my link</a></li>
           <li><b>Visit 3 places you already go this week.</b> Read <a href="#prep">Before you go</a>, then follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
           <li><b>Log the visits that don't end in a sign-up,</b> including the ones where they said no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
@@ -376,8 +384,9 @@
         <span class="num" aria-hidden="true">1</span>
         <h3>Pick a place</h3>
         <div class="check" id="check">
-          <label for="check-q"><b>Check first: has anyone reached out?</b></label>
-          <input id="check-q" type="search" autocomplete="off" placeholder="Type the business name">
+          <label for="check-q"><b>Before you go: check if anyone has reached out</b></label>
+          <p class="check-help">Type the business name. You'll see right away if they've already signed on or someone stopped by recently, so no owner gets asked twice.</p>
+          <input id="check-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Business name, like Charm City Books">
           <div class="check-out" aria-live="polite"></div>
         </div>
         <div class="panel">
@@ -553,7 +562,7 @@
     </div>
     <h3 class="grp">For captains</h3>
     <div class="links">
-      <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener"><b>Flyer to print</b><span>Double-sided, then fold</span></a>
+      <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener"><b>Flyer to print</b><span>One page, print double-sided</span></a>
       <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Ask in #neighborhood-captains</span></a>
       <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Sign-up form for new captains</span></a>
       <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Printable toolkit</b><span>Opens the print version in a new tab</span></a>
@@ -609,28 +618,35 @@
     var box = document.getElementById('check'); if (!box) return;
     var q = document.getElementById('check-q'), out = box.querySelector('.check-out'), timer = null, seq = 0;
     var SAY = {
-      member: ['Already signed on', 'No need to visit. They\'re in.'],
-      in_touch: ['Already in touch', 'Our team is already working with them. No need to visit.'],
-      recent: ['Visited recently', 'Someone stopped by {when}. Give it a few weeks before you go back.'],
-      skip: ['Please skip', 'They asked us not to reach out.'],
-      ok: ['Go for it', 'Nobody has reached out in the last month.']
+      member: ['Skip: already signed on', 'They\'re already in the coalition. No visit needed.'],
+      in_touch: ['Skip: already in touch', 'Our team is already working with them. No visit needed.'],
+      recent: ['Wait: visited recently', 'Someone stopped by {when}. Give it a few weeks before going back.'],
+      skip: ['Don\'t visit', 'They asked us not to reach out.'],
+      ok: ['Go for it', 'They\'re on our list, but nobody has reached out in the last month.']
     };
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function show(html) { out.innerHTML = html; }
     function run() {
       var v = q.value.trim(), my = ++seq;
-      if (v.length < 3) { show(''); return; }
+      if (!v) { show(''); return; }
+      if (v.length < 3) { show('<p class="msg">Keep typing…</p>'); return; }
       if (!window.BSBC_ENDPOINT) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
       show('<p class="msg">Checking…</p>');
       fetch(window.BSBC_ENDPOINT + '?check=' + encodeURIComponent(v)).then(function (r) { return r.json(); }).then(function (d) {
         if (my !== seq) return;
         if (!d || !d.checked) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
-        if (!d.matches.length) { show('<div class="hit"><span class="tag t-new">Not on our list yet</span><br>Go for it, and log the visit after so others know.</div>'); return; }
-        show(d.matches.map(function (m) {
+        if (!d.matches.length) { show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div>'); return; }
+        var exact = d.matches.filter(function (m) { return m.name.toLowerCase().replace(/[^a-z0-9]/g, '') === v.toLowerCase().replace(/[^a-z0-9]/g, ''); });
+        var list = exact.length ? exact : d.matches;
+        var close = list.every(function (m) { return m.close; });
+        var head = close ? '<p class="msg"><b>No exact match. Did you mean' + (list.length > 1 ? ' one of these' : '') + '?</b></p>'
+          : list.length > 1 ? '<p class="msg">' + list.length + ' businesses match. Find yours:</p>' : '';
+        show(head + list.map(function (m) {
           var s = SAY[m.status] || SAY.ok;
-          return '<div class="hit"><b>' + esc(m.name) + '</b>' + (m.hood ? esc(m.hood) + '<br>' : '') +
-            '<span class="tag t-' + m.status + '">' + s[0] + '</span>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</div>';
-        }).join('') + (d.matches.length > 1 ? '<p class="msg">Not the one you meant? Try the full name.</p>' : ''));
+          return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
+            '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</p></div>';
+        }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
+          : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
       }).catch(function () { if (my === seq) show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); });
     }
     q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 450); });
