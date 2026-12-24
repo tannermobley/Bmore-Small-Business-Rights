@@ -1212,7 +1212,7 @@ html { scroll-padding-top: 84px; }
 <div class="logo-tile"><img src="assets/businesses/urban%20reads.png" alt="Urban Reads Bookstore" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/dear%20globe.png" alt="Dear Globe Coffee Roasters" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#000000"><img src="assets/businesses/Chopped%20Broadway.png" alt="Chopped Broadway" loading="lazy"></div>
-<div class="logo-tile"><img src="assets/businesses/aru%20aru.png" alt="Aru Aru Modern Latin Street Food" loading="lazy"></div>
+<div class="logo-tile" data-owner="latino"><img src="assets/businesses/aru%20aru.png" alt="Aru Aru Modern Latin Street Food" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/mobtown.png" alt="Mobtown Vintage & Thrift" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/wight%20tea.png" alt="Wight Tea Co" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/wishbone.png" alt="Wishbone" loading="lazy"></div>
@@ -1301,7 +1301,7 @@ html { scroll-padding-top: 84px; }
 <div class="logo-tile"><img src="assets/businesses/extra%20roardinary.png" alt="ROAR Wellness" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/potluck.png" alt="Potluck" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/berries%20by%20quicha.png" alt="Berries by Quicha" loading="lazy"></div>
-<div class="logo-tile"><img src="assets/businesses/colado.png" alt="Colado Latino Network" loading="lazy"></div>
+<div class="logo-tile" data-owner="latino"><img src="assets/businesses/colado.png" alt="Colado Latino Network" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#201f1b"><img src="assets/businesses/another%20monday.png" alt="Another Monday" loading="lazy"></div>
 <div class="logo-tile filled" style="background:#020202"><img src="assets/businesses/beegees%20lounge.png" alt="The BeeGee&#x27;s Lounge" loading="lazy"></div>
 <div class="logo-tile"><img src="assets/businesses/cajou.png" alt="Cajou Creamery" loading="lazy"></div>
@@ -1750,6 +1750,17 @@ document.getElementById('btn-es').classList.remove('active');
 document.documentElement.lang = lang;
 document.getElementById('btn-en').setAttribute('aria-pressed', lang !== 'es');
 document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
+orderLogos();
+}
+// In Spanish, Latino-owned members (tiles with data-owner="latino") go to the front of the logo wall.
+// In English they go back to their usual spot. The comment left behind marks that spot.
+function orderLogos() {
+var wall = document.getElementById('logo-wall'); if (!wall) return;
+var es = document.documentElement.lang === 'es';
+var tiles = Array.prototype.slice.call(wall.querySelectorAll('.logo-tile[data-owner~="latino"]'));
+tiles.forEach(function (t) { if (!t._home) { t._home = document.createComment(''); t.parentNode.insertBefore(t._home, t); } });
+if (es) { tiles.reverse().forEach(function (t) { wall.insertBefore(t, wall.firstChild); }); }
+else { tiles.forEach(function (t) { t._home.parentNode.insertBefore(t, t._home); }); }
 }
 (function () {
 var saved = null;
@@ -1873,7 +1884,7 @@ t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize'
 <script src="assets/updates.js?v=202612231849"></script>
 <script src="assets/share-card.js"></script>
 <script src="assets/bsbc-config.js"></script>
-<script src="assets/members.js?v=2"></script>
+<script src="assets/members.js?v=3"></script>
 <script src="assets/tidy-text.js"></script>
 <script src="assets/email.js"></script>
 <script>

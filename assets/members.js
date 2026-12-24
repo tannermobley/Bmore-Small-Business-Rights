@@ -34,8 +34,10 @@
         var img = document.createElement('img'); img.src = m.logo; img.alt = m.name; img.loading = 'lazy';
         img.referrerPolicy = 'no-referrer';
         img.onerror = function () { tile.remove(); };
+        if (/latin/i.test(String(m.owners || ''))) tile.setAttribute('data-owner', 'latino');
         tile.appendChild(img); wall.insertBefore(tile, wall.firstChild);
       });
+      if (window.orderLogos) window.orderLogos();
     }
   }).catch(function () {});
 })();
