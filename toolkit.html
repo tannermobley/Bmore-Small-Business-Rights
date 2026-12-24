@@ -97,6 +97,14 @@
   .check-out .t-skip { background:var(--red); }
   .check-out .t-ok, .check-out .t-new, .check-out .t-follow { background:#2C6E98; }
   .check-out .msg { font-size:14.5px; }
+  .check-out .t-closed { background:#555; } .check-out .h-closed { border-left-color:#555; }
+  .check-out .wrong { background:none; border:0; padding:6px 0 0; font:inherit; font-size:13px; color:var(--mute); text-decoration:underline; cursor:pointer; min-height:32px; }
+  .check-out .fix { margin-top:8px; border-top:1px dashed var(--ink); padding-top:8px; }
+  .check-out .fix p { margin:0 0 6px; font-size:14px; }
+  .check-out .fix-opts { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
+  .check-out .fix-opts button { font:inherit; font-size:14px; padding:6px 10px; min-height:40px; border:2px solid var(--ink); background:#fff; cursor:pointer; }
+  .check-out .fix input { width:100%; font:inherit; font-size:15px; padding:8px; border:2px solid var(--ink); border-radius:0; }
+  .check-out .thanks { font-weight:600; color:#1E6B35; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
   .script .blank { color:var(--yellow); }
   .copy { margin-top:10px; width:100%; min-height:46px; background:var(--white); color:var(--ink); border:3px solid var(--ink); font:inherit; font-weight:600; font-size:16px; cursor:pointer; }
@@ -627,12 +635,13 @@
   (function () {
     var box = document.getElementById('check'); if (!box) return;
     var q = document.getElementById('check-q'), out = box.querySelector('.check-out'), timer = null, seq = 0;
-    var LIST = null, loading = null, CODES = { m: 'member', i: 'in_touch', r: 'recent', f: 'follow', s: 'skip', o: 'ok' };
+    var LIST = null, loading = null, CODES = { m: 'member', i: 'in_touch', r: 'recent', f: 'follow', s: 'skip', c: 'closed', o: 'ok' };
     var SAY = {
       member: ['Skip: already signed on', 'They\'re already in the coalition. No visit needed.'],
       in_touch: ['Skip: already in touch', 'Our team is already working with them. No visit needed.'],
       recent: ['Wait: visited recently', 'Someone stopped by {when}. Give it a few weeks before going back.'],
       skip: ['Don\'t visit', 'They asked us not to reach out.'],
+      closed: ['Closed', 'Our list says this business has closed. Let us know if it\'s open again.'],
       follow: ['Follow up', 'Someone talked to them {when} and they haven\'t signed on yet. A friendly follow-up could get them there.'],
       ok: ['Go for it', 'Nobody from the coalition has reached out yet.']
     };
@@ -666,14 +675,14 @@
       if (!window.BSBC_ENDPOINT || !window.fetch) return (loading = Promise.reject());
       loading = fetch(window.BSBC_ENDPOINT + '?checklist=1').then(function (r) { return r.json(); }).then(function (d) {
         if (!d || !d.list) throw 0;
-        LIST = d.list.map(function (r) { return { name: r[0], hood: r[1], status: CODES[r[2]] || 'ok', when: r[3], k: norm(r[0]) }; });
+        LIST = d.list.map(function (r) { return { name: r[0], hood: r[1], status: CODES[r[2]] || 'ok', when: r[3], ks: [norm(r[0])].concat(String(r[4] || '').split(/[,;\n]/).map(norm).filter(Boolean)) }; });
       });
       loading.catch(function () { loading = null; });
       return loading;
     }
     function find(v) {
       var key = norm(v), words = key.split(' ').filter(function (w) { return w.length > 1; }), hits = [];
-      LIST.forEach(function (m) { var sc = score(key, words, m.k); if (sc) hits.push({ m: m, sc: sc }); });
+      LIST.forEach(function (m) { var sc = Math.max.apply(null, m.ks.map(function (k) { return score(key, words, k); })); if (sc) hits.push({ m: m, sc: sc }); });
       hits.sort(function (a, b) { return b.sc - a.sc || a.m.name.localeCompare(b.m.name); });
       if (hits.length && hits[0].sc >= 3) hits = hits.filter(function (h) { return h.sc >= 3; });
       if (hits.length && hits[0].sc === 5) hits = hits.filter(function (h) { return h.sc === 5; });
@@ -687,7 +696,8 @@
       show(head + list.map(function (m) {
         var s = SAY[m.status] || SAY.ok;
         return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
-          '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : m.status === 'follow' ? 'before' : 'recently')) + '</p></div>';
+          '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : m.status === 'follow' ? 'before' : 'recently')) + '</p>' +
+          '<button type="button" class="wrong" data-biz="' + esc(m.name) + '" data-said="' + esc(s[0]) + '">Is this wrong?</button></div>';
       }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
         : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
     }
@@ -705,6 +715,23 @@
         }).catch(function () { if (my === seq) show(BROKEN); });
       });
     }
+    // "Is this wrong?" lets captains fix bad data from the sidewalk
+    out.addEventListener('click', function (e) {
+      var b = e.target.closest('.wrong'); if (!b) return;
+      var hit = b.parentNode;
+      b.outerHTML = '<div class="fix"><p><b>What\'s right?</b></p><div class="fix-opts">' +
+        ['Already signed on', 'Not signed on yet', 'It\'s closed', 'Something else'].map(function (o) { return '<button type="button" data-r="' + o + '">' + o + '</button>'; }).join('') +
+        '</div><input type="text" maxlength="200" placeholder="Anything else we should know? (optional)"></div>';
+      hit.querySelector('.fix-opts').addEventListener('click', function (ev) {
+        var o = ev.target.closest('button'); if (!o) return;
+        var fix = hit.querySelector('.fix'), note = fix.querySelector('input').value.trim(), me = null;
+        try { me = localStorage.getItem('bsbcCaptain'); } catch (x) {}
+        var url = window.BSBC_ENDPOINT + '?report=1&biz=' + encodeURIComponent(b.dataset.biz) + '&said=' + encodeURIComponent(b.dataset.said) +
+          '&right=' + encodeURIComponent(o.dataset.r) + '&note=' + encodeURIComponent(note) + '&from=' + encodeURIComponent(me || '');
+        fix.innerHTML = '<p class="thanks">Thanks. Our team will fix it this week.</p>';
+        if (window.BSBC_ENDPOINT) fetch(url).catch(function () {});
+      });
+    });
     q.addEventListener('focus', function () { load().catch(function () {}); });
     q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, LIST ? 120 : 300); });
     // Start loading as soon as the search box gets close to the screen
