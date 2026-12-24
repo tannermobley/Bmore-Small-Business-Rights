@@ -90,12 +90,12 @@
   .check-out .h-member, .check-out .h-in_touch { border-left-color:#1E6B35; }
   .check-out .h-recent { border-left-color:var(--orange); }
   .check-out .h-skip { border-left-color:var(--red); }
-  .check-out .h-ok, .check-out .h-new { border-left-color:#2C6E98; }
+  .check-out .h-ok, .check-out .h-new, .check-out .h-follow { border-left-color:#2C6E98; }
   .check-out .tag { display:inline-block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:16px; padding:2px 8px; color:#fff; background:var(--ink); }
   .check-out .t-member, .check-out .t-in_touch { background:#1E6B35; }
   .check-out .t-recent { background:var(--orange); }
   .check-out .t-skip { background:var(--red); }
-  .check-out .t-ok, .check-out .t-new { background:#2C6E98; }
+  .check-out .t-ok, .check-out .t-new, .check-out .t-follow { background:#2C6E98; }
   .check-out .msg { font-size:14.5px; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
   .script .blank { color:var(--yellow); }
@@ -627,13 +627,14 @@
   (function () {
     var box = document.getElementById('check'); if (!box) return;
     var q = document.getElementById('check-q'), out = box.querySelector('.check-out'), timer = null, seq = 0;
-    var LIST = null, loading = null, CODES = { m: 'member', i: 'in_touch', r: 'recent', s: 'skip', o: 'ok' };
+    var LIST = null, loading = null, CODES = { m: 'member', i: 'in_touch', r: 'recent', f: 'follow', s: 'skip', o: 'ok' };
     var SAY = {
       member: ['Skip: already signed on', 'They\'re already in the coalition. No visit needed.'],
       in_touch: ['Skip: already in touch', 'Our team is already working with them. No visit needed.'],
       recent: ['Wait: visited recently', 'Someone stopped by {when}. Give it a few weeks before going back.'],
       skip: ['Don\'t visit', 'They asked us not to reach out.'],
-      ok: ['Go for it', 'They\'re on our list, but nobody has reached out in the last month.']
+      follow: ['Follow up', 'Someone talked to them {when} and they haven\'t signed on yet. A friendly follow-up could get them there.'],
+      ok: ['Go for it', 'Nobody from the coalition has reached out yet.']
     };
     var BROKEN = '<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>';
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -686,7 +687,7 @@
       show(head + list.map(function (m) {
         var s = SAY[m.status] || SAY.ok;
         return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
-          '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</p></div>';
+          '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : m.status === 'follow' ? 'before' : 'recently')) + '</p></div>';
       }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
         : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
     }
