@@ -74,6 +74,19 @@
   .stop h3 { font-family:var(--cond); font-weight:900; font-size:28px; line-height:1; margin:9px 0 12px; text-transform:uppercase; }
   .panel ul, .acc ul { list-style:square; }
   .panel { background:var(--white); border:3px solid var(--ink); padding:14px; }
+  .check { background:var(--yellow); border:3px solid var(--ink); padding:12px 14px 14px; margin-bottom:12px; }
+  .check label { display:block; margin-bottom:8px; font-size:16px; }
+  .check input { width:100%; font:16px Lexend,sans-serif; padding:10px 12px; border:2px solid var(--ink); border-radius:0; background:#fff; min-height:46px; }
+  .check-out:empty { display:none; }
+  .check-out { margin-top:10px; display:flex; flex-direction:column; gap:8px; }
+  .check-out .hit { background:#fff; border:2px solid var(--ink); padding:9px 11px; font-size:14.5px; line-height:1.4; }
+  .check-out .hit b { display:block; font-size:15.5px; }
+  .check-out .tag { display:inline-block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:14px; padding:1px 7px; margin:3px 6px 2px 0; color:#fff; background:var(--ink); }
+  .check-out .t-member, .check-out .t-in_touch { background:#1E6B35; }
+  .check-out .t-recent { background:var(--orange); }
+  .check-out .t-skip { background:var(--red); }
+  .check-out .t-ok, .check-out .t-new { background:#2C6E98; }
+  .check-out .msg { font-size:14.5px; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
   .script .blank { color:var(--yellow); }
   .copy { margin-top:10px; width:100%; min-height:46px; background:var(--white); color:var(--ink); border:3px solid var(--ink); font:inherit; font-weight:600; font-size:16px; cursor:pointer; }
@@ -281,7 +294,7 @@
         <p class="first-note">No experience needed. Most captains start with shops they already go to.</p>
         <ol class="steps">
           <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
-          <li><b>Join our Discord.</b> In #neighborhood-captains, ask where to pick up flyers and post questions anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
+          <li><b>Get flyers and join our Discord.</b> <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers at home</a> (double-sided, then fold), or ask in #neighborhood-captains where to pick some up. Post questions there anytime. <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></li>
           <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you. <a href="#you">Make my link</a></li>
           <li><b>Visit 3 places you already go this week.</b> Read <a href="#prep">Before you go</a>, then follow the five steps in <a href="#visit">The visit</a>. It takes a few minutes per shop.</li>
           <li><b>Log the visits that don't end in a sign-up,</b> including the ones where they said no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
@@ -298,7 +311,7 @@
     <ul class="rules">
       <li><b>We can't take on individual cases.</b> We're all volunteers, so we can't step into one owner's fight with a landlord or the city. Instead, ask them to write down what's happening (dates, emails, photos, permit or case numbers) and send it to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>. Records like that help us show City Council what owners are up against. For grants, loans, coaching and lease help, point them to the <a href="/resources" target="_blank" rel="noopener">Resources page</a>.</li>
       <li><b>Stick to our demands.</b> If someone wants something added, say you'll bring it back to the group. <a href="#asks">See the demands</a></li>
-      <li><b>Stay in your neighborhood</b> (plus the one next door if you've taken it on) for visits, associations and your council rep. Check with us before reaching out anywhere else. A business you know somewhere else can still sign up, and it counts toward your total.</li>
+      <li><b>Focus on your neighborhood</b> for most of your visits, association asks and council meetings. A business you know somewhere else can still sign up, and it counts toward your total. Before you visit anyone, <a href="#check">search for them first</a> so no owner gets asked twice.</li>
       <li><b>Keep it short, since owners are working.</b> If they're not interested, thank them and move on. Don't argue about the bill.</li>
       <li><b>Don't know an answer?</b> Point them to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</li>
     </ul>
@@ -362,9 +375,15 @@
       <li class="stop">
         <span class="num" aria-hidden="true">1</span>
         <h3>Pick a place</h3>
+        <div class="check" id="check">
+          <label for="check-q"><b>Check first: has anyone reached out?</b></label>
+          <input id="check-q" type="search" autocomplete="off" placeholder="Type the business name">
+          <div class="check-out" aria-live="polite"></div>
+        </div>
         <div class="panel">
           <ul>
             <li><b>Stop by in person if you can.</b> It's easier to have a real conversation face to face.</li>
+            <li><b>Go when it's quiet.</b> Mid-morning or mid-afternoon on a weekday works best. Skip lunch and dinner rushes.</li>
             <li>Places you already go, since owners trust their regulars.</li>
             <li>Owners who've had landlord or permit trouble.</li>
             <li>Skip national chains, corporate-run locations and big out-of-town landlord groups. A franchise is fine if it's owned by someone local.</li>
@@ -406,9 +425,9 @@
         <h3>Get them signed up</h3>
         <div class="panel">
           <ul>
-            <li>Show the owner <a href="#qr">your sign-up QR code</a> so they can fill out the form on their own phone.</li>
+            <li>Show the owner <a href="#qr">your sign-up QR code</a> so they can fill out the form on their own phone. Don't fill it out for them. It's their business signing on, so they need to submit it themselves.</li>
             <li>Your name is built in, so it counts toward the <a href="#race">Race to 200</a>.</li>
-            <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
+            <li>Leave a <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">flyer</a> and show them the <a href="#members">next steps for their business</a>.</li>
             <li>Not ready today? <a href="#you">Text them your sign-up link</a> so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
         </div>
@@ -513,6 +532,7 @@
     <p class="lede">Grouped by when you'll need them. Stuck? Ask in #neighborhood-captains on <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Discord</a>.</p>
     <h3 class="grp">When you visit a business</h3>
     <div class="links">
+      <a href="#check"><b>Check a business</b><span>See if anyone reached out yet</span></a>
       <a href="#qr"><b>Your sign-up QR code</b><span>The owner scans it, you get credit</span></a>
       <a href="/join?as=business"><b>Owner sign-up form</b><span>Without your name built in</span></a>
       <a href="/checkin"><b>Log a visit</b><span>When they didn't sign up</span></a>
@@ -533,6 +553,7 @@
     </div>
     <h3 class="grp">For captains</h3>
     <div class="links">
+      <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener"><b>Flyer to print</b><span>Double-sided, then fold</span></a>
       <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Ask in #neighborhood-captains</span></a>
       <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Sign-up form for new captains</span></a>
       <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Printable toolkit</b><span>Opens the print version in a new tab</span></a>
@@ -583,6 +604,37 @@
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function () { openTarget(a.getAttribute('href').slice(1)); });
   });
+  // "Has anyone reached out?" search
+  (function () {
+    var box = document.getElementById('check'); if (!box) return;
+    var q = document.getElementById('check-q'), out = box.querySelector('.check-out'), timer = null, seq = 0;
+    var SAY = {
+      member: ['Already signed on', 'No need to visit. They\'re in.'],
+      in_touch: ['Already in touch', 'Our team is already working with them. No need to visit.'],
+      recent: ['Visited recently', 'Someone stopped by {when}. Give it a few weeks before you go back.'],
+      skip: ['Please skip', 'They asked us not to reach out.'],
+      ok: ['Go for it', 'Nobody has reached out in the last month.']
+    };
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function show(html) { out.innerHTML = html; }
+    function run() {
+      var v = q.value.trim(), my = ++seq;
+      if (v.length < 3) { show(''); return; }
+      if (!window.BSBC_ENDPOINT) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
+      show('<p class="msg">Checking…</p>');
+      fetch(window.BSBC_ENDPOINT + '?check=' + encodeURIComponent(v)).then(function (r) { return r.json(); }).then(function (d) {
+        if (my !== seq) return;
+        if (!d || !d.checked) { show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); return; }
+        if (!d.matches.length) { show('<div class="hit"><span class="tag t-new">Not on our list yet</span><br>Go for it, and log the visit after so others know.</div>'); return; }
+        show(d.matches.map(function (m) {
+          var s = SAY[m.status] || SAY.ok;
+          return '<div class="hit"><b>' + esc(m.name) + '</b>' + (m.hood ? esc(m.hood) + '<br>' : '') +
+            '<span class="tag t-' + m.status + '">' + s[0] + '</span>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : 'recently')) + '</div>';
+        }).join('') + (d.matches.length > 1 ? '<p class="msg">Not the one you meant? Try the full name.</p>' : ''));
+      }).catch(function () { if (my === seq) show('<p class="msg">Search isn\'t working right now. Ask in #neighborhood-captains on Discord.</p>'); });
+    }
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 450); });
+  })();
   var tabs = document.querySelectorAll('.tabs a');
   var secs = Array.prototype.map.call(tabs, function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
