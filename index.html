@@ -978,6 +978,17 @@ html { scroll-padding-top: 84px; }
 @media (max-width: 760px) {
   .ft-tag { font-size: 30px; line-height: 1; margin-bottom: 22px; }
 }
+.asks-toc { display: none; }
+@media (max-width: 760px) {
+  .asks-head { padding-bottom: 6px; }
+  .asks-sub { display: none; }
+  .asks-toc { display: block; list-style: none; margin: 16px 0 0; padding: 0; }
+  .asks-toc li { border-top: 1px solid rgba(255,255,255,.25); }
+  .asks-toc a { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: #FFFFFF; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 22px; letter-spacing: .01em; }
+  .asks-toc a::after { content: '\2193'; margin-left: auto; color: #FAB829; font-size: 22px; }
+  .asks-toc b { color: #FAB829; font-size: 30px; width: 22px; }
+  .ask { scroll-margin-top: 90px; }
+}
 </style>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -1069,9 +1080,15 @@ html { scroll-padding-top: 84px; }
 <p class="asks-kicker"><span data-lang="en">What we’re asking for</span><span data-lang="es" lang="es">Lo que pedimos</span></p>
 <h2><span data-lang="en">The Small Business Bill of Rights</span><span data-lang="es" lang="es">La Carta de Derechos para Pequeños Negocios</span></h2>
 <p class="asks-sub"><span data-lang="en">A three-pronged plan to give local businesses greater stability, hold chronically vacant storefronts accountable, and make Baltimore a better place to start and grow a business.</span><span data-lang="es" lang="es">Un plan de tres partes para dar más estabilidad a los negocios locales, hacer responsables a los dueños de locales vacíos por mucho tiempo y hacer de Baltimore un mejor lugar para abrir y hacer crecer un negocio.</span></p>
+<ol class="asks-toc">
+<li><a href="#ask-1"><b>1</b><span data-lang="en">Fair leases</span><span data-lang="es" lang="es">Contratos justos</span></a></li>
+<li><a href="#ask-2"><b>2</b><span data-lang="en">Fill empty storefronts</span><span data-lang="es" lang="es">Llenar locales vacíos</span></a></li>
+<li><a href="#ask-3"><b>3</b><span data-lang="en">Cut red tape</span><span data-lang="es" lang="es">Menos burocracia</span></a></li>
+</ol>
+
 </div>
 
-<div class="ask ask-1">
+<div class="ask ask-1" id="ask-1">
 <h3><span class="ask-num">1</span><span data-lang="en">Guarantee fair leases for small businesses</span><span data-lang="es" lang="es">Garantizar contratos justos para los pequeños negocios</span></h3>
 <details class="ask-why"><summary><span data-lang="en">Why it matters</span><span data-lang="es" lang="es">Por qué importa</span></summary><p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Almost anything a bad landlord does here is legal. They can refuse to renew without cause, raise rent with no notice, stick you with a $15,000 repair bill, or lock you out with your equipment inside, all without going to court.</span><span data-lang="es" lang="es">Casi todo lo que hace un mal arrendador aquí es legal. Puede negarse a renovar sin causa, subir la renta sin aviso, cobrarte una reparación de $15,000 o dejarte fuera con tu equipo adentro, todo sin pasar por un tribunal.</span></p></details>
 <ul class="ask-list two-col">
@@ -1085,7 +1102,7 @@ html { scroll-padding-top: 84px; }
 </div>
 
 <div class="ask-pair">
-<div class="ask ask-2">
+<div class="ask ask-2" id="ask-2">
 <h3><span class="ask-num">2</span><span data-lang="en">Bring vacant storefronts back to life</span><span data-lang="es" lang="es">Darle nueva vida a los locales vacíos</span></h3>
 <details class="ask-why"><summary><span data-lang="en">Why it matters</span><span data-lang="es" lang="es">Por qué importa</span></summary><p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Baltimore's vacancy tax only reaches buildings the city has cited as blighted. An owner can keep a storefront dark for years, with no for-lease sign, and pay the ordinary rate.</span><span data-lang="es" lang="es">El impuesto a los locales vacíos de Baltimore solo alcanza a los edificios que la ciudad declaró en ruinas. Un dueño puede dejar un local cerrado por años, sin letrero de "se renta", y pagar la tasa normal.</span></p></details>
 <div class="sf-grid sf-in-ask">
@@ -1099,7 +1116,7 @@ html { scroll-padding-top: 84px; }
 <li><span data-lang="en"><strong>Investing in tenant buildouts<span class="cm">,</span></strong> providing financial support for storefront renovations and reducing barriers for small businesses moving into vacant spaces.</span><span data-lang="es" lang="es"><strong>Invertir en la adecuación de locales<span class="cm">,</span></strong> con apoyo financiero para renovar locales y menos barreras para los pequeños negocios que se mudan a espacios vacíos.</span></li>
 </ul>
 </div>
-<div class="ask ask-3">
+<div class="ask ask-3" id="ask-3">
 <h3><span class="ask-num">3</span><span data-lang="en">Make it easier to open and grow a small business</span><span data-lang="es" lang="es">Facilitar abrir y hacer crecer un pequeño negocio</span></h3>
 <details class="ask-why"><summary><span data-lang="en">Why it matters</span><span data-lang="es" lang="es">Por qué importa</span></summary><p class="ask-problem"><strong><span data-lang="en">The problem:</span><span data-lang="es" lang="es">El problema:</span></strong> <span data-lang="en">Permits, inspections, licensing, and zoning run through agencies that don't talk to each other. Opening can take six months or more while rent comes due, and nearly $2 million in state funding goes unspent here every year.</span><span data-lang="es" lang="es">Los permisos, las inspecciones, las licencias y la zonificación pasan por agencias que no se comunican entre sí. Abrir puede tomar seis meses o más mientras vence la renta, y casi $2 millones en fondos estatales se quedan sin usar aquí cada año.</span></p></details>
 <ul class="ask-list">
