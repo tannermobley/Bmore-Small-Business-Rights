@@ -35,7 +35,10 @@
         img.referrerPolicy = 'no-referrer';
         img.onerror = function () { tile.remove(); };
         if (/latin/i.test(String(m.owners || ''))) tile.setAttribute('data-owner', 'latino');
-        tile.appendChild(img); wall.insertBefore(tile, wall.firstChild);
+        tile.appendChild(img);
+        // New members go right after the pinned tiles, so the pinned ones stay on the first screen.
+        var pins = wall.querySelectorAll('.logo-tile[data-pin]'), last = pins[pins.length - 1];
+        wall.insertBefore(tile, last ? last.nextSibling : wall.firstChild);
       });
       if (window.orderLogos) window.orderLogos();
     }
