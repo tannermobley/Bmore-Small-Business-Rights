@@ -188,6 +188,20 @@
   .board .wk { display:block; color:var(--red); font-weight:600; font-size:13px; }
   .lb-more { width:100%; min-height:44px; margin-top:4px; font:inherit; font-weight:600; font-size:15px; background:none; border:3px dashed var(--ink); color:var(--ink); cursor:pointer; }
   .lb-msg { color:var(--mute); font-size:15px; margin:10px 0 0; }
+  .dist { background:var(--white); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:14px; margin:18px 0 0; }
+  .dist h3 { font-family:var(--cond); font-weight:900; font-size:26px; line-height:1; text-transform:uppercase; margin:0 0 6px; }
+  .dist > p { margin:0 0 12px; font-size:15px; }
+  .dist ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .dist li { border:3px solid var(--ink); padding:8px 10px 9px; background:var(--white); min-width:0; }
+  .dist li.need { background:var(--sky2); }
+  .dist .dn { display:block; font-family:var(--cond); font-weight:900; font-size:22px; line-height:1; text-transform:uppercase; }
+  .dist .rep { display:block; font-size:12.5px; color:var(--mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:2px 0 6px; }
+  .dist .n { display:block; font-size:14px; line-height:1.3; }
+  .dist .n b { font-family:var(--cond); font-weight:900; font-size:20px; }
+  .dist .cap { display:inline-block; margin-top:5px; font-family:var(--cond); font-weight:800; font-size:15px; text-transform:uppercase; padding:1px 7px; background:var(--ink); color:var(--yellow); }
+  .dist .cap.none { background:var(--red); color:#fff; }
+  .dist .go { display:flex; align-items:center; justify-content:center; min-height:46px; margin:12px 0 0; background:var(--red); color:#fff; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); font-family:var(--cond); font-weight:900; font-size:20px; text-transform:uppercase; text-decoration:none; }
+  .dist .fine { font-size:13px; color:var(--mute); margin:10px 0 0; }
   .sk { height:46px; background:var(--sky2); margin:0 0 6px; }
   .sk-big { height:56px; width:60%; margin-bottom:12px; } .sk-bar { height:22px; margin-bottom:24px; }
   .you { background:var(--yellow); border:3px solid var(--ink); box-shadow:6px 6px 0 var(--ink); padding:14px; margin:18px 0 0; }
@@ -523,6 +537,7 @@
       <p class="lb-msg">Loading the leaderboard…</p>
     </div>
     <div class="you" id="you"></div>
+    <div class="dist" id="dist" hidden></div>
     <details class="prizes">
       <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span>How sign-ups are counted, and the thank-you for the top 3</summary>
       <div class="body">
@@ -712,7 +727,7 @@
       return a.length >= 5 && dist(a, b) <= Math.max(2, Math.floor(b.length * 0.2)) ? 1 : 0;
     }
     function use(rows) {
-      LIST = rows.map(function (r) { return { name: r[0], hood: r[1], status: CODES[r[2]] || 'ok', when: r[3], ks: [norm(r[0])].concat(String(r[4] || '').split(/[,;\n]/).map(norm).filter(Boolean)) }; });
+      LIST = rows.map(function (r) { return { name: r[0], hood: r[1], district: r[5] || '', status: CODES[r[2]] || 'ok', when: r[3], ks: [norm(r[0])].concat(String(r[4] || '').split(/[,;\n]/).map(norm).filter(Boolean)) }; });
       var v = q.value.trim(); if (v.length >= 3) draw(find(v));
     }
     // The last list this phone saw shows up instantly; a fresh copy loads in the background
@@ -734,7 +749,7 @@
       hits.sort(function (a, b) { return b.sc - a.sc || a.m.name.localeCompare(b.m.name); });
       if (hits.length && hits[0].sc >= 3) hits = hits.filter(function (h) { return h.sc >= 3; });
       if (hits.length && hits[0].sc === 5) hits = hits.filter(function (h) { return h.sc === 5; });
-      return hits.slice(0, 6).map(function (h) { var m = h.m; return { name: m.name, hood: m.hood, status: m.status, when: m.when, close: h.sc < 3 }; });
+      return hits.slice(0, 6).map(function (h) { var m = h.m; return { name: m.name, hood: m.hood, district: m.district, status: m.status, when: m.when, close: h.sc < 3 }; });
     }
     function draw(list) {
       if (!list.length) { show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div>'); return; }
@@ -743,7 +758,7 @@
         : list.length > 1 ? '<p class="msg">' + list.length + ' businesses match. Find yours:</p>' : '';
       show(head + list.map(function (m) {
         var s = SAY[m.status] || SAY.ok;
-        return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + (m.hood ? '<span class="hood">' + esc(m.hood) + '</span>' : '') +
+        return '<div class="hit h-' + m.status + '"><span class="tag t-' + m.status + '">' + s[0] + '</span><b>' + esc(m.name) + '</b>' + ((m.hood || m.district) ? '<span class="hood">' + esc([m.hood, m.district ? 'District ' + m.district : ''].filter(Boolean).join(', ')) + '</span>' : '') +
           '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : m.status === 'follow' ? 'before' : 'recently')) + '</p>' +
           '<button type="button" class="wrong" data-biz="' + esc(m.name) + '" data-said="' + esc(s[0]) + '">Is this wrong?</button></div>';
       }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
@@ -952,10 +967,28 @@
       if (rows.length > TOP) html += '<button type="button" class="lb-more" id="lb-more" aria-expanded="' + lbAll + '">' + (lbAll ? 'Show top ' + TOP + ' only' : 'Show all ' + rows.length) + '</button>';
     }
     lbBox.innerHTML = html;
+    renderDistricts(d.districts);
     lbBox.querySelectorAll('.lb-tabs button').forEach(function (b) { b.addEventListener('click', function () { lbView = b.getAttribute('data-v'); render(); }); });
     var more = document.getElementById('lb-more');
     if (more) more.addEventListener('click', function () { lbAll = !lbAll; render(); });
     renderYou();
+  }
+  // Sign-ups and captains in each council district. No caps: any district can have as many captains as want in.
+  function renderDistricts(dd) {
+    var box = document.getElementById('dist');
+    if (!box || !dd || !Array.isArray(dd.list)) return;
+    var low = dd.list.map(function (x) { return x.biz; }).sort(function (a, b) { return a - b; })[4];
+    box.innerHTML = '<h3>Captains by council district</h3>' +
+      '<p>Pick the district you want to organize in when you sign up as a captain. There\'s no limit, so more than one captain can work the same district. Blue districts have the fewest sign-ups so far.</p>' +
+      '<ol>' + dd.list.map(function (x) {
+        var need = x.biz <= low;
+        return '<li class="' + (need ? 'need' : '') + '"><span class="dn">District ' + x.d + '</span><span class="rep">' + esc(x.rep) + '</span>' +
+          '<span class="n"><b>' + x.biz + '</b> signed on</span>' +
+          '<span class="cap' + (x.captains ? '' : ' none') + '">' + (x.captains ? x.captains + (x.captains === 1 ? ' captain' : ' captains') : 'No captains yet') + '</span></li>';
+      }).join('') + '</ol>' +
+      '<a class="go" href="/join?role=captain">Sign up as a captain</a>' +
+      '<p class="fine">Counted from members\' business addresses. Members outside the city or without an address aren\'t in these numbers.</p>';
+    box.hidden = false;
   }
   function standing() {
     if (!lbData) return '';
