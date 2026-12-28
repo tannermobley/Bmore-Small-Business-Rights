@@ -281,6 +281,14 @@
   .sheet-out { font-size:14px; font-weight:500; color:var(--ink); white-space:nowrap; }
   .sheet iframe { flex:1; width:100%; border:0; background:var(--white); }
   body.locked { overflow:hidden; }
+  .first { background:var(--yellow); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--red); }
+  .first summary { font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:24px; line-height:1.05; letter-spacing:.01em; }
+  .first summary span:not(.si) { font-family:inherit; text-transform:none; font-size:15px; font-weight:600; color:var(--ink); letter-spacing:0; margin-top:4px; }
+  .first summary span:not(.si) { font-family:Lexend,Arial,sans-serif; }
+  .first summary span.si { background:var(--white) !important; }
+  .first:not([open]) summary span:not(.si)::after { content:'Tap to open \2192'; display:block; margin-top:6px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+  .first summary::after { color:var(--ink); }
+  .first .body { background:var(--white); padding-top:14px; border-top:3px solid var(--ink); }
 </style>
 <style>.skip-link{position:absolute;left:8px;top:-60px;z-index:3000;background:#FAB829;color:#1C1C1C;border:2px solid #1C1C1C;padding:10px 14px;font:700 16px/1 Arial,sans-serif;text-decoration:none;}.skip-link:focus{top:8px;}</style>
 </head>
@@ -434,11 +442,11 @@
               <dt>"My landlord would see that."</dt>
               <dd>Totally fair. They can sign on without being listed publicly. We may still share their name privately with City Council.</dd>
               <dt>"I'm slammed."</dt>
-              <dd>No problem. Leave a flyer and check back another day.</dd>
+              <dd>No problem. Leave a flyer, point out the free resources on the back and check back another day.</dd>
               <dt>"I don't want to get political."</dt>
               <dd>Signing on just adds their name. Speaking up publicly is their call.</dd>
               <dt>Not interested?</dt>
-              <dd>Thank them and move on. Don't argue about the bill.</dd>
+              <dd>Thank them, leave a flyer and point out the free resources on the back. Don't argue about the bill.</dd>
             </dl>
           </div>
         </details>
@@ -450,6 +458,7 @@
           <ul>
             <li>Show the owner your sign-up QR code so they can fill out the form on their own phone. Don't fill it out for them. It's their business signing on, so they need to submit it themselves.</li>
             <li>Your name is built in, so it counts toward the <a href="#race">Race to 200</a>.</li>
+            <li><b>Give them something right away:</b> point out the free resources on the back of the flyer (grants, lease help, permits). Their welcome email has the link too.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
             <li>Not ready today? Text them your sign-up link so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
