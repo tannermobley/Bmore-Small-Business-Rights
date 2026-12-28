@@ -106,6 +106,9 @@
   .check-out .fix input { width:100%; font:inherit; font-size:15px; padding:8px; border:2px solid var(--ink); border-radius:0; }
   .check-out .thanks { font-weight:600; color:#1E6B35; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
+  .script p { margin:0 0 12px; font-size:16px; line-height:1.5; }
+  .script p:last-child { margin-bottom:0; }
+  .script b { color:#fff; font-weight:700; }
   .script .blank { color:var(--yellow); }
   .copy { margin-top:10px; width:100%; min-height:46px; background:var(--white); color:var(--ink); border:3px solid var(--ink); font:inherit; font-weight:600; font-size:16px; cursor:pointer; }
   .copy[data-done] { background:var(--yellow); }
@@ -438,7 +441,11 @@
       <li class="stop">
         <span class="num" aria-hidden="true">2</span>
         <h3>Say hi</h3>
-        <div class="script" id="script">Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition. Right now a landlord here can raise your rent with no warning or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape. We're 130+ local businesses and neighbors pushing City Council to fix both. Can I show you the sign-up? It takes two minutes.</div>
+        <div class="script" id="script">
+          <p>Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition.</p>
+          <p>Right now a landlord here can raise your rent with no warning or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape.</p>
+          <p>We're 130+ local businesses and neighbors pushing City Council to fix both. <b>Can I show you the sign-up? It takes two minutes.</b></p>
+        </div>
         <button class="copy" type="button" data-copy="script">Copy the script</button>
       </li>
       <li class="stop">
