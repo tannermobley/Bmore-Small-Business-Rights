@@ -129,6 +129,9 @@
   .rules { list-style:none; padding:0; margin:0; background:var(--white); border:3px solid var(--ink); }
   .rules li { padding:14px 14px 14px 44px; position:relative; border-top:2px solid var(--sky); margin:0; }
   .rules li:first-child { border-top:none; }
+  .rules .sub { list-style:none; margin:8px 0 0; padding:0; }
+  .rules .sub li { padding:4px 0 4px 18px; border:none; }
+  .rules .sub li::before { left:2px; top:13px; width:7px; height:7px; background:var(--ink); }
   .rules li::before { content:""; position:absolute; left:16px; top:21px; width:13px; height:13px; background:var(--red); }
 
   .grp { font-family:var(--cond); font-weight:800; font-size:21px; text-transform:uppercase; margin:20px 0 8px; color:var(--red); }
@@ -304,10 +307,10 @@
 
 <nav class="tabs" aria-label="Sections">
   <div class="wrap">
-    <a href="#prep"><small>Step 1</small>Prep</a>
+    <a href="#prep"><small>Step 1</small>Before</a>
     <a href="#visit"><small>Step 2</small>Visit</a>
-    <a href="#next"><small>Step 3</small>Follow up</a>
-    <a href="#race"><small>Race to</small>200</a>
+    <a href="#next"><small>Step 3</small>After</a>
+    <a href="#race"><small>Race to 200</small>Leaderboard</a>
     <a href="#links"><small>Forms &amp;</small>Links</a>
   </div>
 </nav>
@@ -338,13 +341,17 @@
     <p class="lede">Read this once before your first visit.</p>
     <h3 class="grp" id="rules">Ground rules</h3>
     <ul class="rules">
-      <li><b>We can't take on individual cases.</b> We're all volunteers, so we can't step into one owner's fight with a landlord or the city. Instead, ask them to write down what's happening (dates, emails, photos, permit or case numbers) and send it to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>. Records like that help us show City Council what owners are up against. For grants, loans, coaching and lease help, point them to the <a href="/resources" target="_blank" rel="noopener">Resources page</a>.</li>
-      <li><b>Stick to our demands.</b> If someone wants something added, say you'll bring it back to the group. <a href="#asks">See the demands</a></li>
-      <li><b>Focus on your neighborhood</b> for most of your visits, association asks and council meetings. A business you know somewhere else can still sign up, and it counts toward your total. Before you visit anyone, <a href="#check">search for them first</a> so no owner gets asked twice.</li>
-      <li><b>Keep it short, since owners are working.</b> If they're not interested, thank them and move on. Don't argue about the bill.</li>
-      <li><b>Don't know an answer?</b> Point them to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</li>
+      <li><b>We don't take on individual cases.</b> We're all volunteers.
+        <ul class="sub">
+          <li>Ask them to write down what's happening (dates, emails, photos, case numbers) and email it to <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>. It helps us make the case to City Council.</li>
+          <li>For grants, loans or lease help, send them to the <a href="/resources" target="_blank" rel="noopener">Resources page</a>.</li>
+        </ul></li>
+      <li><b>Stick to our demands.</b> Asked to add something? Say you'll take it back to the group. <a href="#asks">See the demands</a></li>
+      <li><b>Stay mostly in your neighborhood.</b> Shops in other areas still count. <a href="#check">Search before each visit</a> so no one gets asked twice.</li>
+      <li><b>Keep it short.</b> Not interested? Thank them and go. Don't argue.</li>
+      <li><b>Stuck on a question?</b> Give them our email: <a href="mailto:bmoresmallbizrights@gmail.com">bmoresmallbizrights@gmail.com</a>.</li>
     </ul>
-    <h3 class="grp" id="lookup">Know the campaign</h3>
+    <h3 class="grp" id="lookup">What we're fighting for</h3>
     <div class="acc">
       <details id="asks">
         <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><b>What we're asking for</b><span>The three parts of the Bill of Rights</span></summary>
@@ -361,10 +368,10 @@
         </div>
       </details>
       <details>
-        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg></span><b>Talking points</b><span>Open with a place people love, then the problem and the ask</span></summary>
+        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg></span><b>Talking points</b></summary>
         <div class="body">
           <h4>Our neighborhood spots are at risk because of predatory landlords.</h4>
-          <p>The places that put the charm in Charm City have zero meaningful tenant protections. A landlord can refuse a renewal, raise the rent with no notice, stick a tenant with repairs or change the locks with their stuff inside, without going to court. And when they try to open or grow, slow permits and red tape at City Hall make it worse.</p>
+          <p>The places that put the charm in Charm City have almost no tenant protections. A landlord can refuse a renewal, raise the rent with no notice, stick a tenant with repairs or change the locks with their stuff inside, without going to court. And when they try to open or grow, slow permits and red tape at City Hall make it worse.</p>
           <h4>Baltimore already knows it has a vacancy problem.</h4>
           <p>Count the empty storefronts on any commercial street. Many don't even have a lease sign.</p>
           <h4>Local businesses build generational wealth.</h4>
@@ -376,7 +383,7 @@
         </div>
       </details>
       <details>
-        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/></svg></span><b>Tough questions</b><span>Pushback from owners, neighbors and council staff</span></summary>
+        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/></svg></span><b>Tough questions</b></summary>
         <div class="body">
           <h4>"Won't landlords pass it on to tenants?"</h4>
           <p>You can't pass a vacancy fee to a tenant you don't have. It disappears once someone's in the space.</p>
@@ -391,7 +398,7 @@
           <h4>"When could this become law?"</h4>
           <p>We expect the first bills in early 2027, followed by hearings at City Hall. The full Bill of Rights will take a few bills.</p>
           <h4>"Who's funding this volunteer effort?"</h4>
-          <p>Nobody's calling the shots but us. We're entirely volunteer-led, and our <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">GoFundMe</a> covers printing and materials.</p>
+          <p>We're all volunteers. Our <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">GoFundMe</a> pays for printing.</p>
         </div>
       </details>
     </div>
@@ -458,7 +465,7 @@
           <ul>
             <li>Show the owner your sign-up QR code so they can fill out the form on their own phone. Don't fill it out for them. It's their business signing on, so they need to submit it themselves.</li>
             <li>Your name is built in, so it counts toward the <a href="#race">Race to 200</a>.</li>
-            <li><b>Give them something right away:</b> point out the free resources on the back of the flyer (grants, lease help, permits). Their welcome email has the link too.</li>
+            <li>Point out the free resources on the back of the flyer (grants, lease help, permits). Their welcome email has the link too.</li>
             <li>Leave a flyer and show them the <a href="#members">next steps for their business</a>.</li>
             <li>Not ready today? Text them your sign-up link so they can do it later and it still counts for you. Ask if you can come back and check in.</li>
           </ul>
@@ -507,7 +514,7 @@
 
   <section id="next">
     <h2 class="h2">After the visit</h2>
-    <p class="lede">What to show an owner once they sign on, plus ways to go further. Tap a topic.</p>
+    <p class="lede">What to show an owner after they sign on, and more ways to help.</p>
     <div class="acc">
       <details id="members">
         <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l2-5h12l2 5"/><path d="M4 9h16v1.5a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 10.5z"/><path d="M6 13v7h12v-7M10 20v-4h4v4"/></svg></span><b>For the business</b><span>Show the owner once they sign up</span></summary>
@@ -533,19 +540,19 @@
         </div>
       </details>
       <details>
-        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg></span><b>Bring in your association</b><span>One five-minute ask at their next meeting</span></summary>
+        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21 19"/></svg></span><b>Bring in your association</b></summary>
         <div class="body">
           <h4>Get on the agenda</h4>
           <p>Ask the president for five minutes at the next meeting, tell us in #neighborhood-captains on Discord once you have a date, and bring a local owner if one can make it.</p>
-          <h4>Make two asks</h4>
+          <h4>What to ask for</h4>
           <p>Sign on to the coalition (the <a href="/join?as=business">sign-up form</a> works for associations too) and send a letter of support to their councilmember and Council President Cohen.</p>
-          <h4>Close it out</h4>
+          <h4>After the meeting</h4>
           <p>Send them the fill-in letter, ask them to cc us so we can count it, and post the win in #neighborhood-captains on Discord.</p>
           <span class="acts"><a class="btn" href="https://docs.google.com/document/d/1zhjJV25Y5SUBZnYnzHr5IXM0ZG3_6iJ1JZheU76jEYY/copy" target="_blank" rel="noopener">Copy the letter</a></span>
         </div>
       </details>
       <details>
-        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6H3z"/><path d="M3 21h18M5 9v12M19 9v12M9.5 12v9M14.5 12v9"/></svg></span><b>Meet your council rep</b><span>Before, during and after a 15-minute meeting</span></summary>
+        <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 6H3z"/><path d="M3 21h18M5 9v12M19 9v12M9.5 12v9M14.5 12v9"/></svg></span><b>Meet your council rep</b></summary>
         <div class="body">
           <h4>Tell us first</h4>
           <p>Post in #neighborhood-captains on Discord or email us before your meeting. We'll help the owners prep and fill you in on where your rep stands.</p>
@@ -564,12 +571,12 @@
 
   <section id="links">
     <h2 class="h2">Every link</h2>
-    <p class="lede">Grouped by when you'll need them. Stuck? Ask in #neighborhood-captains on <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Discord</a>.</p>
+    <p class="lede">Stuck? Ask in #neighborhood-captains on <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Discord</a>.</p>
     <h3 class="grp">When you visit a business</h3>
     <div class="links">
       <a href="#check"><b>Check a business</b><span>See if anyone reached out yet</span></a>
       <a href="#qr"><b>Your sign-up QR code</b><span>The owner scans it, you get credit</span></a>
-      <a href="/join?as=business"><b>Owner sign-up form</b><span>Without your name built in</span></a>
+      <a href="/join?as=business"><b>Blank sign-up form</b><span>Owner adds your name to count it</span></a>
       <a href="/checkin"><b>Log a visit</b><span>When they didn't sign up</span></a>
       <a href="#you"><b>Your personal sign-up link</b><span>Has your name built in</span></a>
     </div>
@@ -591,7 +598,6 @@
       <a href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener"><b>Flyer to print</b><span>One page, print double-sided</span></a>
       <a href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener"><b>Our Discord</b><span>Ask in #neighborhood-captains</span></a>
       <a href="/join?as=volunteer&amp;role=captain"><b>Become a captain</b><span>Sign-up form for new captains</span></a>
-      <a href="https://canva.link/bsbc-neighborhood-captain-toolkit" target="_blank" rel="noopener"><b>Printable toolkit</b><span>Opens the print version in a new tab</span></a>
       <a href="https://instagram.com/bmoresmallbizrights" target="_blank" rel="noopener"><b>Our Instagram</b><span>@bmoresmallbizrights</span></a>
       <a href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener"><b>Chip in</b><span>Donate on GoFundMe</span></a>
     </div>
@@ -607,8 +613,8 @@
 
 <div class="dock">
   <div class="wrap">
-    <a class="btn red" href="#qr">Sign-up QR<small>Owner scans to join</small></a>
-    <a class="btn" href="/checkin">Log a visit<small>If they didn't sign up</small></a>
+    <a class="btn red" href="#qr">Show my QR code<small>Owner signs up</small></a>
+    <a class="btn" href="/checkin">Log a visit<small>No sign-up? Log it</small></a>
   </div>
 </div>
 
