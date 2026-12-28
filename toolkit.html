@@ -296,6 +296,15 @@
   .first:not([open]) summary span:not(.si)::after { content:'Tap to open \2192'; display:block; margin-top:6px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
   .first summary::after { color:var(--ink); }
   .first .body { background:var(--white); padding-top:14px; border-top:3px solid var(--ink); }
+  .first .stp { list-style:none; margin:0; padding:0; }
+  .stp li { display:grid; grid-template-columns:40px 1fr; gap:12px; padding:14px 0; border-top:2px solid var(--sky); }
+  .stp li:first-child { border-top:none; padding-top:2px; }
+  .stp .n { width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--yellow); border:3px solid var(--ink); font-family:var(--cond); font-weight:900; font-size:24px; box-sizing:border-box; }
+  .stp b { display:block; font-family:var(--cond); font-weight:800; text-transform:uppercase; font-size:22px; line-height:1.05; }
+  .stp p { margin:4px 0 0; font-size:15px; line-height:1.45; }
+  .stp-acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .first .stp-acts .btn { width:auto; min-height:40px; padding:0 14px; font-size:17px; margin:0; }
+  .stp-foot { margin:6px 0 0; padding:10px 12px; background:var(--sky2); font-size:14.5px; }
 </style>
 <style>.skip-link{position:absolute;left:8px;top:-60px;z-index:3000;background:#FAB829;color:#1C1C1C;border:2px solid #1C1C1C;padding:10px 14px;font:700 16px/1 Arial,sans-serif;text-decoration:none;}.skip-link:focus{top:8px;}</style>
 </head>
@@ -327,15 +336,15 @@
     <details class="first">
       <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2.5 4L17 12H5"/></svg></span>New captain? Start here<span>5 steps to your first week</span></summary>
       <div class="body">
-        <p class="first-note">No experience needed. Most captains start with shops they already go to.</p>
-        <ol class="steps">
-          <li><b>Sign up as a captain.</b> Tell us your neighborhood and someone from our team will reach out.<a class="btn red cap-btn" href="/join?as=volunteer&amp;role=captain">Become a captain</a></li>
-          <li><b>Get flyers and join our Discord.</b> Print flyers at home (one page, double-sided), or ask in #neighborhood-captains where to pick some up. Post questions there anytime.<span class="acts"><a class="btn" href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers</a><a class="btn" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></span></li>
-          <li><b>Get your personal sign-up link.</b> Type your name in the yellow box below. It has your name built in, so any business that signs up through it counts for you.<span class="acts"><a class="btn red" href="#you">Make my link</a></span></li>
-          <li><b>Visit 3 businesses this week.</b> Places you already go are the easiest start. Read Before you go once, then follow the five steps in The visit. It takes a few minutes per shop.<span class="acts"><a class="btn" href="#prep">Before you go</a><a class="btn" href="#visit">The visit</a></span></li>
-          <li><b>Log the visits that don't end in a sign-up,</b> including the ones where they said no. It takes 30 seconds and keeps our tracker up to date. Sign-ups through your QR code or link count for you on their own.<a class="btn cap-btn" href="/checkin">Log a visit</a></li>
+        <p class="first-note">No experience needed.</p>
+        <ol class="stp">
+          <li><span class="n" aria-hidden="true">1</span><div><b>Sign up as a captain</b><p>Tell us your neighborhood. We'll reach out.</p><span class="stp-acts"><a class="btn red" href="/join?as=volunteer&amp;role=captain">Become a captain</a></span></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><b>Get flyers and join Discord</b><p>Print at home (one page, double-sided) or ask in #neighborhood-captains for a stack.</p><span class="stp-acts"><a class="btn" href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers</a><a class="btn" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></span></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><b>Make your sign-up link</b><p>Your name is built in, so every business that signs up through it counts for you.</p><span class="stp-acts"><a class="btn red" href="#you">Make my link</a></span></div></li>
+          <li><span class="n" aria-hidden="true">4</span><div><b>Visit 3 businesses this week</b><p>Start with places you already go. Each visit takes a few minutes.</p><span class="stp-acts"><a class="btn" href="#prep">Before you go</a><a class="btn" href="#visit">The visit</a></span></div></li>
+          <li><span class="n" aria-hidden="true">5</span><div><b>Log visits that don't end in a sign-up</b><p>Even the no's. Takes 30 seconds. Sign-ups through your link count on their own.</p><span class="stp-acts"><a class="btn" href="/checkin">Log a visit</a></span></div></li>
         </ol>
-        <p class="first-note" style="margin:12px 0 0">After your first week, aim for 5 visits a month and post how it went in #neighborhood-captains on Discord.</p>
+        <p class="stp-foot"><b>After week one:</b> 5 visits a month, and post how it went in #neighborhood-captains.</p>
       </div>
     </details>
   </div>
