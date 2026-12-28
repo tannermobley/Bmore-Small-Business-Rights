@@ -702,7 +702,7 @@ footer .footer-links a:last-child { color: #D94F3D; text-decoration: none; }
 .precedent-sub { font-size: 18px; font-weight: 500; color: #1C1C1C; margin: -6px 0 22px; }
 
 /* ── Leadership toggle ── */
-.team { margin: 6px 0 10px; }
+.team { margin: 6px 0 10px; scroll-margin-top: 90px; }
 .team summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-size: 22px; color: #1C1C1C; background: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #FAB829; padding: 12px 22px; margin-top: 6px; }
 .team summary:hover { background: #FAB829; box-shadow: 4px 4px 0 #1C1C1C; }
 .team summary::-webkit-details-marker { display: none; }
@@ -1328,7 +1328,7 @@ html { scroll-padding-top: 84px; }
 <div class="logo-tile"><a href="https://www.fleurtopia.design/" target="_blank" rel="noopener"><img src="assets/businesses/fleurtopia.png" alt="Fleurtopia" loading="lazy"></a></div>
 </div>
 <button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 130+ members';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 130 miembros';"><span data-lang="en" class="m-en">See all 130+ members</span><span data-lang="es" lang="es" class="m-es">Ver los más de 130 miembros</span></button>
-<details class="team">
+<details class="team" id="team">
 <summary><span data-lang="en">About us and our team</span><span data-lang="es" lang="es">Sobre nosotros y nuestro equipo</span></summary>
 <div class="team-about">
 <h3><span data-lang="en">What is BSBC?</span><span data-lang="es" lang="es">¿Qué es BSBC?</span></h3>
@@ -1782,6 +1782,7 @@ var q = (location.search.match(/[?&]lang=(en|es)\b/) || [])[1];
 if (q) setLang(q); else if (saved === 'es') setLang('es');
 })();
 // Links like /?letter=1 or /#letter open the letter form right away (QR codes, emails, the 404 page)
+(function(){function t(){if(location.hash==='#team'){var d=document.getElementById('team');if(d){d.open=true;d.scrollIntoView();}}}window.addEventListener('load',t);window.addEventListener('hashchange',t);})();
 if (/[?&]letter=1\b/.test(location.search) || location.hash === '#letter') { window.addEventListener('load', function () { setTimeout(openDrawer, 300); }); }
 </script>
 
