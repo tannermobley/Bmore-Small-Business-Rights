@@ -209,10 +209,12 @@
   .dist .n { display:block; font-size:15px; }
   .dist .n b { font-family:var(--cond); font-weight:900; font-size:22px; }
   .dkey .kn { flex-basis:100%; color:var(--mute); } .dkey .kn a { color:var(--ink); font-weight:600; }
+  .dsub { font-size:13.5px; color:var(--mute); margin:0 0 8px; }
+  .dist .gl { display:block; font-size:14px; color:var(--mute); margin:2px 0 0; }
   .dh { font-family:var(--cond); font-weight:900; font-size:21px; text-transform:uppercase; margin:16px 0 6px; }
   .drank { list-style:none; margin:0; padding:0; }
   .drank li { margin:0 0 5px; }
-  .drank button { width:100%; display:grid; grid-template-columns:82px 1fr 46px; grid-template-rows:auto auto; gap:2px 8px; align-items:center; text-align:left; font:inherit; background:var(--white); border:2px solid var(--ink); padding:6px 8px; cursor:pointer; color:var(--ink); }
+  .drank button { width:100%; display:grid; grid-template-columns:82px 1fr 64px; grid-template-rows:auto auto; gap:2px 8px; align-items:center; text-align:left; font:inherit; background:var(--white); border:2px solid var(--ink); padding:6px 8px; cursor:pointer; color:var(--ink); }
   .drank button[aria-pressed="true"] { outline:4px solid var(--red); outline-offset:-2px; }
   .drank .rn { font-family:var(--cond); font-weight:800; font-size:17px; text-transform:uppercase; }
   .drank .rbar { height:14px; border:2px solid var(--ink); background:var(--white); }
@@ -1020,22 +1022,22 @@
     var s = dSel && by[dSel], info;
     if (s) {
       info = '<span class="dn">District ' + s.d + '</span><span class="dh2">' + (DHOOD[s.d] ? 'Including ' + DHOOD[s.d] + ' and more' : '') + '</span><span class="rep">Council member ' + esc(s.rep) + '</span>' +
-        '<span class="n"><b>' + s.biz + '</b> of about ' + DGOAL + ' businesses signed on</span>' +
+        '<span class="n"><b>' + s.biz + '</b> ' + (s.biz === 1 ? 'business has' : 'businesses have') + ' signed on so far</span><span class="gl">Our goal here: about ' + DGOAL + ' sign-ups</span>' +
         '<span class="cap' + (s.captains ? '' : ' none') + '">' + (s.captains ? dWord(s.captains, 'captain', 'captains') : 'No captains yet') + '</span>' +
-        (s.biz === 0 ? '<p>No businesses here have signed on yet. Captains here would make a big difference.</p>' : s.biz < DGOAL ? '<p>' + (DGOAL - s.biz) + ' more to get this district on track.</p>' : '<p>On track. There\'s still room for more captains here.</p>');
+        (s.biz === 0 ? '<p>Captains here would make a big difference.</p>' : s.biz < DGOAL ? '<p>' + (DGOAL - s.biz) + ' more sign-ups to reach the goal.</p>' : '<p>Goal reached. There\'s still room for more captains and more sign-ups here.</p>');
     } else info = '<p class="tap">Tap a district on the map or in the list.</p>';
     var ranked = dd.list.slice().sort(function (a, b) { return a.biz - b.biz || a.captains - b.captains || a.d - b.d; });
     box.innerHTML = '<h3>Captains by council district</h3>' +
       '<p>Districts are the ones City Council members represent. Our goal of 200 works out to about ' + DGOAL + ' businesses in each of the 14 districts. There\'s no limit on captains, so more than one person can organize the same district.</p>' +
       '<div class="dmap">' + svg + '</div>' +
-      '<div class="dkey">' + [0, 1, 2, 3].map(function (c) { return '<span><i' + (c ? ' style="background:' + DFILL[c] + '"' : ' class="k0"') + '></i>' + DLABEL[c] + (c === 1 ? ' (1 to 6)' : c === 2 ? ' (7 to 13)' : c === 3 ? ' (' + DGOAL + '+)' : '') + '</span>'; }).join('') + '<span class="kn">Numbers on the map are council districts. Not sure which one you\'re in? <a href="https://www.baltimorecity.gov/city-council/our-work/find-elected-representatives" target="_blank" rel="noopener">Look up your address on the City Council site</a>.</span></div>' +
+      '<div class="dkey">' + [0, 1, 2, 3].map(function (c) { return '<span><i' + (c ? ' style="background:' + DFILL[c] + '"' : ' class="k0"') + '></i>' + DLABEL[c] + (c === 1 ? ' (1 to 6 sign-ups)' : c === 2 ? ' (7 to 13)' : c === 3 ? ' (' + DGOAL + ' or more)' : '') + '</span>'; }).join('') + '<span class="kn">Numbers on the map are council districts. Not sure which one you\'re in? <a href="https://www.baltimorecity.gov/city-council/our-work/find-elected-representatives" target="_blank" rel="noopener">Look up your address on the City Council site</a>.</span></div>' +
       '<div class="dinfo" aria-live="polite">' + info + '</div>' +
-      '<h4 class="dh">Where we need captains most</h4>' +
+      '<h4 class="dh">Where we need captains most</h4><p class="dsub">Bars show progress toward the goal of about ' + DGOAL + ' sign-ups per district.</p>' +
       '<ol class="drank">' + ranked.filter(function (x, i) { return dAll || i < 6 || x.d == dSel; }).map(function (x) {
         var pct = Math.min(100, Math.round(x.biz / DGOAL * 100));
         return '<li><button type="button" data-d="' + x.d + '" aria-pressed="' + (x.d == dSel) + '"><span class="rn">District ' + x.d + '</span>' +
           '<span class="rbar"><i style="width:' + pct + '%;background:' + (x.biz ? DFILL[dClass(x.biz)] : 'transparent') + '"></i></span>' +
-          '<span class="rv"><b>' + x.biz + '</b>/' + DGOAL + '</span>' +
+          '<span class="rv"><b>' + x.biz + '</b> signed</span>' +
           '<span class="rh">' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more' : '') + '</span>' +
           '<span class="rc' + (x.captains ? '' : ' none') + '">' + (x.captains ? dWord(x.captains, 'captain', 'captains') : 'No captains yet') + '</span></button></li>';
       }).join('') + '</ol>' +
