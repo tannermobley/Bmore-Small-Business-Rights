@@ -390,6 +390,8 @@ var LOADED = Date.now();
   if (qp.get('role') === 'captain') {
     var cap = form.querySelector('input[name="help"][value="Neighborhood Captain"]');
     if (cap) cap.checked = true;
+    var dpick = document.getElementById('district'), dq = qp.get('district');
+    if (dpick && dq && dpick.querySelector('option[value="' + dq.replace(/\D/g, '') + '"]')) dpick.value = dq.replace(/\D/g, '');
   }
   // Opened from the captain toolkit: say plainly what this form is for, in place of the general intro.
   var ctx = document.getElementById('ctx');
