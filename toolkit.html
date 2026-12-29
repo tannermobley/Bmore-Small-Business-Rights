@@ -208,7 +208,7 @@
   .dist .rep { display:block; font-size:13.5px; color:var(--mute); margin:2px 0 6px; }
   .dist .n { display:block; font-size:15px; }
   .dist .n b { font-family:var(--cond); font-weight:900; font-size:22px; }
-  .dkey .kn { flex-basis:100%; color:var(--mute); }
+  .dkey .kn { flex-basis:100%; color:var(--mute); } .dkey .kn a { color:var(--ink); font-weight:600; }
   .dh { font-family:var(--cond); font-weight:900; font-size:21px; text-transform:uppercase; margin:16px 0 6px; }
   .drank { list-style:none; margin:0; padding:0; }
   .drank li { margin:0 0 5px; }
@@ -1028,7 +1028,7 @@
     box.innerHTML = '<h3>Captains by council district</h3>' +
       '<p>Districts are the ones City Council members represent. Our goal of 200 works out to about ' + DGOAL + ' businesses in each of the 14 districts. There\'s no limit on captains, so more than one person can organize the same district.</p>' +
       '<div class="dmap">' + svg + '</div>' +
-      '<div class="dkey" aria-hidden="true">' + [0, 1, 2, 3].map(function (c) { return '<span><i' + (c ? ' style="background:' + DFILL[c] + '"' : ' class="k0"') + '></i>' + DLABEL[c] + (c === 1 ? ' (1 to 6)' : c === 2 ? ' (7 to 13)' : c === 3 ? ' (' + DGOAL + '+)' : '') + '</span>'; }).join('') + '<span class="kn">Numbers on the map are council districts.</span></div>' +
+      '<div class="dkey">' + [0, 1, 2, 3].map(function (c) { return '<span><i' + (c ? ' style="background:' + DFILL[c] + '"' : ' class="k0"') + '></i>' + DLABEL[c] + (c === 1 ? ' (1 to 6)' : c === 2 ? ' (7 to 13)' : c === 3 ? ' (' + DGOAL + '+)' : '') + '</span>'; }).join('') + '<span class="kn">Numbers on the map are council districts. Not sure which one you\'re in? <a href="https://www.baltimorecity.gov/city-council/our-work/find-elected-representatives" target="_blank" rel="noopener">Look up your address on the City Council site</a>.</span></div>' +
       '<div class="dinfo" aria-live="polite">' + info + '</div>' +
       '<h4 class="dh">Where we need captains most</h4>' +
       '<ol class="drank">' + ranked.filter(function (x, i) { return dAll || i < 6 || x.d == dSel; }).map(function (x) {
