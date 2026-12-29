@@ -624,6 +624,9 @@ flex-direction: column;
 .logo-wall.az .logo-tile.az-hit { display: block !important; }
 .logo-wall.az ~ .logo-more { display: none; }
 .logo-tile.name-only a { color: inherit; text-decoration: none; }
+.logo-tile.name-only a { display: block; }
+@media (max-width: 600px) { .logo-tile.name-only:has(.sub) { font-size: 15px; padding: 4px; } .logo-tile.name-only .sub { font-size: 10px; margin-top: 2px; } }
+.logo-tile.name-only .sub { display: block; margin-top: 4px; font-size: 12px; line-height: 1.1; font-weight: 600; text-transform: none; }
 .logo-tile.name-only { display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; padding: 8px; text-transform: uppercase; }
 @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
 @media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { --pad: 6px; } .logo-tile.filled { --pad: 3px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
@@ -1348,7 +1351,7 @@ html { scroll-padding-top: 84px; }
 <div class="logo-tile"><a href="https://asetherapyservices.com/" target="_blank" rel="noopener"><img src="assets/businesses/ase%20therapy.png" alt="Asé Therapy and Services" loading="lazy"></a></div>
 <div class="logo-tile"><a href="https://www.cherrystreetdiner.com/" target="_blank" rel="noopener"><img src="assets/businesses/cherry%20street%20diner.png" alt="Cherry Street Diner" loading="lazy"></a></div>
 <div class="logo-tile"><a href="https://www.petersinn.com/" target="_blank" rel="noopener"><img src="assets/businesses/peters%20inn.png" alt="Peter&#x27;s Inn" loading="lazy"></a></div>
-<div class="logo-tile name-only"><a href="https://allbodiesheal.com/" target="_blank" rel="noopener">Aurora Raiten</a></div>
+<div class="logo-tile name-only"><a href="https://allbodiesheal.com/" target="_blank" rel="noopener">Aurora Raiten<span class="sub">Acupuncture and massage therapy</span></a></div>
 </div>
 <button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 130+ members';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 130 miembros';"><span data-lang="en" class="m-en">See all 130+ members</span><span data-lang="es" lang="es" class="m-es">Ver los más de 130 miembros</span></button>
 <details class="team" id="team">

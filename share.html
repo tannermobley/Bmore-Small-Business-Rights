@@ -55,7 +55,7 @@ var MEMBERS = [["assets/businesses/blue%20moon.png", "Blue Moon Cafe", ""], ["as
     rest0 = rest0.slice(0, 10);
     var count0 = E ? fetch(E + '?members=1').then(function(r){ return r.json(); }).then(function(d){ return d && d.count; }).catch(function(){ return 0; }) : Promise.resolve(0);
     Promise.all([count0, document.fonts.load('800 80px "BSBC Condensed"'), load('assets/BSBC-favicon.png')].concat(rest0.map(function(m){ return load(m[0]); })))
-      .then(function(res){ draw({ name: only.slice(0, 60), count: res[0] }, null, res[2], rest0, res.slice(3)); });
+      .then(function(res){ draw({ name: only.slice(0, 60), sub: (Q.get('t') || ({ 'aurora raiten': 'Acupuncture and massage therapy' })[only.trim().toLowerCase()] || '').slice(0, 60), count: res[0] }, null, res[2], rest0, res.slice(3)); });
     return;
   }
   // ?b=<logo file name>: a member whose logo is already on our wall
@@ -116,7 +116,9 @@ var MEMBERS = [["assets/businesses/blue%20moon.png", "Blue Moon Cafe", ""], ["as
     box(ctx, 160, 320, 760, 470, logoBg || '#FFFFFF', 18);
     if (logo) fit(ctx, logo, 205, 360, 670, 370);
     else { ctx.fillStyle = '#1C1C1C'; ctx.font = '800 96px ' + F; ctx.textAlign = 'center';
-      wrap(ctx, d.name.toUpperCase(), 640).forEach(function(l, i, a){ ctx.fillText(l, W / 2, 590 - (a.length - 1) * 50 + i * 100); }); }
+      var up = d.sub ? 40 : 0;
+      wrap(ctx, d.name.toUpperCase(), 640).forEach(function(l, i, a){ ctx.fillText(l, W / 2, 590 - up - (a.length - 1) * 50 + i * 100); });
+      if (d.sub) { ctx.font = '600 44px ' + F; wrap(ctx, d.sub, 640).forEach(function(l, i){ ctx.fillText(l, W / 2, 650 + i * 54); }); } }
 
     // yellow label
     ctx.font = '800 64px ' + F; ctx.textAlign = 'center';
