@@ -397,7 +397,7 @@ var LOADED = Date.now();
   var ctx = document.getElementById('ctx');
   if (ctx && qp.get('embed') && (as === 'business' || as === 'volunteer')) {
     ctx.innerHTML = as === 'volunteer'
-      ? '<b>Become a neighborhood captain</b><p>Captains get businesses in their own neighborhood to sign on to the coalition. No experience needed.</p><p>Fill this out and someone from our team will reach out to help you pick your first businesses.</p>'
+      ? '<b>Become a neighborhood captain</b><p>Captains get businesses in their own neighborhood to sign on to the coalition. No experience needed.</p>' + (/^\d+$/.test(qp.get('district') || '') ? '<p>We picked District ' + qp.get('district') + ' for you under "Which council district." You can change it.</p>' : '') + '<p>Fill this out and someone from our team will reach out to help you pick your first businesses.</p>'
       : '<b>Owner sign-up</b><p>This is the form owners fill out themselves. Their name and email go under "About you."</p><p>' + (qp.get('invited') || qp.get('from') ? 'Your name is already filled in under "Did a captain or volunteer invite you?" so it counts for you.' : 'Put your name in "Did a captain or volunteer invite you?" so you get credit.') + '</p>';
     ctx.hidden = false; document.documentElement.classList.add('has-ctx');
   }

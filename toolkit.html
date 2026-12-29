@@ -214,6 +214,7 @@
   .dneed .rh { display:block; font-size:13.5px; line-height:1.3; }
   .dneed .rc { display:block; font-size:13px; color:var(--red); font-weight:600; margin-top:2px; }
   .dmap { border:3px solid var(--ink); background:#E6F3FA; }
+  .to-dist { margin:14px 0 0; font-weight:600; } .to-dist a { color:var(--ink); }
   .dmap svg { display:block; width:100%; height:auto; }
   .dmap .dp { stroke:var(--ink); stroke-width:3; stroke-linejoin:round; cursor:pointer; outline:none; }
   .dmap .dp.sel, .dmap .dp:focus-visible { stroke:var(--ink); stroke-width:10; }
@@ -376,7 +377,7 @@
       <div class="body">
         <p class="first-note">No experience needed.</p>
         <ol class="stp">
-          <li><span class="n" aria-hidden="true">1</span><div><b>Sign up as a captain</b><p>Tell us your neighborhood. We'll reach out.</p><span class="stp-acts"><a class="btn red" href="/join?as=volunteer&amp;role=captain">Become a captain</a></span></div></li>
+          <li><span class="n" aria-hidden="true">1</span><div><b>Sign up and pick your district</b><p>Choose the council district you want to organize in. We'll reach out to help you get started.</p><span class="stp-acts"><a class="btn red" href="/join?as=volunteer&amp;role=captain">Become a captain</a><a class="btn" href="#where">Find your district</a></span></div></li>
           <li><span class="n" aria-hidden="true">2</span><div><b>Get flyers and join Discord</b><p>Print at home (one page, double-sided) or ask in #neighborhood-captains for a stack.</p><span class="stp-acts"><a class="btn" href="/assets/print/bsbc-flyer.pdf" target="_blank" rel="noopener">Print flyers</a><a class="btn" href="https://discord.gg/A3T4F4cBfK" target="_blank" rel="noopener">Open Discord</a></span></div></li>
           <li><span class="n" aria-hidden="true">3</span><div><b>Make your sign-up link</b><p>Your name is built in, so every business that signs up through it counts for you.</p><span class="stp-acts"><a class="btn red" href="#you">Make my link</a></span></div></li>
           <li><span class="n" aria-hidden="true">4</span><div><b>Visit 3 businesses this week</b><p>Start with places you already go. Each visit takes a few minutes.</p><span class="stp-acts"><a class="btn" href="#prep">Before you go</a><a class="btn" href="#visit">The visit</a></span></div></li>
@@ -386,6 +387,8 @@
       </div>
     </details>
   </div>
+
+  <section id="where" hidden><div class="dist" id="dist" hidden></div></section>
 
   <section id="prep">
     <h2 class="h2">Before you go</h2>
@@ -557,7 +560,7 @@
       <p class="lb-msg">Loading the leaderboard…</p>
     </div>
     <div class="you" id="you"></div>
-    <div class="dist" id="dist" hidden></div>
+    <p class="to-dist" id="to-dist" hidden><a href="#where">See where we need captains most</a></p>
     <details class="prizes">
       <summary><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span>How sign-ups are counted, and the thank-you for the top 3</summary>
       <div class="body">
@@ -1002,8 +1005,8 @@
   function dNeedy(dd) { return dd.list.slice().sort(function (a, b) { return a.biz - b.biz || a.captains - b.captains || a.d - b.d; }).slice(0, 5).map(function (x) { return String(x.d); }); }
   // Plain-words card for one district
   function dCard(x, needy, fromAddress) {
-    var caps = x.captains, biz = x.biz, line;
-    if (!biz && !caps) line = 'No businesses here have signed on yet, and there are no captains. You\'d be the first.';
+    var caps = x.captains, biz = x.biz, line, me = !!store('bsbcCaptain');
+    if (!biz && !caps) line = me ? 'No businesses here have signed on yet, and no captains have picked this district yet.' : 'No businesses here have signed on yet, and there are no captains. You\'d be the first.';
     else if (!biz) line = 'No businesses here have signed on yet. ' + dWord(caps, 'captain is', 'captains are') + ' getting started here. Join them.';
     else if (!caps) line = dWord(biz, 'business here has', 'businesses here have') + ' signed on, and there are no captains yet.';
     else line = dWord(biz, 'business here has', 'businesses here have') + ' signed on, and ' + dWord(caps, 'captain is', 'captains are') + ' organizing here. There\'s room for more.';
@@ -1012,7 +1015,8 @@
       '<span class="rep">Council member ' + esc(x.rep) + '</span>' +
       '<p class="line">' + line + '</p>' +
       (needy.indexOf(String(x.d)) > -1 ? '<p class="flag">This is one of the districts that needs captains most.</p>' : '') +
-      '<a class="go" href="/join?role=captain&as=volunteer&district=' + x.d + '">Sign up as a captain for District ' + x.d + '</a>';
+      (store('bsbcCaptain') ? '<p class="line"><b>You\'re already a captain.</b> Start with the businesses you know in District ' + x.d + '. Search each one first so no owner gets asked twice.</p><a class="go" href="#check">Search a business</a>'
+        : '<a class="go" href="/join?role=captain&as=volunteer&district=' + x.d + '">Sign up as a captain for District ' + x.d + '</a>');
   }
   function renderDistricts(dd) {
     var box = document.getElementById('dist');
@@ -1045,7 +1049,8 @@
       '<h4 class="dh">All 14 districts</h4><p class="dsub">Red districts need captains most. Tap any district to see how it\'s doing.</p>' +
       '<div class="dmap">' + svg + '</div>' +
       '<p class="fine">There\'s no limit on captains, so more than one person can organize the same district. Sign-up counts come from members\' business addresses, so members without an address aren\'t counted yet.</p>';
-    box.hidden = false;
+    box.hidden = false; if (box.parentNode) box.parentNode.hidden = false;
+    var td = document.getElementById('to-dist'); if (td) td.hidden = false;
     var show = function (d, fromAddress) { dSel = String(d); dFrom = !!fromAddress; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     box.querySelectorAll('.dp').forEach(function (el) {
       el.addEventListener('click', function () { show(el.getAttribute('data-d')); });
