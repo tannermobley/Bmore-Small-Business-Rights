@@ -44,13 +44,16 @@
               var x = c.getContext('2d'); x.drawImage(probe, 0, 0, 40, 40);
               var px = x.getImageData(0, 0, 40, 40).data, dark = 0;
               for (var k = 0; k < px.length; k += 4) if (px[k + 3] > 200 && px[k] < 30 && px[k + 1] < 30 && px[k + 2] < 30) dark++;
-              if (dark > 1500) { tile.textContent = m.name; tile.classList.add('name-only'); }
+              if (dark > 1500) { var holder = tile.querySelector('a') || tile; holder.textContent = m.name; tile.classList.add('name-only'); }
             } catch (e) {}
           };
           probe.src = m.logo;
         };
         if (/latin/i.test(String(m.owners || ''))) tile.setAttribute('data-owner', 'latino');
-        tile.appendChild(img);
+        if (m.link && /^https:\/\//.test(m.link)) {
+          var a = document.createElement('a'); a.href = m.link; a.target = '_blank'; a.rel = 'noopener';
+          a.appendChild(img); tile.appendChild(a);
+        } else tile.appendChild(img);
         // New members go right after the pinned tiles, so the pinned ones stay on the first screen.
         var pins = wall.querySelectorAll('.logo-tile[data-pin]'), last = pins[pins.length - 1];
         wall.insertBefore(tile, last ? last.nextSibling : wall.firstChild);

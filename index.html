@@ -622,6 +622,7 @@ flex-direction: column;
 .logo-wall.az .logo-tile { display: none !important; }
 .logo-wall.az .logo-tile.az-hit { display: block !important; }
 .logo-wall.az ~ .logo-more { display: none; }
+.logo-tile.name-only a { color: inherit; text-decoration: none; }
 .logo-tile.name-only { display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; padding: 8px; text-transform: uppercase; }
 @media (max-width: 480px) { .logo-az { gap: 4px; } .logo-az-label { width: 100%; } .logo-az button { min-width: 0; flex: 1 0 calc(100% / 9 - 4px); height: 32px; padding: 0; font-size: 16px; } }
 @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
