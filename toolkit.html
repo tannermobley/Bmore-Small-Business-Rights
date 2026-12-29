@@ -1070,7 +1070,7 @@
     var P = function (lat, lng) { return [((lng - DMAP.p[0]) * DMAP.p[2]).toFixed(1), ((DMAP.p[1] - lat) * DMAP.p[3]).toFixed(1)]; };
     (dd.pts || []).forEach(function (pt) { var q = P(pt[1], pt[2]); svg += '<circle class="dot" cx="' + q[0] + '" cy="' + q[1] + '" r="6"/>'; });
     if (dFrom && dOrigin) { var o = P(dOrigin.lat, dOrigin.lng); svg += '<circle class="here" cx="' + o[0] + '" cy="' + o[1] + '" r="14"/>'; }
-    Object.keys(DMAP.d).forEach(function (k) { svg += '<text x="' + DMAP.d[k][1] + '" y="' + DMAP.d[k][2] + '">' + k + '</text>'; });
+    Object.keys(DMAP.d).forEach(function (k) { svg += '<text x="' + DMAP.d[k][1] + '" y="' + DMAP.d[k][2] + '">D' + k + '</text>'; });
     svg += '</svg>';
     var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
     box.innerHTML = '<h3>Who\'s signed on near you</h3>' +
@@ -1081,7 +1081,7 @@
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
       '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Or tap a district to see who\'s there.') + '</p>' +
       '<div class="dmapw"><div class="dmap">' + svg + '</div>' +
-      '<p class="dkt">The big numbers are council districts. Shading shows how many businesses in each district have signed on.</p>' +
+      '<p class="dkt">D1 to D14 are the council districts. Shading shows how many businesses in each district have signed on.</p>' +
       '<div class="dkey"><span><i style="background:#fff"></i>None yet</span><span><i style="background:#FDE3A7"></i>1 to 4 businesses</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15 or more</span><span><i class="dk"></i>A listed member</span></div></div>' +
       '<p class="fine">We only name members who agreed to be listed, and captains show up by first name and last initial. A few members aren\'t on the map yet because we don\'t have their address.</p>';
     box.hidden = false;
