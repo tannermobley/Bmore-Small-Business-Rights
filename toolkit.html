@@ -215,6 +215,7 @@
   .dres .caps { margin:0; font-size:16px; font-weight:700; }
   .dres .where { margin:12px 0 0; padding-top:10px; border-top:2px solid var(--ink); font-size:14.5px; }
   .dres .where b { font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; }
+  .dkt { font-size:12.5px; color:var(--mute); margin:6px 0 0; line-height:1.35; }
   .dkey { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12.5px; color:var(--mute); margin:6px 0 0; }
   .dkey span { display:inline-flex; align-items:center; gap:5px; }
   .dkey i { display:inline-block; width:14px; height:14px; border:2px solid var(--ink); }
@@ -1080,7 +1081,8 @@
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
       '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Or tap a district to see who\'s there.') + '</p>' +
       '<div class="dmapw"><div class="dmap">' + svg + '</div>' +
-      '<div class="dkey"><span><i style="background:#fff"></i>No members</span><span><i style="background:#FDE3A7"></i>1 to 4</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15+</span><span><i class="dk"></i>Listed member</span></div></div>' +
+      '<p class="dkt">The big numbers are council districts. Shading shows how many businesses in each district have signed on.</p>' +
+      '<div class="dkey"><span><i style="background:#fff"></i>None yet</span><span><i style="background:#FDE3A7"></i>1 to 4 businesses</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15 or more</span><span><i class="dk"></i>A listed member</span></div></div>' +
       '<p class="fine">We only name members who agreed to be listed, and captains show up by first name and last initial. A few members aren\'t on the map yet because we don\'t have their address.</p>';
     box.hidden = false;
     var show = function (d, fromAddress, origin) { dSel = String(d); dFrom = !!fromAddress; dOrigin = origin || null; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
