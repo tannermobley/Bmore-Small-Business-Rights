@@ -206,6 +206,22 @@
   .dres .more { margin:8px 0 0; font-size:13.5px; color:var(--mute); } .dres .more a { color:var(--ink); font-weight:600; }
   .dres .mem li span { font-weight:400; color:var(--mute); font-size:13px; }
   .dres .cap-l li { background:var(--yellow); }
+  .dfind label.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .dres .near-l { list-style:none; margin:0; padding:0; border-top:2px solid var(--ink); }
+  .dres .near-l li { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:2px solid var(--ink); font-size:16px; font-weight:700; }
+  .dres .near-l .n { flex:none; width:26px; height:26px; border-radius:50%; background:var(--red); color:#fff; font-family:var(--cond); font-weight:900; font-size:16px; display:flex; align-items:center; justify-content:center; }
+  .dres .near-l .mi { margin-left:auto; font-weight:400; color:var(--mute); font-size:14px; white-space:nowrap; }
+  .dres .near-l.plain li { font-weight:600; font-size:15px; }
+  .dres .caps { margin:0; font-size:16px; font-weight:700; }
+  .dres .where { margin:12px 0 0; padding-top:10px; border-top:2px solid var(--ink); font-size:14.5px; }
+  .dres .where b { font-family:var(--cond); font-weight:900; font-size:19px; text-transform:uppercase; }
+  .dkey { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12.5px; color:var(--mute); margin:6px 0 0; }
+  .dkey span { display:inline-flex; align-items:center; gap:5px; }
+  .dkey i { display:inline-block; width:14px; height:14px; border:2px solid var(--ink); }
+  .dkey i.dk { width:10px; height:10px; border-radius:50%; background:var(--ink); border-color:#fff; outline:1px solid var(--ink); }
+  .dmapw { max-width:260px; margin:0 auto; }
+  .dmap .pin { fill:var(--red); stroke:#fff; stroke-width:3; pointer-events:none; }
+  .dmap .pn { font-size:24px; fill:#fff; stroke:none; }
   .dmap .dot { fill:var(--ink); stroke:#fff; stroke-width:2; pointer-events:none; }
   .dmap .dot.near { fill:var(--red); }
   .dmap .here { fill:none; stroke:var(--red); stroke-width:6; pointer-events:none; }
@@ -1024,20 +1040,20 @@
   function dCard(x, fromAddress, near) {
     var named = x.members || [], hidden = Math.max(0, x.biz - named.length), who;
     if (fromAddress && near.length) {
-      who = '<p class="lbl">Members near this address</p><ul class="mem">' + near.map(function (p) { return '<li>' + esc(p.n) + ' <span>' + (p.mi < 0.1 ? 'next door' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
+      who = '<p class="lbl">Members near this address</p><ul class="near-l">' + near.map(function (p, i) { return '<li>' + esc(p.n) + '<span class="mi">' + (p.mi < 0.1 ? 'next door' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
     } else if (named.length) {
       who = (fromAddress ? '<p class="line">Nobody listed within a mile and a half yet, but these members are in the same district.</p>' : '') +
-        '<p class="lbl">Members in this district</p><ul class="mem">' + named.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+        '<p class="lbl">Members in District ' + x.d + '</p><ul class="near-l plain">' + named.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
     } else who = x.biz ? '<p class="line">' + dWord(x.biz, 'business', 'businesses') + ' in this district joined but asked not to be listed. You can tell owners that, just don\'t name anyone.</p>'
       : '<p class="line">Nobody in this district has signed on yet.</p>';
     if (hidden && (named.length || near.length)) who += '<p class="more">' + dWord(x.biz, 'business', 'businesses') + ' in this district ' + (x.biz === 1 ? 'has' : 'have') + ' joined so far, and ' + hidden + ' of them asked not to be listed.</p>';
     var caps = x.capNames || [];
-    var team = '<p class="lbl">Captains in this district</p>' +
-      (caps.length ? '<ul class="mem cap-l">' + caps.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="line" style="margin-top:0">No other captains here yet.</p>') +
-      '<p class="more"><a href="' + DISCORD + '" target="_blank" rel="noopener">Plan visits together in #neighborhood-captains on Discord</a></p>';
-    return (fromAddress ? '<span class="pre">That address is in</span>' : '') + '<span class="dn">District ' + x.d + '</span>' +
-      '<span class="dh2">' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more' : '') + '</span>' +
-      '<span class="rep">Council member ' + esc(x.rep) + '</span>' + who + team;
+    var team = '<p class="lbl">Other captains in District ' + x.d + '</p>' +
+      (caps.length ? '<p class="caps">' + caps.map(esc).join(', ') + '</p>' +
+        '<p class="more">Their contact info is in your Monday email. You can also email Markida Walker at <a href="mailto:markidarealty@gmail.com">markidarealty@gmail.com</a> and she\'ll connect you.</p>'
+        : '<p class="line" style="margin-top:0">No other captains here yet.</p>');
+    var where = '<p class="where"><b>District ' + x.d + '</b><br>' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more. ' : '') + 'Council member ' + esc(x.rep) + '.</p>';
+    return who + team + where;
   }
   function renderDistricts(dd) {
     var box = document.getElementById('dist');
@@ -1051,19 +1067,20 @@
     });
     var near = dFrom ? dNear(dd, dOrigin) : [], nearSet = {}; near.forEach(function (p) { nearSet[p.n] = 1; });
     var P = function (lat, lng) { return [((lng - DMAP.p[0]) * DMAP.p[2]).toFixed(1), ((DMAP.p[1] - lat) * DMAP.p[3]).toFixed(1)]; };
-    (dd.pts || []).forEach(function (pt) { var q = P(pt[1], pt[2]); svg += '<circle class="dot' + (nearSet[pt[0]] ? ' near' : '') + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (nearSet[pt[0]] ? 9 : 6) + '"/>'; });
+    (dd.pts || []).forEach(function (pt) { var q = P(pt[1], pt[2]); svg += '<circle class="dot" cx="' + q[0] + '" cy="' + q[1] + '" r="6"/>'; });
     if (dFrom && dOrigin) { var o = P(dOrigin.lat, dOrigin.lng); svg += '<circle class="here" cx="' + o[0] + '" cy="' + o[1] + '" r="14"/>'; }
     Object.keys(DMAP.d).forEach(function (k) { svg += '<text x="' + DMAP.d[k][1] + '" y="' + DMAP.d[k][2] + '">' + k + '</text>'; });
     svg += '</svg>';
     var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
     box.innerHTML = '<h3>Who\'s signed on near you</h3>' +
       '<p>Owners want to know who on their block already joined. Type in an address to find nearby members you can name and other captains working that area.</p>' +
-      '<form class="dfind" id="dfind" novalidate><label for="dq">Check an address</label>' +
+      '<form class="dfind" id="dfind" novalidate><label class="sr" for="dq">Business address</label>' +
       '<div class="row"><input id="dq" type="text" autocomplete="street-address" placeholder="Like 1105 W 36th St" value="' + esc(box.dataset.q || '') + '"><button type="submit">Check</button></div>' +
       '<span class="hint">Any business you\'re about to visit. We don\'t save it.</span></form>' +
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
-      '<p class="dsub">You can also tap a district. Each dot is a listed member, and darker districts have more members.</p>' +
-      '<div class="dmap">' + svg + '</div>' +
+      '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Or tap a district to see who\'s there.') + '</p>' +
+      '<div class="dmapw"><div class="dmap">' + svg + '</div>' +
+      '<div class="dkey"><span><i style="background:#fff"></i>No members</span><span><i style="background:#FDE3A7"></i>1 to 4</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15+</span><span><i class="dk"></i>Listed member</span></div></div>' +
       '<p class="fine">We only name members who agreed to be listed, and captains show up by first name and last initial. A few members aren\'t on the map yet because we don\'t have their address.</p>';
     box.hidden = false;
     var show = function (d, fromAddress, origin) { dSel = String(d); dFrom = !!fromAddress; dOrigin = origin || null; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
