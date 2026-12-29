@@ -1019,7 +1019,7 @@
     svg += '</svg>';
     var s = dSel && by[dSel], info;
     if (s) {
-      info = '<span class="dn">District ' + s.d + '</span><span class="dh2">' + (DHOOD[s.d] ? 'Including ' + DHOOD[s.d] : '') + '</span><span class="rep">Council member ' + esc(s.rep) + '</span>' +
+      info = '<span class="dn">District ' + s.d + '</span><span class="dh2">' + (DHOOD[s.d] ? 'Including ' + DHOOD[s.d] + ' and more' : '') + '</span><span class="rep">Council member ' + esc(s.rep) + '</span>' +
         '<span class="n"><b>' + s.biz + '</b> of about ' + DGOAL + ' businesses signed on</span>' +
         '<span class="cap' + (s.captains ? '' : ' none') + '">' + (s.captains ? dWord(s.captains, 'captain', 'captains') : 'No captains yet') + '</span>' +
         (s.biz === 0 ? '<p>No businesses here have signed on yet. Captains here would make a big difference.</p>' : s.biz < DGOAL ? '<p>' + (DGOAL - s.biz) + ' more to get this district on track.</p>' : '<p>On track. There\'s still room for more captains here.</p>');
@@ -1036,7 +1036,7 @@
         return '<li><button type="button" data-d="' + x.d + '" aria-pressed="' + (x.d == dSel) + '"><span class="rn">District ' + x.d + '</span>' +
           '<span class="rbar"><i style="width:' + pct + '%;background:' + (x.biz ? DFILL[dClass(x.biz)] : 'transparent') + '"></i></span>' +
           '<span class="rv"><b>' + x.biz + '</b>/' + DGOAL + '</span>' +
-          '<span class="rh">' + (DHOOD[x.d] || '') + '</span>' +
+          '<span class="rh">' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more' : '') + '</span>' +
           '<span class="rc' + (x.captains ? '' : ' none') + '">' + (x.captains ? dWord(x.captains, 'captain', 'captains') : 'No captains yet') + '</span></button></li>';
       }).join('') + '</ol>' +
       '<button type="button" class="lb-more" id="dmore" aria-expanded="' + dAll + '">' + (dAll ? 'Show fewer' : 'Show all 14 districts') + '</button>' +
