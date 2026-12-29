@@ -34,6 +34,21 @@
         var img = document.createElement('img'); img.src = m.logo; img.alt = m.name; img.loading = 'lazy';
         img.referrerPolicy = 'no-referrer';
         img.onerror = function () { tile.remove(); };
+        // Google can turn a transparent logo's background black when it resizes it. Check a copy,
+        // and if it came back almost all black, show the business name instead of a black box.
+        img.onload = function () {
+          var probe = new Image(); probe.crossOrigin = 'anonymous'; probe.referrerPolicy = 'no-referrer';
+          probe.onload = function () {
+            try {
+              var c = document.createElement('canvas'); c.width = 40; c.height = 40;
+              var x = c.getContext('2d'); x.drawImage(probe, 0, 0, 40, 40);
+              var px = x.getImageData(0, 0, 40, 40).data, dark = 0;
+              for (var k = 0; k < px.length; k += 4) if (px[k + 3] > 200 && px[k] < 30 && px[k + 1] < 30 && px[k + 2] < 30) dark++;
+              if (dark > 1500) { tile.textContent = m.name; tile.classList.add('name-only'); }
+            } catch (e) {}
+          };
+          probe.src = m.logo;
+        };
         if (/latin/i.test(String(m.owners || ''))) tile.setAttribute('data-owner', 'latino');
         tile.appendChild(img);
         // New members go right after the pinned tiles, so the pinned ones stay on the first screen.

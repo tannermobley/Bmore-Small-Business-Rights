@@ -613,6 +613,17 @@ flex-direction: column;
 .logo-wall:not(.open) .logo-tile:nth-child(n+25) { display: none; }
 .logo-more { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; background: #1C1C1C; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #D94F3D; padding: 10px 22px; cursor: pointer; margin-bottom: 20px; }
 .logo-more:hover { background: #D94F3D; }
+.logo-az { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; }
+.logo-az-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; font-size: 18px; margin-right: 6px; }
+.logo-az button { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; min-width: 34px; height: 34px; padding: 0 8px; background: #FFFFFF; color: #1C1C1C; border: 2px solid #1C1C1C; cursor: pointer; }
+.logo-az button:hover:not(:disabled) { background: #FAB829; }
+.logo-az button[aria-pressed="true"] { background: #1C1C1C; color: #FFFFFF; }
+.logo-az button:disabled { opacity: .3; cursor: default; }
+.logo-wall.az .logo-tile { display: none !important; }
+.logo-wall.az .logo-tile.az-hit { display: block !important; }
+.logo-wall.az ~ .logo-more { display: none; }
+.logo-tile.name-only { display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; padding: 8px; text-transform: uppercase; }
+@media (max-width: 480px) { .logo-az { gap: 4px; } .logo-az-label { width: 100%; } .logo-az button { min-width: 0; flex: 1 0 calc(100% / 9 - 4px); height: 32px; padding: 0; font-size: 16px; } }
 @media (max-width: 900px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logo-wall:not(.open) .logo-tile:nth-child(n+17) { display: none; } }
 @media (max-width: 480px) { .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .logo-tile { --pad: 6px; } .logo-tile.filled { --pad: 3px; } .logo-wall:not(.open) .logo-tile:nth-child(n+13) { display: none; } }
 
@@ -1192,6 +1203,7 @@ html { scroll-padding-top: 84px; }
 <div class="supporters" id="members">
 <h2><span data-lang="en">Who’s Behind Us</span><span data-lang="es" lang="es">Quiénes Nos Respaldan</span></h2>
 <p class="logo-count"><span data-lang="en">130+ Baltimore small businesses and organizations have signed on</span><span data-lang="es" lang="es">Más de 130 pequeños negocios y organizaciones de Baltimore se han sumado</span></p>
+<div class="logo-az" id="logo-az" role="group" aria-label="Find a member by letter"><span class="logo-az-label"><span data-lang="en">Find a member:</span><span data-lang="es" lang="es">Busca un miembro:</span></span></div>
 <div class="logo-wall" id="logo-wall">
 <!-- Tiles with data-pin stay at the front so they show before "see all". -->
 <div data-pin="1" class="logo-tile"><a href="https://www.urbanreadsbookstore.com/" target="_blank" rel="noopener"><img src="assets/businesses/urban%20reads.png" alt="Urban Reads Bookstore" loading="lazy"></a></div>
@@ -1329,6 +1341,12 @@ html { scroll-padding-top: 84px; }
 <div class="logo-tile"><a href="https://www.meanderartbar.com/" target="_blank" rel="noopener"><img src="assets/businesses/meander.png" alt="Meander Art Bar" loading="lazy"></a></div>
 <div class="logo-tile"><a href="https://www.pattersonparkmusic.com/" target="_blank" rel="noopener"><img src="assets/businesses/patterson%20park%20academy%20of%20music.png" alt="Patterson Park Academy of Music" loading="lazy"></a></div>
 <div class="logo-tile"><a href="https://www.fleurtopia.design/" target="_blank" rel="noopener"><img src="assets/businesses/fleurtopia.png" alt="Fleurtopia" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://www.naturalserenityflow.com/" target="_blank" rel="noopener"><img src="assets/businesses/natural%20serenity%20flow.png" alt="Natural Serenity Flow" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://dramamamabookshop.com/" target="_blank" rel="noopener"><img src="assets/businesses/drama%20mama.png" alt="Drama MaMa Bookshop" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://writefayewrite.com/" target="_blank" rel="noopener"><img src="assets/businesses/write%20faye%20write.png" alt="Write Faye Write" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://asetherapyservices.com/" target="_blank" rel="noopener"><img src="assets/businesses/ase%20therapy.png" alt="Asé Therapy and Services" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://www.cherrystreetdiner.com/" target="_blank" rel="noopener"><img src="assets/businesses/cherry%20street%20diner.png" alt="Cherry Street Diner" loading="lazy"></a></div>
+<div class="logo-tile"><a href="https://www.petersinn.com/" target="_blank" rel="noopener"><img src="assets/businesses/peters%20inn.png" alt="Peter&#x27;s Inn" loading="lazy"></a></div>
 </div>
 <button type="button" class="logo-more" id="logo-more" aria-expanded="false" onclick="var w=document.getElementById('logo-wall');var o=w.classList.toggle('open');this.setAttribute('aria-expanded',o);this.querySelector('.m-en').textContent=o?'Show fewer':'See all 130+ members';this.querySelector('.m-es').textContent=o?'Ver menos':'Ver los más de 130 miembros';"><span data-lang="en" class="m-en">See all 130+ members</span><span data-lang="es" lang="es" class="m-es">Ver los más de 130 miembros</span></button>
 <details class="team" id="team">
@@ -1768,6 +1786,39 @@ document.getElementById('btn-en').setAttribute('aria-pressed', lang !== 'es');
 document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
 orderLogos();
 }
+// A to Z buttons over the logo wall. "The" is skipped, so The Womb Room is under W.
+(function () {
+var bar = document.getElementById('logo-az'), wall = document.getElementById('logo-wall'); if (!bar || !wall) return;
+function letterOf(t) {
+  var img = t.querySelector('img'), n = img ? img.alt : t.textContent;
+  n = String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^the\s+/i, '').trim().toUpperCase();
+  var c = n.charAt(0); return /[A-Z]/.test(c) ? c : '#';
+}
+var current = '';
+function pick(l) { current = (current === l || l === '') ? '' : l; apply(); }
+function apply() {
+  wall.classList.toggle('az', !!current);
+  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { t.classList.toggle('az-hit', !!current && letterOf(t) === current); });
+  Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', (b.dataset.l || '') === current ? 'true' : 'false'); });
+}
+function build() {
+  var have = {};
+  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { have[letterOf(t)] = 1; });
+  Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.remove(); });
+  var all = document.createElement('button'); all.type = 'button'; all.dataset.l = '';
+  all.innerHTML = '<span data-lang="en">All</span><span data-lang="es" lang="es">Todos</span>';
+  all.onclick = function () { pick(''); }; bar.appendChild(all);
+  '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (l) {
+    if (l === '#' && !have['#']) return;
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.l = l; b.textContent = l;
+    b.disabled = !have[l]; b.onclick = function () { pick(l); }; bar.appendChild(b);
+  });
+  apply();
+}
+build();
+// Members added from the sheet load a moment later, so check again.
+window.addEventListener('load', function () { setTimeout(build, 2500); });
+})();
 // In Spanish, Latino-owned members (tiles with data-owner="latino") go to the front of the logo wall.
 // In English they go back to their usual spot. The comment left behind marks that spot.
 function orderLogos() {
