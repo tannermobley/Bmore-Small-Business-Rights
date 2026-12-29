@@ -1024,17 +1024,17 @@
   function dCard(x, fromAddress, near) {
     var named = x.members || [], hidden = Math.max(0, x.biz - named.length), who;
     if (fromAddress && near.length) {
-      who = '<p class="lbl">Closest members to mention</p><ul class="mem">' + near.map(function (p) { return '<li>' + esc(p.n) + ' <span>' + (p.mi < 0.1 ? 'next door' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
+      who = '<p class="lbl">Members near this address</p><ul class="mem">' + near.map(function (p) { return '<li>' + esc(p.n) + ' <span>' + (p.mi < 0.1 ? 'next door' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
     } else if (named.length) {
-      who = (fromAddress ? '<p class="line">No listed members within about a mile and a half yet. These are elsewhere in the district.</p>' : '') +
+      who = (fromAddress ? '<p class="line">Nobody listed within a mile and a half yet, but these members are in the same district.</p>' : '') +
         '<p class="lbl">Members in this district</p><ul class="mem">' + named.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
-    } else who = x.biz ? '<p class="line">' + dWord(x.biz, 'business here has', 'businesses here have') + ' signed on, all without being listed publicly. You can say local businesses here have joined, but don\'t name them.</p>'
-      : '<p class="line">No one in this district has signed on yet, so your first sign-up sets the example for the block.</p>';
-    if (hidden && (named.length || near.length)) who += '<p class="more">In all, ' + dWord(x.biz, 'business has', 'businesses have') + ' signed on in this district. ' + hidden + (hidden === 1 ? ' isn\'t' : ' aren\'t') + ' listed publicly.</p>';
+    } else who = x.biz ? '<p class="line">' + dWord(x.biz, 'business', 'businesses') + ' in this district joined but asked not to be listed. You can tell owners that, just don\'t name anyone.</p>'
+      : '<p class="line">Nobody in this district has signed on yet.</p>';
+    if (hidden && (named.length || near.length)) who += '<p class="more">' + dWord(x.biz, 'business', 'businesses') + ' in this district ' + (x.biz === 1 ? 'has' : 'have') + ' joined so far, and ' + hidden + ' of them asked not to be listed.</p>';
     var caps = x.capNames || [];
     var team = '<p class="lbl">Captains in this district</p>' +
-      (caps.length ? '<ul class="mem cap-l">' + caps.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="line" style="margin-top:0">No captains have picked this district yet.</p>') +
-      '<p class="more"><a href="' + DISCORD + '" target="_blank" rel="noopener">Coordinate in #neighborhood-captains on Discord</a></p>';
+      (caps.length ? '<ul class="mem cap-l">' + caps.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '<p class="line" style="margin-top:0">No other captains here yet.</p>') +
+      '<p class="more"><a href="' + DISCORD + '" target="_blank" rel="noopener">Plan visits together in #neighborhood-captains on Discord</a></p>';
     return (fromAddress ? '<span class="pre">That address is in</span>' : '') + '<span class="dn">District ' + x.d + '</span>' +
       '<span class="dh2">' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more' : '') + '</span>' +
       '<span class="rep">Council member ' + esc(x.rep) + '</span>' + who + team;
@@ -1057,14 +1057,14 @@
     svg += '</svg>';
     var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
     box.innerHTML = '<h3>Who\'s signed on near you</h3>' +
-      '<p>Owners like hearing that their neighbors already joined. Check an address to see the closest members you can mention, its council member, and which captains work that district.</p>' +
+      '<p>Owners want to know who on their block already joined. Type in an address to find nearby members you can name and other captains working that area.</p>' +
       '<form class="dfind" id="dfind" novalidate><label for="dq">Check an address</label>' +
       '<div class="row"><input id="dq" type="text" autocomplete="street-address" placeholder="Like 1105 W 36th St" value="' + esc(box.dataset.q || '') + '"><button type="submit">Check</button></div>' +
-      '<span class="hint">A business you\'re visiting, or your own block. We don\'t save it.</span></form>' +
+      '<span class="hint">Any business you\'re about to visit. We don\'t save it.</span></form>' +
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
-      '<p class="dsub">Or tap a district on the map. Dots are members who agreed to be listed. Darker districts have more members overall.</p>' +
+      '<p class="dsub">You can also tap a district. Each dot is a listed member, and darker districts have more members.</p>' +
       '<div class="dmap">' + svg + '</div>' +
-      '<p class="fine">Only members who agreed to be listed are named. Captains are shown by first name and last initial. Counts come from members\' business addresses, so a few members aren\'t counted yet.</p>';
+      '<p class="fine">We only name members who agreed to be listed, and captains show up by first name and last initial. A few members aren\'t on the map yet because we don\'t have their address.</p>';
     box.hidden = false;
     var show = function (d, fromAddress, origin) { dSel = String(d); dFrom = !!fromAddress; dOrigin = origin || null; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     box.querySelectorAll('.dp').forEach(function (el) {
@@ -1077,7 +1077,7 @@
       var q = document.getElementById('dq').value.trim(); box.dataset.q = q;
       var fail = function (why) {
         box.dataset.msg = '<p class="line">' + (why === 'short' ? 'Type a street address, like 1105 W 36th St.'
-          : why === 'outside' ? 'That address looks like it\'s outside Baltimore City. Businesses there still count when they sign up with your link.'
+          : why === 'outside' ? 'That looks like it\'s outside Baltimore City. They can still sign up with your link and it\'ll count.'
           : why === 'notfound' ? 'We couldn\'t find that address. Try adding the street number, or <a href="' + LOOKUP + '" target="_blank" rel="noopener">look it up on the City Council site</a>.'
           : 'The lookup didn\'t go through. Try again in a minute, or <a href="' + LOOKUP + '" target="_blank" rel="noopener">look it up on the City Council site</a>.') + '</p>';
         dSel = null; renderDistricts(dd);
