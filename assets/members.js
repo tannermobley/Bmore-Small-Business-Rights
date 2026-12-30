@@ -7,6 +7,23 @@
     return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ')
       .replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|llc|inc|co|company|ltd|corp)\b/g, ' ').replace(/\s+/g, ' ').trim();
   }
+  // Links for members whose sign-up gave an Instagram handle instead of a full https link.
+  // The script's feed only sends https links, so these fill the gap. Add new ones here.
+  var LINKS = {
+    "Pluto's Bookshop": "https://www.instagram.com/plutos_bookshop/",
+    "Mama Koko's": "https://www.instagram.com/atmamakokos/",
+    "You Know You Ashy": "https://www.instagram.com/youknowyouashy/",
+    "Arguing Goldfish Podcast": "https://www.instagram.com/arguinggoldfish/",
+    "TLC Nails & Esthetics": "https://www.instagram.com/tlcnailsesthetics/",
+    "Four Hour Day": "https://www.instagram.com/fourhourday.org/",
+    "Summercraft": "https://www.instagram.com/summercraftkombucha/",
+    "Read & Riot Bookhouse": "https://www.instagram.com/readnriotbaltimore/"
+  };
+  // Members whose owners said they are Latino-owned, in case the feed leaves out the owners answer.
+  var LATINO = ["TLC Nails & Esthetics", "Read & Riot Bookhouse"];
+  var LINK_BY = {}, LATINO_BY = {};
+  Object.keys(LINKS).forEach(function (k) { LINK_BY[norm(k)] = LINKS[k]; });
+  LATINO.forEach(function (k) { LATINO_BY[norm(k)] = 1; });
   var BASE = 150;
   function apply(n) {
     if (!(n > BASE)) return;
@@ -49,9 +66,10 @@
           };
           probe.src = m.logo;
         };
-        if (/latin/i.test(String(m.owners || ''))) tile.setAttribute('data-owner', 'latino');
-        if (m.link && /^https:\/\//.test(m.link)) {
-          var a = document.createElement('a'); a.href = m.link; a.target = '_blank'; a.rel = 'noopener';
+        if (/latin/i.test(String(m.owners || '')) || LATINO_BY[norm(m.name)]) tile.setAttribute('data-owner', 'latino');
+        var link = (m.link && /^https:\/\//.test(m.link)) ? m.link : LINK_BY[norm(m.name)];
+        if (link) {
+          var a = document.createElement('a'); a.href = link; a.target = '_blank'; a.rel = 'noopener';
           a.appendChild(img); tile.appendChild(a);
         } else tile.appendChild(img);
         // New members go right after the pinned tiles, so the pinned ones stay on the first screen.
