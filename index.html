@@ -613,12 +613,11 @@ flex-direction: column;
 .logo-wall:not(.open) .logo-tile:nth-child(n+25) { display: none; }
 .logo-more { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: 20px; background: #1C1C1C; color: #FFFFFF; border: 2px solid #1C1C1C; box-shadow: 4px 4px 0 #D94F3D; padding: 10px 22px; cursor: pointer; margin-bottom: 20px; }
 .logo-more:hover { background: #D94F3D; }
-.logo-az { display: flex; align-items: center; gap: 2px; margin: 0 0 12px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.logo-az::-webkit-scrollbar { display: none; }
+.logo-az { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 16px; }
 .logo-az-label { display: none; }
-.logo-az button { flex: 0 0 auto; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; line-height: 1; padding: 6px 5px; background: none; color: #1C1C1C; border: 0; cursor: pointer; }
+.logo-az button { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 18px; line-height: 1; min-height: 44px; padding: 0 2px; background: #fff; color: #1C1C1C; border: 2px solid #1C1C1C; cursor: pointer; white-space: nowrap; }
 .logo-az button:hover:not(:disabled) { color: #D94F3D; }
-.logo-az button[aria-pressed="true"] { background: #FAB829; }
+.logo-az button[aria-pressed="true"] { background: #FAB829; box-shadow: 3px 3px 0 #1C1C1C; }
 .logo-az button:disabled { opacity: .25; cursor: default; }
 .logo-wall.az .logo-tile { display: none !important; }
 .logo-wall.az .logo-tile.az-hit { display: block !important; }
@@ -1207,7 +1206,7 @@ html { scroll-padding-top: 84px; }
 <div class="supporters" id="members">
 <h2><span data-lang="en">Who’s Behind Us</span><span data-lang="es" lang="es">Quiénes Nos Respaldan</span></h2>
 <p class="logo-count"><span data-lang="en">130+ Baltimore small businesses and organizations have signed on</span><span data-lang="es" lang="es">Más de 130 pequeños negocios y organizaciones de Baltimore se han sumado</span></p>
-<div class="logo-az" id="logo-az" role="group" aria-label="Find a member by letter"><span class="logo-az-label"><span data-lang="en">Find a member:</span><span data-lang="es" lang="es">Busca un miembro:</span></span></div>
+<div class="logo-az" id="logo-az" role="group" aria-label="Find a member by first letter"><span class="logo-az-label"><span data-lang="en">Find a member:</span><span data-lang="es" lang="es">Busca un miembro:</span></span></div>
 <div class="logo-wall" id="logo-wall">
 <!-- Tiles with data-pin stay at the front so they show before "see all". -->
 <div data-pin="1" class="logo-tile"><a href="https://www.urbanreadsbookstore.com/" target="_blank" rel="noopener"><img src="assets/businesses/urban%20reads.png" alt="Urban Reads Bookstore" loading="lazy"></a></div>
@@ -1792,31 +1791,33 @@ document.getElementById('btn-en').setAttribute('aria-pressed', lang !== 'es');
 document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
 orderLogos();
 }
-// A to Z buttons over the logo wall. "The" is skipped, so The Womb Room is under W.
+// Letter-range buttons over the logo wall (A–E, F–J...). "The" is skipped, so The Womb Room is under W.
 (function () {
 var bar = document.getElementById('logo-az'), wall = document.getElementById('logo-wall'); if (!bar || !wall) return;
 function letterOf(t) {
   var img = t.querySelector('img'), n = img ? img.alt : t.textContent;
   n = String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^the\s+/i, '').trim().toUpperCase();
-  var c = n.charAt(0); return /[A-Z]/.test(c) ? c : '#';
+  var c = n.charAt(0); return /[A-Z]/.test(c) ? c : 'A';
 }
+var RANGES = [['A', 'E'], ['F', 'J'], ['K', 'O'], ['P', 'T'], ['U', 'Z']];
+function rangeOf(l) { for (var i = 0; i < RANGES.length; i++) if (l >= RANGES[i][0] && l <= RANGES[i][1]) return RANGES[i].join('-'); return 'A-E'; }
 var current = '';
 function pick(l) { current = (current === l || l === '') ? '' : l; apply(); }
 function apply() {
   wall.classList.toggle('az', !!current);
-  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { t.classList.toggle('az-hit', !!current && letterOf(t) === current); });
+  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { t.classList.toggle('az-hit', !!current && rangeOf(letterOf(t)) === current); });
   Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', (b.dataset.l || '') === current ? 'true' : 'false'); });
 }
 function build() {
   var have = {};
-  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { have[letterOf(t)] = 1; });
+  Array.prototype.forEach.call(wall.querySelectorAll('.logo-tile'), function (t) { have[rangeOf(letterOf(t))] = 1; });
   Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.remove(); });
   var all = document.createElement('button'); all.type = 'button'; all.dataset.l = '';
   all.innerHTML = '<span data-lang="en">All</span><span data-lang="es" lang="es">Todos</span>';
   all.onclick = function () { pick(''); }; bar.appendChild(all);
-  '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function (l) {
-    if (l === '#' && !have['#']) return;
-    var b = document.createElement('button'); b.type = 'button'; b.dataset.l = l; b.textContent = l;
+  RANGES.forEach(function (r) {
+    var l = r.join('-'), b = document.createElement('button'); b.type = 'button'; b.dataset.l = l;
+    b.textContent = r[0] + '\u2013' + r[1]; b.setAttribute('aria-label', r[0] + ' to ' + r[1]);
     b.disabled = !have[l]; b.onclick = function () { pick(l); }; bar.appendChild(b);
   });
   apply();
