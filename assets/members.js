@@ -7,7 +7,7 @@
     return String(s || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ')
       .replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|llc|inc|co|company|ltd|corp)\b/g, ' ').replace(/\s+/g, ' ').trim();
   }
-  var BASE = 130;
+  var BASE = 150;
   function apply(n) {
     if (!(n > BASE)) return;
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), node, list = [];

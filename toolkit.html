@@ -523,7 +523,7 @@
         <div class="script" id="script">
           <p>Hi! Are you the owner? I'm <span class="blank">[your name]</span>, I <span class="blank">[own a shop nearby / live in the neighborhood]</span>, and I'm with the Baltimore Small Business Coalition.</p>
           <p>Right now a landlord here can raise your rent with no warning or stick you with a $15k AC repair bill, and it's all legal. Then the city piles on slow permits and red tape.</p>
-          <p>We're 130+ local businesses and neighbors pushing City Council to fix both. <b>Can I show you the sign-up? It takes two minutes.</b></p>
+          <p>We're 150+ local businesses and neighbors pushing City Council to fix both. <b>Can I show you the sign-up? It takes two minutes.</b></p>
         </div>
         <button class="copy" type="button" data-copy="script">Copy the script</button>
       </li>
@@ -1193,7 +1193,7 @@
       return;
     }
     var link = inviteLink(me), first = me.trim().split(/\s+/)[0], first1 = first.charAt(0).toUpperCase() + first.slice(1);
-    var msg = "Hi! It's " + first1 + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 130+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
+    var msg = "Hi! It's " + first1 + ". I'm with the Baltimore Small Business Coalition. Between slow city permits and landlords who can raise the rent with no notice, it's hard to keep a shop open here. 150+ local businesses have signed on asking City Council to fix it. Would you add yours? It takes 2 minutes, and you can stay off the public list if you'd rather: " + link + "\n\nCould I also stop by sometime this week to say hi and answer any questions?";
     var st = standing();
     var cut = link.indexOf('?from='), linkHtml = cut > -1 ? esc(link.slice(0, cut + 6)) + '<mark>' + esc(link.slice(cut + 6)) + '</mark>' : esc(link);
     youBox.innerHTML = '<h3>Your personal sign-up link</h3>' +
@@ -1214,5 +1214,6 @@
 </script>
 <script>window.goatcounter={path:function(p){var u=p.split('?'),q=(u[1]||'').split('&').filter(function(x){return x&&!/^(ref|letter|utm_[a-z]+)=/.test(x);});return u[0]+(q.length?'?'+q.join('&'):'');}};</script>
 <script data-goatcounter="https://bsbc.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="assets/members.js?v=5"></script>
 </body>
 </html>
