@@ -392,7 +392,7 @@
     <a href="#prep"><small>Step 1</small>Before</a>
     <a href="#visit"><small>Step 2</small>Visit</a>
     <a href="#next"><small>Step 3</small>After</a>
-    <a href="#race"><small>Race to 200</small>Leaderboard</a>
+    <a href="#race"><small>Race to 250</small>Leaderboard</a>
     <a href="#links"><small>Forms &amp;</small>Links</a>
   </div>
 </nav>
@@ -558,7 +558,7 @@
         <div class="panel">
           <ul>
             <li>Pull up your QR code and have them scan it. They fill it out themselves since it's their business signing on.</li>
-            <li>Your name is already in the form, so it counts toward the <a href="#race">Race to 200</a>.</li>
+            <li>Your name is already in the form, so it counts toward the <a href="#race">Race to 250</a>.</li>
             <li>Before you go, leave a flyer. The back has free help with grants, leases and permits, and you can show them the <a href="#members">next steps for their business</a>.</li>
           </ul>
           <span class="acts"><a class="btn red" href="#qr">Show my QR</a><a class="btn" href="#you">Text my link</a></span>
@@ -581,10 +581,10 @@
 
   <section id="race" class="race">
     <div class="race-head">
-      <h2 class="h2">Race to 200</h2>
+      <h2 class="h2">Race to 250</h2>
       <span class="days" id="lb-days" hidden></span>
     </div>
-    <p class="lede">Our goal is 200 Baltimore businesses by Feb 28. Every business that signs up through your link counts toward it, and we'll send a thank-you to the 3 captains who bring in the most.</p>
+    <p class="lede">Our goals are 200 Baltimore businesses by Jan 31 and 250 by Feb 28. Every business that signs up through your link counts, and we'll send a thank-you to the 3 captains who bring in the most.</p>
     <div class="board" id="lb" aria-live="polite">
       <div class="sk sk-big"></div><div class="sk sk-bar"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
       <p class="lb-msg">Loading the leaderboard…</p>
@@ -992,11 +992,15 @@
   document.querySelectorAll('a[href="#qr"]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); openQR(a); });
   });
-  // Race to 200: the live board and the visitor's own card. The script sends everyone with credit
+  // Race to 250: the live board and the visitor's own card. The script sends everyone with credit
   // (first name, last initial); the page ranks them, shares ranks on ties and finds the visitor's row.
   var lbBox = document.getElementById('lb'), youBox = document.getElementById('you'), daysEl = document.getElementById('lb-days');
   var lbData = null, lbView = 'all', lbAll = false, TOP = 5;
-  function bizGoal(n) { return n < 200 ? 200 : Math.floor(n / 25) * 25 + 25; }
+  function bizGoal(n) { return n < 200 ? 200 : n < 250 ? 250 : Math.floor(n / 25) * 25 + 25; }
+  // 200 is due Jan 31 and 250 is due Feb 28 (end of day in Baltimore)
+  var JAN31 = Date.UTC(2027, 1, 1, 5), FEB28 = Date.UTC(2027, 2, 1, 5);
+  function goalEnd(goal) { var now = Date.now(); return goal === 200 && now < JAN31 ? JAN31 : goal <= 250 && now < FEB28 ? FEB28 : 0; }
+  function goalBy(goal) { var e = goalEnd(goal); return e === JAN31 ? 'Jan 31' : e === FEB28 ? 'Feb 28' : ''; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function short(n) { var p = String(n).trim().split(/\s+/); return p[0] ? p[0].charAt(0).toUpperCase() + p[0].slice(1).toLowerCase() + (p[1] ? ' ' + p[1].charAt(0).toUpperCase() + '.' : '') : ''; }
@@ -1022,11 +1026,12 @@
   }
   function render() {
     var d = lbData, goal = bizGoal(d.count), pct = Math.min(100, Math.round(d.count / goal * 1000) / 10);
-    if (d.daysLeft > 0) { daysEl.textContent = d.daysLeft + (d.daysLeft === 1 ? ' day left' : ' days left'); daysEl.hidden = false; }
+    var end = goalEnd(goal), daysLeft = end ? Math.max(0, Math.ceil((end - Date.now()) / 86400000)) : 0;
+    if (daysLeft > 0) { daysEl.textContent = daysLeft + (daysLeft === 1 ? ' day left' : ' days left') + ' to hit ' + goal; daysEl.hidden = false; } else daysEl.hidden = true;
     var html = '<div class="tally"><b>' + d.count + '</b><span>businesses<br>signed on</span></div>' +
       '<div class="lb-bar" role="img" aria-label="' + d.count + ' of our goal of ' + goal + '"><i style="width:' + pct + '%"></i></div>' +
       '<div class="lb-ticks" aria-hidden="true"><b style="left:0;transform:none">0</b><b style="left:100%">' + goal + '</b></div>' +
-      '<p class="lb-next"><b>' + (goal - d.count) + ' more</b> to reach ' + goal + '.</p>' +
+      '<p class="lb-next"><b>' + (goal - d.count) + ' more</b> to reach ' + goal + (goalBy(goal) ? ' by ' + goalBy(goal) : '') + (goal === 200 ? ', then 250 by Feb 28' : '') + '.</p>' +
       '<div class="lb-tabs" role="group" aria-label="Leaderboard view"><button type="button" data-v="all" aria-pressed="' + (lbView === 'all') + '">All time</button><button type="button" data-v="week" aria-pressed="' + (lbView === 'week') + '">This week</button></div>';
     var rows = ranked(lbView), mine = findMe(rows);
     if (!rows.length) html += '<p class="lb-msg">' + (lbView === 'week' ? 'No new sign-ups through captain links yet this week.' : 'No sign-ups through captain links yet.') + '</p>';
