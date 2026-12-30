@@ -105,6 +105,8 @@
   .check-out .fix-opts button { font:inherit; font-size:14px; padding:6px 10px; min-height:40px; border:2px solid var(--ink); background:#fff; cursor:pointer; }
   .check-out .fix input { width:100%; font:inherit; font-size:15px; padding:8px; border:2px solid var(--ink); border-radius:0; }
   .check-out .near-slot:empty { display:none; } .check-out .dres { margin:0; } .check-out .dres .lbl:first-child { margin-top:0; }
+  .dres .to-map { margin-top:10px; width:100%; min-height:44px; font:inherit; font-weight:700; font-size:15px; background:var(--white); border:2px solid var(--ink); cursor:pointer; }
+  .dres .from-look { margin:0 0 6px; font-size:14.5px; } .dres .from-look a { color:var(--ink); font-weight:700; }
   .dres .caps { margin:0; font-weight:700; } .dres .where { margin:10px 0 0; font-size:14px; color:var(--mute); }
   .check-out .thanks { font-weight:600; color:#1E6B35; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
@@ -1040,7 +1042,7 @@
   var DHOOD = {"1": "Canton, Fells Point, Highlandtown, Greektown", "2": "Frankford, Overlea, Cedonia, Bayview", "3": "Hamilton, Lauraville, Northwood, Mayfield", "4": "Govans, Homeland, Loch Raven, Belvedere", "5": "Mount Washington, Pimlico, Cross Country, Arlington", "6": "Roland Park, Park Heights, Ashburton, Windsor Hills", "7": "Hampden, Mondawmin, Sandtown-Winchester, Reservoir Hill", "8": "Edmondson Village, Irvington, Ten Hills, Howard Park", "9": "Upton, Hollins Market, Union Square, Harlem Park", "10": "Pigtown, Brooklyn, Cherry Hill, Curtis Bay", "11": "Mount Vernon, Downtown, Federal Hill, Locust Point", "12": "Remington, Little Italy, Greenmount West, Old Goucher", "13": "Belair-Edison, Patterson Park, Upper Fells Point, McElderry Park", "14": "Charles Village, Waverly, Guilford, Ednor Gardens"};
   DMAP.p = [-76.7115, 39.37221, 3290.0148, 4251.5428];   // lng0, lat0, x scale, y scale for placing dots
   var dOrigin = null, DISCORD = 'https://discord.gg/A3T4F4cBfK';
-  var dSel = null, dFrom = false, LOOKUP = 'https://www.baltimorecity.gov/city-council/our-work/find-elected-representatives';
+  var dLabel = '', dSel = null, dFrom = false, LOOKUP = 'https://www.baltimorecity.gov/city-council/our-work/find-elected-representatives';
   function dWord(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function dShade(n) { return n === 0 ? '#FFFFFF' : n < 5 ? '#FDE3A7' : n < 15 ? '#FAB829' : '#C08A00'; }
   function dMiles(a, b) { var R = 3958.8, r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r;
@@ -1054,7 +1056,7 @@
   function dCard(x, fromAddress, near) {
     var named = x.members || [], hidden = Math.max(0, x.biz - named.length), who;
     if (fromAddress && near.length) {
-      who = '<p class="lbl">Members near this address</p><ul class="near-l">' + near.map(function (p, i) { return '<li>' + esc(p.n) + '<span class="mi">' + (p.mi < 0.1 ? 'next door' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
+      who = '<p class="lbl">Members near ' + esc(dLabel || 'this shop') + '</p><ul class="near-l">' + near.map(function (p, i) { return '<li>' + esc(p.n) + '<span class="mi">' + (p.mi < 0.1 ? 'same block' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
     } else if (named.length) {
       who = (fromAddress ? '<p class="line">Nobody listed within a mile and a half yet, but these members are in the same district.</p>' : '') +
         '<p class="lbl">Members in District ' + x.d + '</p><ul class="near-l plain">' + named.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
@@ -1064,7 +1066,7 @@
     var caps = x.capNames || [];
     var team = '<p class="lbl">Other captains in District ' + x.d + '</p>' +
       (caps.length ? '<p class="caps">' + caps.map(esc).join(', ') + '</p>' +
-        '<p class="more">Their contact info is in your Monday email. You can also email Markida Walker at <a href="mailto:markidarealty@gmail.com">markidarealty@gmail.com</a> and she\'ll connect you.</p>'
+        '<p class="more">Their contact info is in your Monday email, or find them in #neighborhood-captains.</p>'
         : '<p class="line" style="margin-top:0">No other captains here yet.</p>');
     var where = '<p class="where"><b>District ' + x.d + '</b><br>' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more. ' : '') + 'Council member ' + esc(x.rep) + '.</p>';
     return who + team + where;
@@ -1078,7 +1080,8 @@
     else h += '<p class="line">No listed members within a mile and a half yet.' + (named.length ? ' Others in District ' + x.d + ': ' + named.slice(0, 4).map(esc).join(', ') + '.' : '') + '</p>';
     if (hidden) h += '<p class="more">' + dWord(hidden, 'more business', 'more businesses') + ' in District ' + x.d + ' joined but asked not to be listed. You can say they\'re in, just don\'t name them.</p>';
     h += '<p class="lbl">Other captains in District ' + x.d + '</p>' + (caps.length ? '<p class="caps">' + caps.map(esc).join(', ') + '</p><p class="more">Their contact info is in your Monday email, or find them in #neighborhood-captains.</p>' : '<p class="line" style="margin-top:0">None yet. You\'d be the first.</p>');
-    return h + '<p class="where">District ' + x.d + ', council member ' + esc(x.rep) + '</p>';
+    return h + '<p class="where">District ' + x.d + ', council member ' + esc(x.rep) + '</p>' +
+      '<button type="button" class="to-map">See this shop on the district map</button>';
   }
   var nearSeq = 0;
   window.bsbcNear = function (name, el) {
@@ -1095,6 +1098,11 @@
         var me = nKey(name);
         var near = dNear(dd, r.lat ? { lat: r.lat, lng: r.lng } : null).filter(function (p) { var k = nKey(p.n); return k && k !== me && k.indexOf(me) < 0 && me.indexOf(k) < 0; }).slice(0, 3);
         el.innerHTML = '<div class="dres">' + nearCard(x, near) + '</div>';
+        var go = el.querySelector('.to-map');
+        if (go) go.addEventListener('click', function () {
+          dSel = String(x.d); dFrom = true; dOrigin = r.lat ? { lat: r.lat, lng: r.lng } : null; dLabel = name;
+          var bx = document.getElementById('dist'); if (bx) { bx.dataset.msg = ''; renderDistricts(dd); bx.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        });
       }).catch(function () { if (my === nearSeq) el.innerHTML = ''; });
     })();
   };
@@ -1114,7 +1122,7 @@
     if (dFrom && dOrigin) { var o = P(dOrigin.lat, dOrigin.lng); svg += '<circle class="here" cx="' + o[0] + '" cy="' + o[1] + '" r="14"/>'; }
     Object.keys(DMAP.d).forEach(function (k) { svg += '<text x="' + DMAP.d[k][1] + '" y="' + DMAP.d[k][2] + '">D' + k + '</text>'; });
     svg += '</svg>';
-    var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
+    var res = box.dataset.msg || (dSel && by[dSel] ? (dFrom && dLabel ? '<p class="from-look">The big dot is ' + esc(dLabel) + '. <a href="#check">Back to your lookup</a></p>' : '') + dCard(by[dSel], dFrom, near) : '');
     box.innerHTML = '<h3>Members and captains by district</h3>' +
       '<p>See which members you can mention in each district and which captains are already working it. To check one shop before a visit, look it up under <a href="#visit">Pick a place</a>.</p>' +
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
@@ -1124,7 +1132,7 @@
       '<div class="dkey"><span><i style="background:#fff"></i>None yet</span><span><i style="background:#FDE3A7"></i>1 to 4 businesses</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15 or more</span><span><i class="dk"></i>A listed member</span></div></div>' +
       '<p class="fine">We only name members who agreed to be listed, and captains show up by first name and last initial. A few members aren\'t on the map yet because we don\'t have their address.</p>';
     box.hidden = false;
-    var show = function (d, fromAddress, origin) { dSel = String(d); dFrom = !!fromAddress; dOrigin = origin || null; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+    var show = function (d, fromAddress, origin) { dLabel = ''; dSel = String(d); dFrom = !!fromAddress; dOrigin = origin || null; box.dataset.msg = ''; renderDistricts(dd); var r = box.querySelector('.dres'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
     box.querySelectorAll('.dp').forEach(function (el) {
       el.addEventListener('click', function () { show(el.getAttribute('data-d')); });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el.getAttribute('data-d')); } });
