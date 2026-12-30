@@ -104,6 +104,8 @@
   .check-out .fix-opts { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
   .check-out .fix-opts button { font:inherit; font-size:14px; padding:6px 10px; min-height:40px; border:2px solid var(--ink); background:#fff; cursor:pointer; }
   .check-out .fix input { width:100%; font:inherit; font-size:15px; padding:8px; border:2px solid var(--ink); border-radius:0; }
+  .check-out .near-slot:empty { display:none; } .check-out .dres { margin:0; } .check-out .dres .lbl:first-child { margin-top:0; }
+  .dres .caps { margin:0; font-weight:700; } .dres .where { margin:10px 0 0; font-size:14px; color:var(--mute); }
   .check-out .thanks { font-weight:600; color:#1E6B35; }
   .script { background:var(--ink); color:#fff; padding:16px; font-size:16.5px; }
   .script p { margin:0 0 12px; font-size:16px; line-height:1.5; }
@@ -496,8 +498,8 @@
         <span class="num" aria-hidden="true">1</span>
         <h3>Pick a place</h3>
         <div class="check" id="check">
-          <label for="check-q"><b>Before you go: check if anyone has reached out</b></label>
-          <p class="check-help">Type the business name. You'll see right away if they've already signed on or someone stopped by recently, so no owner gets asked twice.</p>
+          <label for="check-q"><b>Before you go: look up the business</b></label>
+          <p class="check-help">Type the business name. You'll see if they've already signed on or someone stopped by recently, so no owner gets asked twice. If they're good to visit, you'll also see members nearby you can mention and other captains in that district.</p>
           <input id="check-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Business name, like Charm City Books">
           <div class="check-out" aria-live="polite"></div>
         </div>
@@ -800,8 +802,15 @@
       if (hits.length && hits[0].sc === 5) hits = hits.filter(function (h) { return h.sc === 5; });
       return hits.slice(0, 6).map(function (h) { var m = h.m; return { name: m.name, hood: m.hood, district: m.district, status: m.status, when: m.when, close: h.sc < 3 }; });
     }
+    var nearTimer = null;
+    function nearby(name) {
+      clearTimeout(nearTimer);
+      if (!window.bsbcNear) return;
+      nearTimer = setTimeout(function () { var el = out.querySelector('.near-slot'); if (el) window.bsbcNear(name, el); }, 700);
+    }
     function draw(list) {
-      if (!list.length) { show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div>'); return; }
+      clearTimeout(nearTimer);
+      if (!list.length) { nearby(q.value.trim()); show('<div class="hit h-new"><span class="tag t-new">Go for it</span><p>Nobody has reached out to a business by that name yet. <a href="/checkin">Log the visit</a> after so others know.</p><p class="small">Check the spelling, or try just one word of the name, before you go.</p></div><div class="near-slot"></div>'); return; }
       var close = list.every(function (m) { return m.close; });
       var head = close ? '<p class="msg"><b>No exact match. Did you mean' + (list.length > 1 ? ' one of these' : '') + '?</b></p>'
         : list.length > 1 ? '<p class="msg">' + list.length + ' businesses match. Find yours:</p>' : '';
@@ -811,7 +820,10 @@
           '<p>' + esc(s[1].replace('{when}', m.when ? 'on ' + m.when : m.status === 'follow' ? 'before' : 'recently')) + '</p>' +
           '<button type="button" class="wrong" data-biz="' + esc(m.name) + '" data-said="' + esc(s[0]) + '">Is this wrong?</button></div>';
       }).join('') + (close ? '<p class="msg">Not it? Then nobody has reached out yet. Go for it, and <a href="/checkin">log the visit</a> after.</p>'
-        : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : ''));
+        : list.length > 1 ? '<p class="msg">Don\'t see it? Keep typing the full name.</p>' : '') + '<div class="near-slot"></div>');
+      // One clear match that's worth a visit: show who's nearby to mention
+      if (list.length === 1 && !list[0].close && /^(ok|follow)$/.test(list[0].status)) nearby(list[0].name);
+      else if (close) nearby(q.value.trim());
     }
     function run() {
       var v = q.value.trim(), my = ++seq;
@@ -1057,6 +1069,35 @@
     var where = '<p class="where"><b>District ' + x.d + '</b><br>' + (DHOOD[x.d] ? DHOOD[x.d] + ' and more. ' : '') + 'Council member ' + esc(x.rep) + '.</p>';
     return who + team + where;
   }
+  function nKey(t) { return String(t || '').toLowerCase().replace(/[’']/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/\b(the|llc|inc|co|company|ltd|corp)\b/g, ' ').replace(/\s+/g, ' ').trim(); }
+  // Shown under a Pick a place result. Only members who agreed to be listed are named; captains by first name and last initial.
+  function nearCard(x, near) {
+    var named = x.members || [], hidden = Math.max(0, x.biz - named.length), caps = x.capNames || [];
+    var h = '<p class="lbl">Members nearby you can mention</p>';
+    if (near.length) h += '<ul class="near-l">' + near.map(function (p) { return '<li>' + esc(p.n) + '<span class="mi">' + (p.mi < 0.1 ? 'same block' : p.mi.toFixed(1) + ' mi') + '</span></li>'; }).join('') + '</ul>';
+    else h += '<p class="line">No listed members within a mile and a half yet.' + (named.length ? ' Others in District ' + x.d + ': ' + named.slice(0, 4).map(esc).join(', ') + '.' : '') + '</p>';
+    if (hidden) h += '<p class="more">' + dWord(hidden, 'more business', 'more businesses') + ' in District ' + x.d + ' joined but asked not to be listed. You can say they\'re in, just don\'t name them.</p>';
+    h += '<p class="lbl">Other captains in District ' + x.d + '</p>' + (caps.length ? '<p class="caps">' + caps.map(esc).join(', ') + '</p><p class="more">Their contact info is in your Monday email, or find them in #neighborhood-captains.</p>' : '<p class="line" style="margin-top:0">None yet. You\'d be the first.</p>');
+    return h + '<p class="where">District ' + x.d + ', council member ' + esc(x.rep) + '</p>';
+  }
+  var nearSeq = 0;
+  window.bsbcNear = function (name, el) {
+    var my = ++nearSeq, tries = 0;
+    if (!window.BSBC_ENDPOINT || !el || String(name).length < 3) return;
+    (function go() {
+      var dd = lbData && lbData.districts;
+      if (!dd || !Array.isArray(dd.list)) { if (++tries < 15) setTimeout(function () { if (my === nearSeq) go(); }, 600); return; }
+      el.innerHTML = '<p class="msg">Checking who\'s nearby…</p>';
+      fetch(window.BSBC_ENDPOINT + '?where=' + encodeURIComponent(name)).then(function (r) { return r.json(); }).then(function (r) {
+        if (my !== nearSeq) return;
+        var x = null; dd.list.forEach(function (d) { if (r && r.ok && String(d.d) === String(r.d)) x = d; });
+        if (!x) { el.innerHTML = ''; return; }
+        var me = nKey(name);
+        var near = dNear(dd, r.lat ? { lat: r.lat, lng: r.lng } : null).filter(function (p) { var k = nKey(p.n); return k && k !== me && k.indexOf(me) < 0 && me.indexOf(k) < 0; }).slice(0, 3);
+        el.innerHTML = '<div class="dres">' + nearCard(x, near) + '</div>';
+      }).catch(function () { if (my === nearSeq) el.innerHTML = ''; });
+    })();
+  };
   function renderDistricts(dd) {
     var box = document.getElementById('dist');
     if (!box || !dd || !Array.isArray(dd.list)) return;
@@ -1074,13 +1115,10 @@
     Object.keys(DMAP.d).forEach(function (k) { svg += '<text x="' + DMAP.d[k][1] + '" y="' + DMAP.d[k][2] + '">D' + k + '</text>'; });
     svg += '</svg>';
     var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
-    box.innerHTML = '<h3>Who\'s signed on near you</h3>' +
-      '<p>Owners want to know who on their block already joined. Search a business by name or address to find nearby members you can name and other captains working that area.</p>' +
-      '<form class="dfind" id="dfind" novalidate><label class="sr" for="dq">Business name or address</label>' +
-      '<div class="row"><input id="dq" type="text" autocomplete="off" placeholder="Business name or address, like Charm City Books" value="' + esc(box.dataset.q || '') + '"><button type="submit">Check</button></div>' +
-      '<span class="hint">Any business you\'re about to visit. We don\'t save it.</span></form>' +
+    box.innerHTML = '<h3>Members and captains by district</h3>' +
+      '<p>See which members you can mention in each district and which captains are already working it. To check one shop before a visit, look it up under <a href="#visit">Pick a place</a>.</p>' +
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
-      '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Or tap a district to see who\'s there.') + '</p>' +
+      '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Tap a district to see who\'s there.') + '</p>' +
       '<div class="dmapw"><div class="dmap">' + svg + '</div>' +
       '<p class="dkt">D1 to D14 are the council districts. Shading shows how many businesses in each district have signed on.</p>' +
       '<div class="dkey"><span><i style="background:#fff"></i>None yet</span><span><i style="background:#FDE3A7"></i>1 to 4 businesses</span><span><i style="background:#FAB829"></i>5 to 14</span><span><i style="background:#C08A00"></i>15 or more</span><span><i class="dk"></i>A listed member</span></div></div>' +
@@ -1090,23 +1128,6 @@
     box.querySelectorAll('.dp').forEach(function (el) {
       el.addEventListener('click', function () { show(el.getAttribute('data-d')); });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(el.getAttribute('data-d')); } });
-    });
-    var form = document.getElementById('dfind');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var q = document.getElementById('dq').value.trim(); box.dataset.q = q;
-      var fail = function (why) {
-        box.dataset.msg = '<p class="line">' + (why === 'short' ? 'Type a street address, like 1105 W 36th St.'
-          : why === 'outside' ? 'That looks like it\'s outside Baltimore City. They can still sign up with your link and it\'ll count.'
-          : why === 'notfound' ? 'We couldn\'t find that address. Try adding the street number, or <a href="' + LOOKUP + '" target="_blank" rel="noopener">look it up on the City Council site</a>.'
-          : 'The lookup didn\'t go through. Try again in a minute, or <a href="' + LOOKUP + '" target="_blank" rel="noopener">look it up on the City Council site</a>.') + '</p>';
-        dSel = null; renderDistricts(dd);
-      };
-      if (q.length < 4) return fail('short');
-      var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = '…';
-      fetch(window.BSBC_ENDPOINT + '?where=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (r) {
-        if (r && r.ok && r.d && by[r.d]) show(r.d, true, r.lat ? { lat: r.lat, lng: r.lng } : null); else fail(r && r.error);
-      }).catch(function () { fail('busy'); });
     });
   }
   function standing() {
