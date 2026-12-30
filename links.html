@@ -215,6 +215,13 @@ html, body { overflow-x: clip; }
 .body .signbtns{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:inherit;color:inherit}
 .signbtns a{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:16px;letter-spacing:.03em;background:var(--ink);color:#fff;padding:7px 12px;text-decoration:none;box-shadow:3px 3px 0 var(--amber)}
 .signbtns a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--amber)}
+
+.hero{background:var(--sky);padding:14px 14px 13px;border:2px solid var(--ink)}
+.hero h1{font-size:38px;line-height:.92;color:var(--ink);text-shadow:3px 3px 0 var(--amber)}
+.hero-sub{font-size:14px;line-height:1.35;margin-top:9px;color:var(--ink)}
+.hero-sub b{font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:3px}
+.plate.vol{background:var(--coral)}
+.plate.vol .body span{color:rgba(28,28,28,.8)}
 </style>
 </head>
 <body>
@@ -224,12 +231,9 @@ html, body { overflow-x: clip; }
 <main id="main">
 <header>
 <div class="brand"><img src="assets/BSBC-favicon.png" alt=""><b>Baltimore Small<br>Business Coalition</b></div>
-<div class="head-amber">
+<div class="hero">
 <h1 class="cond">Tired of empty storefronts?</h1>
-</div>
-<div class="head-sky">
-<div class="line1 cond">B'more small businesses have almost no legal protections.</div>
-<div class="line2 cond">We're changing that.</div>
+<p class="hero-sub">Baltimore small businesses have almost no legal protections. <b>We're changing that.</b></p>
 </div>
 </header>
 
