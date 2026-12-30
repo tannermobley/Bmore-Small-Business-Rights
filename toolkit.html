@@ -1075,9 +1075,9 @@
     svg += '</svg>';
     var res = box.dataset.msg || (dSel && by[dSel] ? dCard(by[dSel], dFrom, near) : '');
     box.innerHTML = '<h3>Who\'s signed on near you</h3>' +
-      '<p>Owners want to know who on their block already joined. Type in an address to find nearby members you can name and other captains working that area.</p>' +
-      '<form class="dfind" id="dfind" novalidate><label class="sr" for="dq">Business address</label>' +
-      '<div class="row"><input id="dq" type="text" autocomplete="street-address" placeholder="Like 1105 W 36th St" value="' + esc(box.dataset.q || '') + '"><button type="submit">Check</button></div>' +
+      '<p>Owners want to know who on their block already joined. Search a business by name or address to find nearby members you can name and other captains working that area.</p>' +
+      '<form class="dfind" id="dfind" novalidate><label class="sr" for="dq">Business name or address</label>' +
+      '<div class="row"><input id="dq" type="text" autocomplete="off" placeholder="Business name or address, like Charm City Books" value="' + esc(box.dataset.q || '') + '"><button type="submit">Check</button></div>' +
       '<span class="hint">Any business you\'re about to visit. We don\'t save it.</span></form>' +
       '<div class="dres' + (res ? '' : ' empty') + '" aria-live="polite">' + res + '</div>' +
       '<p class="dsub">' + (res ? 'Tap another district to see who\'s there.' : 'Or tap a district to see who\'s there.') + '</p>' +
