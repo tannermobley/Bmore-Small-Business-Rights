@@ -195,6 +195,27 @@ text-align:center;
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media (max-width:760px){ .body span, .plate.primary .body span { font-size:14px; } .foot .org { font-size:13px; } }
 html, body { overflow-x: clip; }
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.brand img{width:46px}
+.brand b{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.06em;line-height:1.05}
+.head-amber h1{font-size:40px}
+.head-sky{padding:10px 16px 11px}
+.head-sky .line1{font-size:15px}
+.head-sky .line2{font-size:22px}
+.plate.primary{margin-top:2px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;min-height:118px;padding:13px 13px 12px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-decoration:none;color:var(--ink);background:#fff}
+.tile.biz{background:var(--amber)}
+.tile small{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;opacity:.75}
+.tile strong{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:27px;line-height:.95}
+.tile em{font-style:normal;font-size:12.5px;line-height:1.3;color:#333;margin-top:6px}
+.more{margin-top:6px;border-top:2px solid var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid #d9d9d9;text-decoration:none;color:var(--ink)}
+.row strong{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:19px;line-height:1}
+.row span{display:block;font-size:12.5px;color:#555;margin-top:3px}
+.row .go{font-size:17px}
+.row .lang{display:flex;gap:6px}
+.row .lang a{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;border:2px solid var(--ink);padding:3px 8px;color:var(--ink);text-decoration:none}
 </style>
 </head>
 <body>
@@ -203,6 +224,7 @@ html, body { overflow-x: clip; }
 
 <main id="main">
 <header>
+<div class="brand"><img src="assets/BSBC-favicon.png" alt=""><b>Baltimore Small<br>Business Coalition</b></div>
 <div class="head-amber">
 <h1 class="cond">Tired of empty storefronts?</h1>
 </div>
@@ -213,79 +235,16 @@ html, body { overflow-x: clip; }
 </header>
 
 <nav class="stack" aria-label="Links">
-
-<a class="plate primary" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Send a letter</strong>
-<span>Goes straight to your councilmember</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<a class="plate k" href="https://drive.google.com/file/d/1LM6rXEiYW1T9miswulV0D9S59IkJaiZn/view" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Print our free window sign</strong>
-<span>Your customers scan it to write City Hall</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<a class="plate k" href="https://drive.google.com/file/d/1ihrFtpxJdrO3Rfu9DaX7FQ8UQ8yZxXm7/view" target="_blank" rel="noopener" lang="es">
-<span class="rail"></span>
-<span class="body">
-<strong>Letrero en español</strong>
-<span>Imprímalo para la ventana de su negocio</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<a class="plate a" href="https://bmoresmallbusinessrights.com/join" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Own a business? Sign on</strong>
-<span>Join 130+ Baltimore businesses backing the Bill of Rights</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<a class="plate c" href="https://bmoresmallbusinessrights.com/join?as=volunteer" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Volunteer</strong>
-<span>Visit local businesses with a team, or help from home</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<!--<a class="plate a" href="https://actionnetwork.org/events/bsbrc-town-hall" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Town hall · Mon 8/17</strong>
-<span>7 PM at Le Mondo, 406 N Howard St</span>
-</span>
-<span class="tick">→</span>
-</a>-->
-
-<a class="plate a" href="https://bmoresmallbusinessrights.com/resources">
-<span class="rail"></span>
-<span class="body">
-<strong>Small business resources</strong>
-<span>Grants, loans, free coaching, and lease help</span>
-</span>
-<span class="tick">→</span>
-</a>
-
-<a class="plate fund" data-goatcounter-click="donate-links" href="https://gofundme.com/f/defend-baltimore-small-businesses-now" target="_blank" rel="noopener">
-<span class="rail"></span>
-<span class="body">
-<strong>Fund our volunteer movement</strong>
-<span>Every dollar goes to flyers and printing</span>
-</span>
-<span class="tick">→</span>
-</a>
-
+<a class="plate primary" href="https://actionnetwork.org/letters/protect-bmore-small-biz" target="_blank" rel="noopener"><span class="rail"></span><span class="body"><strong>Send a letter</strong><span>Goes straight to your councilmember</span></span><span class="tick">→</span></a>
+<div class="pair">
+<a class="tile biz" href="https://bmoresmallbusinessrights.com/join" target="_blank" rel="noopener"><small>Own a business?</small><strong>Sign on</strong><em>Join 130+ Baltimore businesses</em></a>
+<a class="tile" href="https://bmoresmallbusinessrights.com/join?as=volunteer" target="_blank" rel="noopener"><small>Want to help?</small><strong>Volunteer</strong><em>With a team or from home</em></a>
+</div>
+<div class="more">
+<div class="row"><div><strong>Free window sign</strong><span>Customers scan it to write City Hall</span></div><div class="lang"><a href="https://drive.google.com/file/d/1LM6rXEiYW1T9miswulV0D9S59IkJaiZn/view">EN</a><a lang="es" href="https://drive.google.com/file/d/1ihrFtpxJdrO3Rfu9DaX7FQ8UQ8yZxXm7/view">ES</a></div></div>
+<a class="row" href="https://bmoresmallbusinessrights.com/resources"><div><strong>Small business resources</strong><span>Grants, loans, coaching and lease help</span></div><span class="go">→</span></a>
+<a class="row" data-goatcounter-click="donate-links" href="https://gofundme.com/f/defend-baltimore-small-businesses-now"><div><strong>Fund our volunteer movement</strong><span>Every dollar goes to flyers and printing</span></div><span class="go">→</span></a>
+</div>
 </nav>
 </main>
 
