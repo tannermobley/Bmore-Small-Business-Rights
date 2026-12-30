@@ -5,8 +5,8 @@
 (function () {
   var SEED = [
     { date: '2027-01-31', tba: true, title: 'Neighborhood Captain Training', title_es: 'Capacitación para Capitanes de Vecindario',
-      where: '', blurb: 'Learn how to bring the businesses on your block into the campaign.',
-      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña.', link: 'https://bmoresmallbusinessrights.com/join?as=volunteer&role=captain', photo: '/assets/events/captain-training.jpg', ours: true, recap: '' },
+      where: '', blurb: 'Learn how to bring the businesses on your block into the campaign. Sign up by Jan 18 to get a spot.',
+      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña. Inscríbete antes del 18 de enero para tener un lugar.', link: 'https://bmoresmallbusinessrights.com/join?as=volunteer&role=captain', photo: '/assets/events/captain-training.jpg', ours: true, recap: '' },
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
