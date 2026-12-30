@@ -6,7 +6,7 @@
   var SEED = [
     { date: '2027-01-31', tba: true, title: 'Neighborhood Captain Training', title_es: 'Capacitación para Capitanes de Vecindario',
       where: '', blurb: 'Learn how to bring the businesses on your block into the campaign.',
-      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña.', link: '', photo: '/assets/events/captain-training.jpg', ours: true, recap: '' },
+      blurb_es: 'Aprende a sumar a los negocios de tu cuadra a la campaña.', link: 'https://bmoresmallbusinessrights.com/join?as=volunteer&role=captain', photo: '/assets/events/captain-training.jpg', ours: true, recap: '' },
     { date: '2026-12-16', time: '7:30 PM', title: 'BSBC Holiday Potluck', title_es: 'Comida navideña de BSBC',
       where: 'Meander Art Bar', blurb: 'Owners, neighbors and volunteers sharing food to close out the year.',
       blurb_es: 'Dueños, vecinos y voluntarios compartiendo comida para cerrar el año.',
@@ -15,10 +15,10 @@
   var T = {
     en: { title: 'Events', intro: 'Coalition events plus workshops and hearings worth your time.', upcoming: 'Coming up', past: 'Past events',
           ours: 'BSBC event', partner: 'Partner event', more: 'Show {n} more', morePast: 'More past events', none: 'Nothing on the calendar right now. Get updates below so you hear about the next one.',
-          details: 'Details and RSVP', soon: 'Date TBA', tbaDay: 'TBA', notify: 'Notify me', ph: 'Email for the date', got: "You're on the list. We'll email you the date.", recap: 'Read the recap', next: 'Next BSBC event', see: 'See details' },
+          details: 'Details and RSVP', soon: 'Date TBA', tbaDay: 'TBA', notify: 'Notify me', ph: 'Email for the date', got: "You're on the list. We'll email you the date.", recap: 'Read the recap', next: 'Next BSBC event', see: 'See details', join: 'Sign up to be a captain' },
     es: { title: 'Eventos', intro: 'Eventos de la coalición y talleres y audiencias que valen la pena.', upcoming: 'Próximamente', past: 'Eventos pasados',
           ours: 'Evento de BSBC', partner: 'Evento aliado', more: 'Ver {n} más', morePast: 'Más eventos pasados', none: 'No hay nada en el calendario por ahora. Recibe noticias abajo para enterarte del próximo.',
-          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Avísenme', ph: 'Correo para la fecha', got: 'Listo. Te enviaremos la fecha por correo.', recap: 'Leer el resumen', next: 'Próximo evento de BSBC', see: 'Ver detalles' }
+          details: 'Detalles y registro', soon: 'Fecha por anunciar', tbaDay: 'Pronto', notify: 'Avísenme', ph: 'Correo para la fecha', got: 'Listo. Te enviaremos la fecha por correo.', recap: 'Leer el resumen', next: 'Próximo evento de BSBC', see: 'Ver detalles', join: 'Inscríbete como capitán' }
   };
   var events = SEED, sec = document.getElementById('events'), banner = document.getElementById('next-event');
   if (!sec) return;
@@ -37,7 +37,7 @@
 
   function card(e, l, past) {
     var t = T[l], title = (l === 'es' && e.title_es) || e.title, blurb = (l === 'es' && e.blurb_es) || e.blurb;
-    var link = past ? safe(e.recap) : safe(e.link), label = past ? t.recap : t.details, d = day(e);
+    var link = past ? safe(e.recap) : safe(e.link), label = past ? t.recap : (/\/join\b/.test(link) ? t.join : t.details), d = day(e);
     var photo = safe(e.photo);
     var wide = photo && e.ours, alt = l === 'es' ? 'Fotos de ' + title : 'Photo from ' + title;
     var cls = e.ours ? ' ev-ours' : e.partner ? ' ev-partner' : ' ev-other';
