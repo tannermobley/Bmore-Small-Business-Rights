@@ -249,6 +249,13 @@ html, body { overflow-x: clip; }
 .ig{width:34px;height:34px;box-shadow:none}
 .foot .site{border:0;box-shadow:none;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .foot .org{display:none}
+
+/* simpler top */
+.hero{background:var(--amber);padding:14px 14px 13px;position:relative}
+.hero-logo{position:absolute;right:10px;top:10px;width:58px}
+.hero h1{font-size:34px;line-height:.92;color:var(--ink);padding-right:66px}
+.hero-sub{font-size:13.5px;line-height:1.35;margin-top:8px;color:var(--ink)}
+.hero-sub b{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -256,15 +263,10 @@ html, body { overflow-x: clip; }
 <div class="sheet">
 
 <main id="main">
-<header>
-<div class="brand"><img src="assets/BSBC-favicon.png" alt=""><b>Baltimore Small<br>Business Coalition</b></div>
-<div class="head-amber">
+<header class="hero">
+<img class="hero-logo" src="assets/BSBC-favicon.png" alt="Baltimore Small Business Coalition">
 <h1 class="cond">Tired of empty storefronts?</h1>
-</div>
-<div class="head-sky">
-<div class="line1 cond">B'more small businesses have almost no legal protections.</div>
-<div class="line2 cond">We're changing that.</div>
-</div>
+<p class="hero-sub">Baltimore small businesses have almost no legal protections. <b>We're changing that.</b></p>
 </header>
 
 <nav class="stack" aria-label="Links">
