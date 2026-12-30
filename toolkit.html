@@ -501,8 +501,8 @@
         <h3>Pick a place</h3>
         <div class="check" id="check">
           <label for="check-q"><b>Before you go: look up the business</b></label>
-          <p class="check-help">Type the business name. You'll see if they've already signed on or someone stopped by recently, so no owner gets asked twice. If they're good to visit, you'll also see members nearby you can mention and other captains in that district.</p>
-          <input id="check-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Business name, like Charm City Books">
+          <p class="check-help">Type the business name or address. A name shows you if they've already signed on or someone stopped by recently, so no owner gets asked twice. Either one shows members nearby you can mention and other captains in that district.</p>
+          <input id="check-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Name or address, like Charm City Books">
           <div class="check-out" aria-live="polite"></div>
         </div>
         <div class="panel">
@@ -831,6 +831,13 @@
       var v = q.value.trim(), my = ++seq;
       if (!v) { show(''); return; }
       if (v.length < 3) { show('<p class="msg">Keep typing…</p>'); return; }
+      // A street address: skip the name check and just show who's nearby
+      if (/^\d+[a-z]?\s+\S+/i.test(v) && !(LIST && find(v).some(function (m) { return !m.close; }))) {
+        clearTimeout(nearTimer);
+        show('<p class="msg">Searching by address. To see if a shop has already been asked, type its name instead.</p><div class="near-slot"></div>');
+        if (v.length >= 6) nearby(v);
+        return;
+      }
       if (LIST) { draw(find(v)); return; }
       show('<p class="msg">Loading the list, one second…</p>');
       load().then(function () { if (my === seq) draw(find(q.value.trim())); }, function () {
