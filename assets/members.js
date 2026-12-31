@@ -17,7 +17,8 @@
     "TLC Nails & Esthetics": "https://www.instagram.com/tlcnailsesthetics/",
     "Four Hour Day": "https://www.instagram.com/fourhourday.org/",
     "Summercraft": "https://www.instagram.com/summercraftkombucha/",
-    "Read & Riot Bookhouse": "https://www.instagram.com/readnriotbaltimore/"
+    "Read & Riot Bookhouse": "https://www.instagram.com/readnriotbaltimore/",
+    "Care Task Doula, LLC": "https://www.instagram.com/caretaskdoula/"
   };
   // Members whose owners said they are Latino-owned, in case the feed leaves out the owners answer.
   var LATINO = ["TLC Nails & Esthetics", "Read & Riot Bookhouse"];
